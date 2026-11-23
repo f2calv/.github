@@ -35,6 +35,8 @@ Follow the caller's installation, build/test and deployment permissions.
    project-build equivalent alongside `vite build`; check build/test configuration files too.
 2. Use the lockfile and the package manager's frozen-install command for CI. Keep development,
    type checking, linting, formatting, tests, production build and preview explicitly distinguishable.
+   Run the project's formatting check for configuration-only changes too: a JSON-only pre-commit
+   formatter does not cover its YAML or TypeScript files.
 3. Prefer a supported upstream fix for vulnerable transitive dependencies. A temporary override
    must be limited to the affected subtree, with a rationale and upstream removal trigger.
    Validate parent compatibility and the resolved lockfile through authorized builds and relevant
