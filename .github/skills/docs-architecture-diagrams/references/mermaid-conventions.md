@@ -79,6 +79,8 @@ must carry any distinction a reader needs, such as current versus planned.
 - Quote labels containing parentheses, brackets, colons, slashes or other punctuation:
   `api["API host (ASP.NET Core)"]`.
 - Use `<br/>` for line breaks inside labels. Keep labels to two short lines.
+- Avoid literal semicolons in sequence message text: Mermaid treats them as statement separators.
+  Reword the message instead.
 - Never use `end` as a node identifier in a flowchart; it closes a subgraph. Avoid identifiers that
   start with `o` or `x` directly after an arrow, which Mermaid reads as edge markers.
 - Declare a subgraph with an identifier and label: `subgraph api [API host]`.
@@ -113,3 +115,6 @@ syntax. Render each revision to a new file name; an image viewer can keep showin
 of a reused name. The install downloads a headless browser; ask before running it on a metered or restricted
 host. A parse error names the line; fix it and re-render. Delete the temporary folder afterwards.
 When rendering is not possible, say so in the report.
+
+With browser tooling, also inspect the actual GitHub-rendered page and every diagram's embedded
+frame. Check for parser errors, not just SVG presence: Mermaid can render an error as an SVG.
