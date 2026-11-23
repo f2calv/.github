@@ -136,6 +136,10 @@ Describe 'Get-DesiredRuleset' -Tag 'Unit' {
             Expected   = @('lint / lint', 'versioning / gha-release-versioning', 'validate / readme-ref-check')
         }
         @{
+            Repository = 'f2calv/model-railway-planner'
+            Expected   = @('lint / lint', 'versioning / gha-release-versioning', 'build / app-build-npm')
+        }
+        @{
             Repository = 'f2calv/helm-charts'
             Expected   = @('lint / lint', 'release (workload) / versioning / gha-release-versioning', 'release (workload) / package / helm-chart-package')
         }
@@ -250,6 +254,22 @@ Describe 'Get-DesiredRuleset' -Tag 'Unit' {
         )
         $StatusChecks.parameters.strict_required_status_checks_policy | Should -BeTrue
         $StatusChecks.parameters.do_not_enforce_on_create | Should -BeFalse
+    }
+}
+
+Describe 'Planner frontend gates' -Tag 'Unit' {
+    It 'Retains frontend checks and restores Sonar after the temporary exclusion is removed' {
+        $Policy = $script:Policy | ConvertTo-Json -Depth 100 | ConvertFrom-Json -Depth 100
+        $Policy.publicRepository.sonarCloudGateExclusions = @(
+            $Policy.publicRepository.sonarCloudGateExclusions | Where-Object { $_ -ne 'f2calv/model-railway-planner' }
+        )
+        $Ruleset = Get-DesiredRuleset -Policy $Policy -RepositoryName 'f2calv/model-railway-planner' -Visibility public
+        $StatusChecks = @($Ruleset.rules | Where-Object type -eq 'required_status_checks')
+        $StatusChecks.Count | Should -Be 1
+        @($StatusChecks[0].parameters.required_status_checks.context) | Should -Be @(
+            'lint / lint', 'versioning / gha-release-versioning', 'build / app-build-npm', 'SonarCloud Code Analysis'
+        )
+        $StatusChecks[0].parameters.strict_required_status_checks_policy | Should -BeTrue
     }
 }
 

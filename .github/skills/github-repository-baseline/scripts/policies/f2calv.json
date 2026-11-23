@@ -23,6 +23,7 @@
       "f2calv/gha-check-release-exists",
       "f2calv/gha-workflows",
       "f2calv/helm-charts",
+      "f2calv/model-railway-planner",
       "f2calv/playground-gitversion",
       "f2calv/signalizr",
       "f2calv/tf_module_azurerm_application_insights"
@@ -61,6 +62,23 @@
   },
   "historicalRulesetNames": ["default", "Protect default branch"],
   "rulesetOverrides": [
+    {
+      "repositoryPattern": "f2calv/model-railway-planner",
+      "rules": [
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "strict_required_status_checks_policy": true,
+            "do_not_enforce_on_create": false,
+            "required_status_checks": [
+              { "context": "lint / lint" },
+              { "context": "versioning / gha-release-versioning" },
+              { "context": "build / app-build-npm" }
+            ]
+          }
+        }
+      ]
+    },
     {
       "repositoryPattern": "f2calv/agentizr",
       "rules": [

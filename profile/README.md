@@ -32,6 +32,12 @@ with named-group REST messaging, durable gRPC subscriptions and MCP tools.
 - [gha-gitops-manifest-update](https://github.com/f2calv/gha-gitops-manifest-update): Kubernetes image updates and Helm rendering.
 - [gha-check-release-exists](https://github.com/f2calv/gha-check-release-exists): release-tag checks before publishing.
 
+## Fun Stuff
+
+- **[Model Railway Planner](https://github.com/f2calv/model-railway-planner)**: browser-based
+  Hornby OO track layout planning with drag-and-drop SVG editing, snapping, local inventory,
+  shopping lists, dark mode and offline installation. Built with TypeScript, Vite and D3.
+
 ## Multi-Architecture Docker Examples
 
 The same worker, with one Dockerfile per language and multi-platform images built with Docker Buildx.

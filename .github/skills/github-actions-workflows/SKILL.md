@@ -22,7 +22,8 @@ caller. Reach for these before writing any inline job:
 | Lint (pre-commit, actionlint, zizmor) | `lint.yml` |
 | Version, tag and release | `gha-release-versioning.yml` |
 | NuGet library build, test, pack and push | `gha-dotnet-nuget` composite action in a local `build` job; never a cross-repository reusable workflow, because nuget.org Trusted Publishing rejects it (see the NuGet instructions) |
-| .NET, Go, Python or Rust build and tests | `app-build-dotnet.yml`, `app-build-go.yml`, `app-build-python.yml`, `app-build-rust.yml` |
+| .NET, Go, Python, Rust or npm frontend build and tests | `app-build-dotnet.yml`, `app-build-go.yml`, `app-build-python.yml`, `app-build-rust.yml`, `app-build-npm.yml` |
+| Static-site artifact preparation and trusted default-branch Pages deployment | `pages-publish.yml` |
 | Container image, Helm chart, chart lint | `container-image-build.yml`, `helm-chart-package.yml`, `helm-lint.yml` |
 | GitOps manifest bump | `gitops-helm-update.yml` |
 | Terraform validate, test, plan, apply | `terraform.yml` |
@@ -45,6 +46,7 @@ placeholders (`Example`, `charts/example`):
 | GitHub Action | [ci-action.yml](./templates/ci-action.yml) |
 | Terraform module | [ci-terraform-module.yml](./templates/ci-terraform-module.yml) |
 | Documentation, GitOps or configuration | [ci-minimal.yml](./templates/ci-minimal.yml) |
+| Browser-only npm application on Pages | [ci-frontend.yml](./templates/ci-frontend.yml) |
 
 ## Workflow
 
@@ -64,6 +66,13 @@ placeholders (`Example`, `charts/example`):
 4. Build dynamic JSON, such as `extra-repos`, in a `jq` step and pass it as an output.
 
 ### 3. Validate A Caller
+
+For browser-only npm applications, forward the calculated build version and actual hosting base,
+enable production browser tests in the build caller, and publish that tested artifact without
+rebuilding. Tests must navigate relative to the configured base, including manifest/icons and
+offline reload. Keep Pages on default-branch pushes only and require deployment success before
+release tagging. See the frontend template; shared workflow additions need release before `@v1`
+callers can use them.
 
 1. `actionlint`, `zizmor` and the full pre-commit suite.
 2. Pull-request CI. Without a pull request, dispatch `ci.yml` on the feature branch only when it has no

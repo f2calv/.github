@@ -243,28 +243,26 @@ jobs:
             if ((Get-FileHash $Item.Path).Hash -ne $Item.Hash) { throw 'A protected catalog output changed.' }
           }
 
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-artifact@v6
         if: steps.publish.outputs.site-directory != ''
         with:
+          name: complete-pages
           path: ${{ steps.publish.outputs.site-directory }}
           include-hidden-files: true
+          if-no-files-found: error
 
   skill-catalog:
     if: needs.skill-releases.outputs.site-directory != ''
-    needs: [skill-releases]
-    runs-on: ubuntu-26.04
-    concurrency:
-      group: skill-catalog
-      cancel-in-progress: false
+    needs: [skill-releases, versioning]
+    uses: f2calv/gha-workflows/.github/workflows/pages-publish.yml@v1
     permissions:
+      contents: read
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v5
-        id: deploy
+    with:
+      artifact-name: complete-pages
+      version: ${{ needs.versioning.outputs.version }}
+      publish: true
 
   #The final fan-in: the repository tag moves only after skill releases and the catalog succeed.
   #The catalog is refreshed on every default-branch run, including documentation-only changes.
@@ -283,7 +281,7 @@ jobs:
     needs: [lint, versioning, test, dotnet-examples, skill-versions, docs, skill-releases, skill-catalog]
     uses: f2calv/gha-workflows/.github/workflows/gha-release-versioning.yml@v1
     with:
-      semVer: ${{ needs.versioning.outputs.version }}
+      semVer: ${{ format('{0}.{1}.{2}', needs.versioning.outputs.major, needs.versioning.outputs.minor, needs.versioning.outputs.patch) }}
       tag-prefix: ''
       move-major-tag: false
     permissions:
