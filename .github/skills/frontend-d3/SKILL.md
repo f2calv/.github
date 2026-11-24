@@ -38,6 +38,9 @@ This skill does not require Vite, a PWA or a geometry editor.
 
 1. Use selection and keyed data joins with stable IDs. Update and remove through the join rather
    than appending duplicates. Keep transient hover/drag previews separate from committed state.
+   Preserve hit-node identity during gesture-start rendering: replacing a pointerdown target can
+   detach it before native touchstart reaches the zoom owner. Raise active shapes/handles above
+   overlapping neighbours without replacing their nodes, so joined edges cannot intercept editing.
 2. When a framework also owns the DOM, give D3 a clearly isolated subtree and clean it up through
    the framework lifecycle. Do not let two renderers compete for the same elements.
 3. Insert structured shapes/text under the browser instructions. Imports contain validated data,
@@ -60,7 +63,8 @@ This skill does not require Vite, a PWA or a geometry editor.
    accidentally initiate canvas gestures.
 3. With Pointer Events, track `pointerId`, capture on drag start and clean up on `pointerup`,
    `pointercancel` and `lostpointercapture`. Release capture/remove temporary listeners on every
-   exit path. Cancellation restores the committed snapshot.
+   exit path. Cancellation restores the committed snapshot. Additional pointers must not replace
+   a captured gesture implicitly; define cancellation or an explicit transition to multi-touch zoom.
 4. Limit `touch-action` suppression to necessary gestures/surfaces. Preserve page scrolling and
    browser zoom elsewhere, or an explicit equivalent within the interaction contract.
 
