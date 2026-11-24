@@ -47,6 +47,7 @@ history and import/export. Other frameworks retain their own composition and ren
   graphics need a keyboard-operable control or an equivalent accessible editing surface.
 - Preserve visible focus, logical tab order, and dialog focus containment/restoration. Provide
   text for status as well as colour and announce consequential changes without flooding live regions.
+- Meet WCAG AA text contrast in every supported theme; check links against their actual background.
 - Give pointer operations keyboard and non-drag alternatives; do not require hover, precise mouse
   targeting or a gesture as the only way to perform an action. Keep browser zoom and scrolling
   available outside the interaction surface.
