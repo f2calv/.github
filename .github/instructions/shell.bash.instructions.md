@@ -67,3 +67,5 @@ applyTo: '**/*.sh'
 - Lowercase values passed to case-sensitive systems that require lowercase, such as OCI registries and repositories, with `${var,,}`.
 - Clean up every temporary file and directory the script creates, including artifacts created inside a loop, so one iteration's leftovers cannot leak into the next.
 - In `jq`, a pipe changes the input: inside `$installed | has(.id)`, `.id` reads from `$installed`. Bind values first (`.id as $id | $installed | has($id)`).
+- Decode JSON argument arrays with `mapfile -d '' -t args < <(jq -j '.[] | ., "\u0000"' ...)`, not newline-delimited `jq -r`: native Windows jq emits CRLF, and argument values can contain newlines.
+- When Git Bash invokes a native Windows tool with slash-prefixed options, scope `MSYS2_ARG_CONV_EXCL='*'` to that command and convert filesystem arguments explicitly with `cygpath -m`; do not disable conversion globally for unrelated tools.

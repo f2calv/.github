@@ -29,6 +29,7 @@ caller. Reach for these before writing any inline job:
 | Terraform validate, test, plan, apply | `terraform.yml` |
 | EF Core migration drift | `ef-migrations-drift.yml` |
 | Action README major-tag check | `readme-ref-check.yml` |
+| Public .NET SonarQube Cloud analysis | `sonarqube-dotnet.yml` (uses the companion Action's v3 contract; verify the wrapper's published reference) |
 | Clone sibling repositories, read devcontainer tool versions | `clone-extra-repos` and `devcontainer-tool-versions` composite actions |
 
 Keep a job inline only when it validates something specific to the repository, such as a chart

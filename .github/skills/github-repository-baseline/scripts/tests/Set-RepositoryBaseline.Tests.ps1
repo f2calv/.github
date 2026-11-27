@@ -114,7 +114,11 @@ Describe 'Get-DesiredRuleset' -Tag 'Unit' {
         )
     }
 
-    It 'Preserves non-Sonar checks for excluded public repository <Repository>' -TestCases @(
+    It 'Preserves CI checks and requires Sonar for analysis-ready public repository <Repository>' -TestCases @(
+        @{
+            Repository = 'f2calv/CasCap.Api.Voice'
+            Expected   = @('lint / lint', 'versioning / gha-release-versioning', 'build')
+        }
         @{
             Repository = 'f2calv/agentizr'
             Expected   = @('lint / lint', 'versioning / gha-release-versioning', 'build / app-build-dotnet')
@@ -137,7 +141,7 @@ Describe 'Get-DesiredRuleset' -Tag 'Unit' {
         }
         @{
             Repository = 'f2calv/helm-charts'
-            Expected   = @('lint / lint', 'release (workload) / versioning / gha-release-versioning', 'release (workload) / package / helm-chart-package')
+            Expected   = @('lint / lint', 'release (workload) / versioning / gha-release-versioning', 'integration', 'release (workload) / package / helm-chart-package')
         }
         @{
             Repository = 'f2calv/playground-gitversion'
@@ -159,6 +163,9 @@ Describe 'Get-DesiredRuleset' -Tag 'Unit' {
     ) {
         param($Repository, $Expected)
 
+        if ($Repository -notin @('f2calv/doorbird-rs', 'f2calv/playground-gitversion')) {
+            $Expected += 'SonarCloud Code Analysis'
+        }
         $Ruleset = Get-DesiredRuleset `
             -Policy $script:Policy `
             -RepositoryName $Repository `
@@ -194,6 +201,10 @@ Describe 'Get-DesiredRuleset' -Tag 'Unit' {
 
     It 'Requires SonarCloud alongside Agentizr CI checks after its exclusion is removed' {
         $Policy = $script:Policy | ConvertTo-Json -Depth 100 | ConvertFrom-Json -Depth 100
+        $Policy.publicRepository.sonarCloudGateExclusions += 'f2calv/agentizr'
+        $ExcludedRuleset = Get-DesiredRuleset -Policy $Policy -RepositoryName 'f2calv/agentizr' -Visibility public
+        @($ExcludedRuleset.rules | Where-Object type -eq 'required_status_checks')[0].parameters.required_status_checks.context |
+            Should -Not -Contain 'SonarCloud Code Analysis'
         $Policy.publicRepository.sonarCloudGateExclusions = @(
             $Policy.publicRepository.sonarCloudGateExclusions | Where-Object { $_ -ne 'f2calv/agentizr' }
         )
