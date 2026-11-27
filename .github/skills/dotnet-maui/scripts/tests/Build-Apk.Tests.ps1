@@ -39,6 +39,39 @@ Describe 'Get-ApkDisplayVersion' {
     }
 }
 
+Describe 'Get-ApkOutputDirectory' {
+    BeforeEach {
+        $script:outputRoot = Join-Path $TestDrive ([guid]::NewGuid().ToString('N'))
+        New-Item -ItemType Directory -Path $script:outputRoot | Out-Null
+        $script:localFile = Join-Path $script:outputRoot 'build-apk.local.psd1'
+    }
+
+    It 'uses the default output directory when no setting exists' {
+        Get-ApkOutputDirectory -Root $script:outputRoot | Should -Be (Join-Path $script:outputRoot 'artifacts/apk')
+    }
+
+    It 'uses the configured absolute output directory' {
+        $output = Join-Path $script:outputRoot 'output'
+        Set-Content -LiteralPath $script:localFile -Value "@{ OutputDirectory = '$output' }"
+        Get-ApkOutputDirectory -Root $script:outputRoot | Should -Be $output
+    }
+
+    It 'prefers an explicit directory over even an invalid local configuration' {
+        Set-Content -LiteralPath $script:localFile -Value "@{ Unknown = 'value' }"
+        $output = Join-Path $script:outputRoot 'explicit'
+        Get-ApkOutputDirectory -Root $script:outputRoot -OutputDirectory $output -ExplicitOutputDirectory $true | Should -Be $output
+    }
+
+    It 'rejects invalid local settings' -ForEach @(
+        @{ Data = "@{ Unknown = 'value' }" }
+        @{ Data = "@{ OutputDirectory = 'relative' }" }
+        @{ Data = "@{ OutputDirectory = '' }" }
+    ) {
+        Set-Content -LiteralPath $script:localFile -Value $Data
+        { Get-ApkOutputDirectory -Root $script:outputRoot } | Should -Throw
+    }
+}
+
 Describe 'Build-Apk' {
     BeforeEach {
         $root = Join-Path $TestDrive 'repo'
@@ -54,7 +87,7 @@ Describe 'Build-Apk' {
             Code           = 42
             DisplayVersion = '0.0.0-local'
         }
-        $script:PublishDirectory = Join-Path $destination 'publish'
+        $script:PublishDirectory = $null
         $script:PublishArguments = $null
         $script:Commands = @()
         Mock Invoke-Aapt2 { "package: name='app' versionCode='42' versionName='x'" }
@@ -67,6 +100,7 @@ Describe 'Build-Apk' {
         $script:PublishingDotNet = {
             $global:LASTEXITCODE = 0
             if ($args[0] -ne 'publish') { return }
+            $script:PublishDirectory = $args[[Array]::IndexOf($args, '-o') + 1]
             $script:SigningDuringPublish = @{
                 KeyStore = $env:AndroidKeyStore
                 Path     = $env:AndroidSigningKeyStore
@@ -92,6 +126,7 @@ Describe 'Build-Apk' {
             $script:Commands += $args[0]
             if ($args[0] -ne 'publish') { return }
             $script:PublishArguments = @($args)
+            $script:PublishDirectory = $args[[Array]::IndexOf($args, '-o') + 1]
             New-Item -ItemType Directory -Path $script:PublishDirectory -Force | Out-Null
             Set-Content -LiteralPath (Join-Path $script:PublishDirectory 'app-Signed.apk') -Value 'apk'
             'Build succeeded.'
@@ -112,6 +147,7 @@ Describe 'Build-Apk' {
         $apk.Path | Should -Be (Join-Path $script:Apk.Destination 'example-app-1.2.3-local.abc1234-42.apk')
         Test-Path -LiteralPath $apk.Path | Should -BeTrue
         Test-Path -LiteralPath $script:PublishDirectory | Should -BeFalse
+        $script:PublishDirectory | Should -BeLike "$(Join-Path $root 'artifacts/apk/staging-*')*"
         $apk.Sha256 | Should -Match '^[0-9a-f]{64}$'
     }
 
@@ -141,6 +177,8 @@ Describe 'Build-Apk' {
 
     It 'Fails when no signed APK is produced' {
         Mock Invoke-DotNet {
+            if ($args[0] -ne 'publish') { $global:LASTEXITCODE = 0; return }
+            $script:PublishDirectory = $args[[Array]::IndexOf($args, '-o') + 1]
             New-Item -ItemType Directory -Path $script:PublishDirectory -Force | Out-Null
             $global:LASTEXITCODE = 0
         }
@@ -149,6 +187,8 @@ Describe 'Build-Apk' {
 
     It 'Fails when the packaged version code is stale' {
         Mock Invoke-DotNet {
+            if ($args[0] -ne 'publish') { $global:LASTEXITCODE = 0; return }
+            $script:PublishDirectory = $args[[Array]::IndexOf($args, '-o') + 1]
             New-Item -ItemType Directory -Path $script:PublishDirectory -Force | Out-Null
             Set-Content -LiteralPath (Join-Path $script:PublishDirectory 'app-Signed.apk') -Value 'apk'
             $global:LASTEXITCODE = 0
@@ -186,6 +226,7 @@ Describe 'Build-Apk' {
 
         $script:SigningDuringPublish.KeyStore | Should -Be 'true'
         $script:SigningDuringPublish.Exists | Should -BeTrue
+        $script:SigningDuringPublish.Path | Should -BeLike "$(Join-Path $root 'artifacts/apk/staging-*')*"
         $script:SigningDuringPublish.Alias | Should -Be 'example-sideload'
         $script:SigningDuringPublish.Password | Should -Be 'test-password'
         $apk.SignedWith | Should -Be 'sideload keystore (environment)'
@@ -224,6 +265,28 @@ Describe 'Build-Apk' {
         Mock Invoke-DotNet $script:PublishingDotNet
 
         { Build-Apk @script:Apk } | Should -Throw '*without ANDROID_SIGNING_KEYSTORE_PASSWORD*'
+    }
+
+    It 'preserves a different existing APK and the staged build' {
+        New-Item -ItemType Directory -Path $script:Apk.Destination -Force | Out-Null
+        $target = Join-Path $script:Apk.Destination 'example-app-0.0.0-local-42.apk'
+        Set-Content -LiteralPath $target -Value 'previous apk'
+        Mock Invoke-DotNet $script:PublishingDotNet
+
+        { Build-Apk @script:Apk } | Should -Throw '*already exists with different contents*'
+        Get-Content -LiteralPath $target | Should -Be 'previous apk'
+        Test-Path -LiteralPath (Join-Path $script:PublishDirectory 'app-Signed.apk') | Should -BeTrue
+    }
+
+    It 'accepts an identical existing APK and cleans staging' {
+        New-Item -ItemType Directory -Path $script:Apk.Destination -Force | Out-Null
+        $target = Join-Path $script:Apk.Destination 'example-app-0.0.0-local-42.apk'
+        Set-Content -LiteralPath $target -Value 'apk'
+        Mock Invoke-DotNet $script:PublishingDotNet
+
+        $apk = Build-Apk @script:Apk
+        $apk.Path | Should -Be $target
+        Test-Path -LiteralPath $script:PublishDirectory | Should -BeFalse
     }
 }
 

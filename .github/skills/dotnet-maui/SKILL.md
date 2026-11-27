@@ -110,23 +110,23 @@ For deferrable work that must continue after the app closes, such as backing up 
 
 ### 7. Build Sideload APKs
 
-For testing on your own devices without a store, build a Release APK signed with a sideload keystore
-that stays the same across builds, so each build installs over the last and keeps sign-in and settings.
+For sideload tests, use a Release APK with a stable keystore so updates preserve sign-in and settings.
 
 - Locally, run [`scripts/Build-Apk.ps1`](scripts/Build-Apk.ps1) through a repository-root
-  `build-apk.ps1` shim. Resolve it from `~/.copilot/skills/dotnet-maui/scripts`, then from a sibling
-  clone of this repository, as the containers-workflows shims do, and pass `-RepositoryRoot`,
+  `build-apk.ps1` shim. Resolve it from a sibling clone of this repository, then from
+  `~/.copilot/skills/dotnet-maui/scripts`, and pass `-RepositoryRoot`,
   `-Project` and the keystore's `-KeyAlias`, `-KeyVaultKeystoreSecret` and `-KeyVaultPasswordSecret`.
   A `build-apk.sh` shim calls the PowerShell one. The script signs from
   `ANDROID_SIGNING_KEYSTORE_BASE64`/`_PASSWORD`, else the Key Vault in `ANDROID_SIGNING_KEY_VAULT`,
   else the debug key, and `-Install` replaces the app over `adb`.
-- The script defaults to Release. Pass `-Configuration Debug` when unpublished sibling projects
-  or development diagnostics are required; signing and upgrade-safe version codes still apply.
-  Debug APK filenames use a `debug` label. An installed skill must support the option; otherwise
-  invoke the reviewed workspace helper directly without overwriting the installed skill.
-  Sideload APKs must set `EmbedAssembliesIntoApk=true`, including Debug: its default fast-deployment
-  package can contain no managed assemblies and fail at startup without an IDE.
-- Before copying an APK to a sharing folder, verify its signature with `apksigner`, confirm the
+- The helper stages signing and publish files under the checkout, then copies only the APK to
+  `-OutputDirectory` or the gitignored `build-apk.local.psd1` setting. Keep the checkout unsynchronized.
+- The script defaults to Release. Use `-Configuration Debug` for unpublished sibling projects or
+  diagnostics: signing and version codes still apply, and filenames have a `debug` label. If the
+  installed skill lacks this option, invoke the reviewed workspace helper without overwriting it.
+  Sideload APKs need `EmbedAssembliesIntoApk=true`, including Debug: fast deployment can otherwise
+  omit managed assemblies and fail outside an IDE.
+- Before sharing an APK, verify its signature with `apksigner`, confirm the
   intended debuggable state, embedded managed assemblies and absence of private settings. Verify the copied
   file's SHA-256 against the build artifact. If `apksigner` rejects a stale `JAVA_HOME`, select
   an installed JDK in the verification process only; do not change the workstation environment.
