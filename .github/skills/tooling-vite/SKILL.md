@@ -59,6 +59,8 @@ Follow the caller's installation, build/test and deployment permissions.
 1. With authorization, run existing type checks and production builds and inspect generated
    paths. A successful build does not establish offline behavior, accessibility or correct routing.
 2. Verify preview at the intended base, including direct navigation, asset URLs and reloads.
+   Preview re-evaluates configuration: supply the same base environment as the build. Rebuild
+   current sources before artifact-serving browser tests; do not assume their runner builds `dist`.
    A successful root preview is not proof of project-subpath hosting.
 3. If offline support is selected, use the PWA skill's production tests. Do not cache HMR responses
    or infer worker behavior from a development demo.

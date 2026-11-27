@@ -57,7 +57,8 @@ Neither Vite nor D3 is required. Follow existing execution and deployment approv
    before migration. An older tab must not overwrite migrated data with an old schema.
 5. Distinguish first visit, offline-ready, offline-but-unsaved, waiting update and failed update.
    First-ever offline visits cannot work without prior caching; installation alone does not protect
-   documents from eviction or storage failure.
+   documents from eviction or storage failure. Record background cache notifications separately
+   rather than replacing foreground save or recovery errors.
 
 ### 4. Validate on production output
 

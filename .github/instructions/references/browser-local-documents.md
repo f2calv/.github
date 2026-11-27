@@ -38,6 +38,8 @@ failure-surfacing and accessibility invariants.
 1. Use a format identity, schema version and data envelope. Parse into `unknown`, validate the
    complete structure and limits, migrate explicitly supported older formats, then validate again.
    Reject future versions without overwriting. Never merge untrusted objects into app configuration.
+   Bump the format when older readers would silently discard persisted editing protections;
+   coordinate closing/updating old clients before publishing migrated documents.
 2. Validate units, finite values, item kinds, IDs, references and resource consistency. Bound file
    size, nesting/collection sizes and string lengths before expensive work.
 3. On startup failure retain original readable bytes and offer download, retry or explicit reset.
@@ -55,4 +57,6 @@ failure-surfacing and accessibility invariants.
 With permission, exercise rejected commands, undo/redo, schema migration/future versions,
 oversized/malformed imports, denied/quota-failed storage and conflicting tabs. For reload or
 worker updates, finish/cancel gestures and flush successful persistence first; save failure blocks
-reload and offers recovery/export. Update ownership remains with the app's service-worker integration.
+ordinary reload and offers recovery/export. Recovery mode may explicitly update the application
+without rewriting unreadable or unsupported document bytes. Update ownership remains with the
+app's service-worker integration.
