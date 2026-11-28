@@ -85,6 +85,28 @@ One shared AppHost can serve several entry assemblies or launch profiles. Verify
 Do not require every entry point to expose a `Program` marker. Add one where an integration-test host
 or another consumer needs it.
 
+### Feature Composition
+
+Use `AppHost.Features.cs` for role-gated application services, workers, shared prerequisites and
+background supervision. Use `AddFeatures(builder, enabledFeatures, ...)` for role composition and
+`AddBackgroundFeatures(builder, enabledFeatures)` for late feature registration and supervision.
+Treat the validated role set as read-only; retain concrete parameter types where private-helper
+analyzers require them. Put genuine application dependencies after the role set. Retain an existing
+derived host-state return where later wiring needs it; do not invent one for signature symmetry.
+Prefer small per-role helpers that return early when disabled.
+
+Keep HTTP policies/controllers, frontend and transport setup in their own composition concerns.
+Capability-specific helpers may be invoked at their dependency-required position in the feature
+pipeline; their actual protocol registration belongs in the corresponding protocol concern.
+
+Preserve registration order when extracting the partial. If authentication or another capability
+contributes state needed by feature wiring, keep explicit stages rather than hiding the dependency
+inside a callback or moving all registration into one mixed helper. Complete background registration
+before adding one supervisor, including transport-owned background companions, and bypass both for
+finite migration modes. Preserve existing always-on metadata options: a metadata-only composition
+can need supervision even without an ordinary role worker. Reuse application-owned registration
+primitives; the partial owns role selection, not their domain implementation.
+
 ### Finite Migration or Administrative Mode
 
 For Kubernetes-hosted EF Core applications, prefer one externally orchestrated migration Job using
