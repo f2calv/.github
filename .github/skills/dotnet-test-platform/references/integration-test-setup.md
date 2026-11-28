@@ -26,6 +26,8 @@ under the always-on [testing instructions](../../../instructions/dotnet.testing.
   as `ConfigurationManager`; do not assume `IConfigurationRoot` implements `IDisposable`.
 - Give each in-process host a unique EF InMemory database name, so mutable fixture rows cannot leak
   across hosts even when tests run sequentially. Prove isolation with a two-host regression.
+- Standalone authentication fixtures use `UseEphemeralDataProtectionProvider()` so host startup
+  neither reads nor writes a developer's persisted Data Protection key ring.
 - Preserve the built-in options pipeline when startup performs async options validation. Supply
   synthetic fixture configuration or `PostConfigure<T>` instead of replacing `IOptions<T>` with
   `OptionsWrapper<T>`.
