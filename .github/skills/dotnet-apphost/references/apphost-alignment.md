@@ -124,8 +124,13 @@ applications; only their role identifiers, migrator types and required dependenc
 
 Apply `--migrate` before validating daemon-role selections, so unrelated invalid roles do not block
 the finite job. Normal daemon selection still validates, and database/configuration prerequisites
-remain required. When migrating an existing host to this precedence, confirm the behavior change
-and test both explicit override and normal rejection without mutating configured roles.
+remain required. Bind configured roles without eager data-annotation validation before this
+override; an eagerly validating bind-and-get helper would bypass the intended precedence.
+Preserve required configuration sections and application-specific defaults. Effective selection
+must explicitly reject null, empty, whitespace-only and separator-only strings before checking
+unknown names and incompatible combinations. When migrating an existing host to this precedence,
+confirm the behavior change and test both explicit override and normal rejection without mutating
+configured roles, including the configuration-bootstrap path rather than only the typed helper.
 Keep existing configured migration-role identifiers; do not rename them to match the CLI argument.
 
 ### Worker-Only or Ingestion Mode
