@@ -86,6 +86,9 @@ Choose the source according to the reuse boundary:
   the path is the link, so never bump either when the subchart's content changes.
 * Use aliases when one dependency appears more than once for distinct responsibilities.
 * Put each dependency condition on the alias path that consumers configure.
+* Keep startup role selectors under their workload alias, not shared environment values; shared
+  selectors can override a migration alias's defaults. Render with consumer overrides to verify
+  each alias's effective role.
 
 After dependency changes, update `Chart.lock` with the repository's standard Helm command. Do not
 commit generated dependency archives unless the repository explicitly treats them as source.
