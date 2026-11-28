@@ -13,6 +13,9 @@ procedures live in skills.
 - **Never run tests without asking.** They may be integration tests that need credentials or
   services; offer a yes/no choice first.
 - **Read before writing**: consult the repository's notes and conventions for a subsystem first.
+- **Normalize console logs before searching**: `kubectl logs` can contain ANSI colour escape
+  sequences between words and values, causing false-negative text or regex matches. Strip those
+  sequences before filtering, and re-check normalized output before claiming an event is absent.
 - **Use command-line `git` with absolute paths** (`git -C <path> ...`); never rely on a `cd`
   persisting, and never use graphical git integrations.
 - **Confirm alternate checkouts**: before using another clone, secondary checkout or worktree,
