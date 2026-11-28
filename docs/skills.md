@@ -14,6 +14,7 @@ gate rejects a stale or missing row.
 | [MkDocs and Pages](../.github/skills/docs-mkdocs/SKILL.md) | `1.0.0` | Public documentation sites, pull-request validation and coordinated Pages publication that preserves catalogs and chart feeds |
 | [ADR authoring](../.github/skills/docs-adr/SKILL.md) | `1.0.5` | Evidence-backed architecture decisions kept current across sessions, with optional GitHub issues labelled adr |
 | [Architecture diagrams](../.github/skills/docs-architecture-diagrams/SKILL.md) | `1.1.1` | Top-down Mermaid views from system context to components, runtime scenarios, flows and dependency graphs, with README versus `docs/` placement |
+| [Document conversion](../.github/skills/document-conversion/SKILL.md) | `1.0.0` | Local Markdown-to-PDF rendering, embedded-text extraction to Markdown drafts and PDF page previews |
 | [Repository baseline](../.github/skills/github-repository-baseline/SKILL.md) | `1.1.2` | Auditing and reconciling GitHub settings, default-branch rules and analysis requirements |
 | [Repository privacy](../.github/skills/repository-privacy/SKILL.md) | `1.3.0` | Checking public changes for personal data, credentials and private-system details; stripping agent attribution before a push |
 | [Issues and pull requests](../.github/skills/github-issues-and-pull-requests/SKILL.md) | `1.0.4` | Issue quality, pull request descriptions, review findings and merge readiness |

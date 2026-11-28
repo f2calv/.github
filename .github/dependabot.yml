@@ -38,9 +38,11 @@ updates:
       interval: weekly
       time: "04:00"
 
-  #Lint, type-check and test pins for the Python skill library helper.
+  #Independent locked Python tooling projects.
   - package-ecosystem: uv
-    directory: /
+    directories:
+      - /
+      - /.github/skills/document-conversion
     schedule:
       interval: weekly
       time: "04:00"

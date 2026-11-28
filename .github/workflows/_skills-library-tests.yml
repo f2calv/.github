@@ -73,3 +73,39 @@ jobs:
 
       - name: docker compose run --rm bash-tests
         run: docker compose run --rm bash-tests
+
+  document-conversion:
+    runs-on: ${{ inputs.runs-on }}
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: .github/skills/document-conversion
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      #setup-uv publishes no floating major tag.
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          version: 0.13.6
+
+      - name: Install native PDF libraries and a fallback font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core libharfbuzz-subset0 libpango-1.0-0 libpangoft2-1.0-0
+
+      - name: uv sync --locked
+        run: uv sync --locked --extra preview --extra render --group test
+
+      - name: Check formatting and lint
+        run: |
+          uv run --no-sync ruff format --check
+          uv run --no-sync ruff check
+
+      - name: uv run mypy
+        run: uv run --no-sync mypy
+
+      - name: uv run pytest
+        run: uv run --no-sync pytest
