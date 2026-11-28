@@ -80,7 +80,9 @@ editing that surface.
 * Require explicit approval before host sockets, sensitive mounts, capabilities, security
   overrides or privileged mode.
 * Detail: [container authoring](./references/container-authoring.md#choose-the-container-model);
-  for a small tooling repository, start from the [minimal tooling example](./examples/minimal-tooling.md).
+  start with the [PowerShell tooling example](./examples/minimal-tooling.md) or
+  the [Python tooling example](./examples/python-tooling.md), which also shows when
+  to extend the base image for native libraries.
 
 ### 3. Author `devcontainer.json`
 
@@ -170,4 +172,5 @@ symptom table.
   new reason, recorded in the [troubleshooting guide](./references/troubleshooting.md).
 * Keep the minimal example's Feature options, Pester version, lifecycle script and extension lists
   synchronized; distinguish static validation from an approved container rebuild.
+* Keep the Python example's image, dependency setup and optional native package list synchronized.
 * Keep the SKILL.md step summaries in step with the reference files they link.
