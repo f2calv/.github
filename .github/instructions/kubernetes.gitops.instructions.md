@@ -122,6 +122,8 @@ src/
 - When adding a deployment backed by an external chart that supports ingress, include the full
   ingress configuration but leave it commented out in the initial commit. That gives a
   ready-to-enable template without exposing the service before it has been verified.
+- For a new API used through a path-restricted ingress, update only the intended route allowlist and
+  verify the externally reachable path and its authorization; an internal probe does not verify ingress.
 
 ## Secrets
 
