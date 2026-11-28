@@ -70,6 +70,17 @@ rules:
   configuration, environment or wire boundaries use a `static class` of `nameof()` constants, with
   an `IReadOnlySet<string> ValidNames` built by reflection when startup validation needs it.
 
+## Extension Methods
+
+- Check production callers across the solution before adding or retaining an extension method.
+  A single caller is a refactoring signal, not an automatic deletion rule; tests do not establish
+  independent reuse.
+- When an extension only extracts that caller's logic or hides application composition, move the
+  implementation into its owning type as a private or ordinary method. Do not replace it with a
+  thin forwarding wrapper.
+- Retain extensions with a genuine reusable receiver contract, framework integration requirement
+  or supported external consumers. Do not judge a published API from local caller counts alone.
+
 ## Application Wiring
 
 - `Program.cs` is wiring only in hosted applications: configuration, DI, logging, middleware or

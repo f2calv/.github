@@ -188,6 +188,12 @@ Registration and mapping must agree for controllers, gRPC, MCP, hubs, Razor Page
 Treat static files and Razor Pages as endpoint categories during inventory. A disabled feature must
 not leave discovery metadata or routes whose dependencies cannot resolve.
 
+For single-host HTTP composition, keep controller discovery, API policies and authentication
+registration in `AppHost.WebApi.cs`, with ordered middleware and route orchestration in
+`AppHost.Endpoints.cs`. Protocol and frontend concerns retain their own helpers. Apply the shared
+[extension-method guidance](../../../instructions/dotnet.csharp.instructions.md#extension-methods)
+when consolidating application-owned wiring; preserve backend service implementations and lifetimes.
+
 ### Shared Infrastructure Deduplication
 
 When several features require one cache, database, channel, gRPC stack or event-stream owner, use an
