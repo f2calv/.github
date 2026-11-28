@@ -103,6 +103,31 @@ The finite mode:
 - does not expose a Service or HTTP probes;
 - completes with an explicit success/failure process result.
 
+For a dedicated `AppHost.Migrate.cs`, keep the application-local helpers in lifecycle order:
+
+| Helper | Responsibility |
+| --- | --- |
+| `ParseMigrationMode` | Return configuration arguments and the exact `--migrate` selection; remove only that mode argument |
+| `ApplyMigrationOverride` | Apply the override to typed feature configuration without mutation, then return its validated effective role set |
+| `AddDatabaseMigration` | Register the scoped migrator and its options here; reuse only general persistence registration for database prerequisites |
+| `RunDatabaseMigrationAsync` | Create an owned async scope here, resolve the migrator and await it with the supplied cancellation token |
+
+Keep the conditional migration branch in `AppHost.cs`: register dependencies, build a disposable
+host, await migration without starting it or mapping endpoints, then return success. Let failures
+reach the existing top-level failure boundary. Preserve configuration, logging and telemetry order.
+Other finite modes own their argument handling; do not hide their filtering inside the migration parser.
+
+Keep migration-specific registration and scoped execution in this partial, not in extension-method
+wrappers or general database registration. The database migrator owns schema/data operations; the
+partial owns composition and execution. Use the same helper signatures and block structure across
+applications; only their role identifiers, migrator types and required dependencies should differ.
+
+Apply `--migrate` before validating daemon-role selections, so unrelated invalid roles do not block
+the finite job. Normal daemon selection still validates, and database/configuration prerequisites
+remain required. When migrating an existing host to this precedence, confirm the behavior change
+and test both explicit override and normal rejection without mutating configured roles.
+Keep existing configured migration-role identifiers; do not rename them to match the CLI argument.
+
 ### Worker-Only or Ingestion Mode
 
 A worker-only role may build an ASP.NET host for health/status endpoints while omitting the runtime
