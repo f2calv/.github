@@ -1,0 +1,17 @@
+### Whisper ASR template
+
+@baseUrl = {{$dotenv WHISPER_ASR_BASE_URL}}
+@audioFile = {{$dotenv WHISPER_AUDIO_FILE}}
+
+### Transcribe compatible PCM WAV
+# @name transcribePcm
+# @note Uploads the selected recording and uses inference compute. Confirm the destination and file.
+POST {{baseUrl}}/asr?encode=false&task=transcribe&language=en&output=json
+Content-Type: multipart/form-data; boundary=----WhisperAsrBoundary
+
+------WhisperAsrBoundary
+Content-Disposition: form-data; name="audio_file"; filename="audio.wav"
+Content-Type: audio/wav
+
+< {{audioFile}}
+------WhisperAsrBoundary--
