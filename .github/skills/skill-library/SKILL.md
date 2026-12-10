@@ -8,9 +8,12 @@ description: 'Version, package, release and install skills as Spec Kit extension
 Each skill in `.github/skills/` is an independently versioned component, released as a Spec Kit
 extension. The [ADR](https://github.com/f2calv/.github/blob/main/docs/adr-0001-skill-library-distribution.md)
 records the design and delivery status.
-Native consumption of the folders is unchanged. Tooling needs PowerShell 7.4+, Git and Mike Farah
+Native consumption of the folders is unchanged. Tooling needs PowerShell 7.6+, Git and Mike Farah
 `yq` v4 on Linux, macOS or Windows; install `yq` with `winget install MikeFarah.yq`, `brew install yq`
 or your Linux package manager.
+
+Before running scripts, use the [runtime preflight and installation choices](references/powershell-runtime.md).
+The Bash/Python consumer helpers do not require PowerShell, but installed skills' scripts may.
 
 ## Sidecar
 
@@ -82,6 +85,8 @@ Use the managed bootstrap rather than copying skills by hand. Read [installation
 
 ## Maintaining This Skill
 
+- Runtime installation sources, supported stable/LTS releases, WSL-native execution and packaged
+  copies of the shared runtime guide whenever prerequisites or distribution behavior changes.
 - New framework files (scripts, schemas, bootstrap files, test setup) go into the upstream
   [vendoring manifest](https://github.com/f2calv/.github/blob/main/.github/skills/skill-library-vendoring/framework.yaml)
   in the same change, and must read repository-specific values from

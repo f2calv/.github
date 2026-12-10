@@ -1,8 +1,12 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.1.0
+version: 2.0.0
 facets: [containers]
 related:
   - id: containers-tooling
     reason: Set up and select a toolchain satisfying the shared build and deployment contract.
   - id: dotnet-release-train
     reason: Verify publication before an explicitly approved image or workload rollout.
+  - id: skill-library
+    reason: PowerShell runtime preflight and installation guidance bundled with this skill.
+externalFiles:
+  - .github/skills/skill-library/references/powershell-runtime.md

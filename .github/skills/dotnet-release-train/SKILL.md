@@ -6,6 +6,8 @@ argument-hint: '[start={tooling|<first-producer>}] [packages={all|internal}]'
 
 # .NET Release Train
 
+Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
+
 Move across .NET repositories in package order. Finish and publish each producer before
 updating its consumers. Use the repositories' existing branches, workflows, package holds, and
 release conventions rather than maintaining a separate release state machine.

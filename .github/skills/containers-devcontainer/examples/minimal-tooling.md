@@ -20,14 +20,14 @@ recommendations instead of replacing a repository's established set.
 | Capability | Owner | Not another installation path |
 | --- | --- | --- |
 | Debian environment and non-root `vscode` user | Official base image | No custom Dockerfile or startup package upgrade |
-| PowerShell 7.4 release line | Official PowerShell Feature major 2 | No second PowerShell Feature or lifecycle installer |
+| PowerShell 7.6 release line | Official PowerShell Feature major 2 | No second PowerShell Feature or lifecycle installer |
 | Pester 5.7.1 | The same Feature's `modules` option | No `Install-Module` in post-create |
 | Tool verification | Post-create script | Imports the existing module and prints versions; does not execute tests |
 | PowerShell, JSON and YAML editor support | Explicit extension lists | No extra language-runtime installation solely for an editor extension |
 
 The image/distribution and tool versions are a concrete example, not a permanent fleet baseline.
 Recheck publisher support and repository CI requirements before adoption. The PowerShell Feature's
-`version` selects the 7.4 line, not an exact patch. Its `modules` option pins Pester independently.
+`version` selects the 7.6 line, not an exact patch. Its `modules` option pins Pester independently.
 If the image already supplies PowerShell, reconcile ownership rather than installing it again.
 
 The [official Feature metadata](https://github.com/devcontainers/features/blob/main/src/powershell/devcontainer-feature.json)

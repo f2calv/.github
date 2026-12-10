@@ -1,3 +1,8 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.0.2
+version: 2.0.0
 facets: [kubernetes]
+externalFiles:
+  - .github/skills/skill-library/references/powershell-runtime.md
+related:
+  - id: skill-library
+    reason: PowerShell runtime preflight and installation guidance bundled with this skill.

@@ -69,6 +69,10 @@ Remove-Item Env:SPECKIT_CATALOG_URL
 `--script sh` and `--script py` select the Bash and Python variants of the helper instead; the
 command's `scripts` map names all three, and their behaviour is identical.
 
+These variants remove the installer's PowerShell dependency only. Before executing an installed
+skill's `.ps1` script, follow the [runtime preflight](powershell-runtime.md) in the environment where
+it will run.
+
 Then use `/speckit-skill-library search architecture`, `/speckit-skill-library install docs-adr` and
 `/speckit-skill-library load docs-adr`. The command plans the install, asks which related skills to
 add and runs `specify extension add` for each skill in dependency order. Spec Kit verifies each

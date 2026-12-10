@@ -80,6 +80,10 @@ For each repository:
 
 ### 3. Generate Or Check
 
+Complete the [runtime preflight and installation choice](../../skill-library/references/powershell-runtime.md)
+in the execution environment first. From Bash, use `pwsh -NoLogo -NoProfile -NonInteractive -File`
+before the script path below; do not substitute a manually composed file when the runtime is absent.
+
 From the central repository root, generate a tracked file:
 
 ```powershell

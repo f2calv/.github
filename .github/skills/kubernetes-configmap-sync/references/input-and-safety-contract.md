@@ -4,7 +4,7 @@ Read before constructing an invocation or evaluating the tool's payload, path an
 
 ## Inputs And Prerequisites
 
-PowerShell 7.4+, Git and Mike Farah `yq` v4 must be installed locally. No tool installation,
+PowerShell 7.6+, Git and Mike Farah `yq` v4 must be installed locally. No tool installation,
 network access, cloud operation, commit or push is performed by the script.
 
 `SourceRoot` is an explicit absolute directory, independent of the script installation path.

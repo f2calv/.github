@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 Set-StrictMode -Version 3.0
 
 $env:GIT_AUTHOR_NAME = $env:GIT_COMMITTER_NAME = 'Test'

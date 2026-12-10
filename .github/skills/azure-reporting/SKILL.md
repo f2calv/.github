@@ -1,10 +1,12 @@
 ---
 name: azure-reporting
 description: 'Report Azure costs, usage and list prices from the command line: subscription cost by service, resource group or meter (AKS, storage, AI and others), Azure OpenAI and Foundry token usage per deployment from Azure Monitor, retail prices in any currency, and per-call or per-feature cost estimates. Use when asked what something costs or will cost, why a bill changed, or how many tokens a model deployment used.'
-compatibility: 'The scripts require PowerShell 7.4 and an authenticated Azure CLI; the retail price script needs neither credentials nor the CLI.'
+compatibility: 'The scripts require PowerShell 7.6 and an authenticated Azure CLI; the retail price script needs neither credentials nor the CLI.'
 ---
 
 # Azure Reporting
+
+Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
 
 ## Overview
 

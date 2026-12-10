@@ -2,10 +2,12 @@
 name: dotnet-cleanup
 description: 'Inventory and classify .NET projects before naming/folder changes; audit C# type layout, naming, constructors, ILogger templates and IDE/CA diagnostics. Use for project-role inventories, distinguishing test suites from test-support libraries and integration hosts, source cleanup or convention drift. .editorconfig rule changes belong to tooling-editorconfig.'
 argument-hint: 'mode={audit|fix-logging|format} repository=<path> [audit={Layout|Naming|Constructors|Logging}]'
-compatibility: 'Requires PowerShell 7.4 and git. Formatter mode also requires the repository .NET SDK and restored projects.'
+compatibility: 'Requires PowerShell 7.6 and git. Formatter mode also requires the repository .NET SDK and restored projects.'
 ---
 
 # .NET Cleanup
+
+Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
 
 Audit and repair measured C# convention drift without mixing mechanical cleanup with behavioral
 changes. The shared C# and .NET instructions remain authoritative; this skill supplies repeatable

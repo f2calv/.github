@@ -57,8 +57,9 @@ services:
         bats .github/skills/skill-library/scripts/tests/bash
 
   pester-tests:
-    #The PowerShell images publish no major alias; 7.5 is the newest minor with an Ubuntu 24.04 variant.
-    image: mcr.microsoft.com/powershell:7.5-ubuntu-24.04
+    #No stable PowerShell 7.6 image tag is available; install its stable package in this test service.
+    #Ubuntu publishes no major-only tag; retain the supported LTS release.
+    image: ubuntu:24.04
     profiles: [test]
     restart: "no"
     working_dir: /repo
@@ -76,11 +77,17 @@ services:
       - -ec
       - |
         apt-get update -qq > /dev/null && apt-get install -y -qq --no-install-recommends git curl ca-certificates > /dev/null
+        curl -fsSL https://packages.microsoft.com/config/ubuntu/24.04/packages-microsoft-prod.deb -o /tmp/packages-microsoft-prod.deb
+        dpkg -i /tmp/packages-microsoft-prod.deb > /dev/null
+        rm /tmp/packages-microsoft-prod.deb
+        apt-get update -qq > /dev/null
+        apt-get install -y -qq --no-install-recommends 'powershell=7.6.*' > /dev/null
         git config --global --add safe.directory '*'
         curl -fsSL "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_$$(dpkg --print-architecture)" -o /usr/local/bin/yq
         chmod +x /usr/local/bin/yq
         pwsh -NoProfile -Command '
           $$ErrorActionPreference = "Stop"
+          if ($$PSVersionTable.PSVersion -lt [version]"7.6") { throw "PowerShell 7.6 or later is required." }
           if (-not (Get-Module Pester -ListAvailable | Where-Object Version -EQ "5.7.1")) {
             Install-Module Pester -RequiredVersion 5.7.1 -Scope CurrentUser -Force
           }

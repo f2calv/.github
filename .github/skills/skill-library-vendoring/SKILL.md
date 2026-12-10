@@ -5,6 +5,8 @@ description: Adopt or upgrade the skill-library framework (tooling, Spec Kit boo
 
 # Skill Library Vendoring
 
+Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
+
 Copy the [skill-library](../skill-library/SKILL.md) framework into a target repository and keep it
 current from `skill-library/X.Y.Z` release tags. The target authors its own skills, publishes its own
 catalog and never depends on this repository at run time.
@@ -34,7 +36,7 @@ and every file's SHA-256. Commit it with the synced files.
 
 ## Adopt
 
-Needs PowerShell 7.4+, Git and Mike Farah `yq` v4.
+Needs PowerShell 7.6+, Git and Mike Farah `yq` v4.
 
 1. In this repository, `git fetch --tags`. Preview, then sync into a clean branch of the target:
 

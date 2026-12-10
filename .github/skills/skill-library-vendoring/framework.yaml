@@ -2,6 +2,7 @@
 # skill-library/X.Y.Z tag (ADR 0004). A sync overwrites managed paths while the target's copy still
 # matches its lock record; seeded paths are created once from `from` and then belong to the target.
 # Add every new framework file here; tests/Framework.Tests.ps1 checks existence and neutrality.
+# The managed skill-library directory includes references/powershell-runtime.md.
 managed:
   - path: .github/skills/skill-library/
     exclude:

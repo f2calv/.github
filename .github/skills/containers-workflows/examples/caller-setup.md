@@ -55,7 +55,7 @@ The remaining keys map to the implementation's parameters:
 ## Invocation and Side Effects
 
 Run from the application root: some underlying tooling resolves local tools/configuration there.
-Start with the preview, using PowerShell 7.4 or later:
+Start with the preview, using PowerShell 7.6 or later:
 
 ```powershell
 ./deploy.ps1 -WhatIf

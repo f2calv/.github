@@ -6,13 +6,15 @@ argument-hint: '[build|deploy] [repository=path] [options...]'
 
 # Container Workflows
 
+Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
+
 Build container images and deploy application artifacts without copying orchestration logic between
 repositories. Repository-root PowerShell and Bash files remain stable entry points and resolve the
 implementations bundled here.
 
 ## Prerequisites
 
-- PowerShell 7.4 or later
+- PowerShell 7.6 or later
 - Docker CLI and Buildx for cache-only builds, publication and deployment registry inspection;
   Podman supports explicit native-platform local builds with `-Load` or `-Run`
 - Git and yq for deployments

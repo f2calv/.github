@@ -1,5 +1,5 @@
 #!/usr/bin/env pwsh
-#Requires -Version 7.4
+#Requires -Version 7.6
 <#
 .SYNOPSIS
 Publishes every unreleased skill version as GitHub Release <id>/X.Y.Z and builds the GitHub Pages catalog site.

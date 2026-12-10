@@ -5,6 +5,8 @@ description: 'Bootstrap a new or existing repository with GitHub Spec Kit and th
 
 # Spec Kit Bootstrap
 
+Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
+
 Add Spec Kit's project scaffolding and a reproducible development environment, then hand off to
 the first bounded feature. Do not retroactively specify an entire existing application or start
 implementation merely because bootstrap was requested.

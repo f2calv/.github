@@ -5,7 +5,7 @@
   "remoteUser": "vscode",
   "features": {
     "ghcr.io/devcontainers/features/powershell:2": {
-      "version": "7.4",
+      "version": "7.6",
       "modules": "Pester==5.7.1",
       "preserveHistory": false
     }

@@ -2,7 +2,7 @@
 
 PowerShell tools in the [repository baseline skill](../.github/skills/github-repository-baseline/SKILL.md)
 audit and create GitHub repositories with consistent settings. Run the examples from this
-repository's root. They require PowerShell 7.4 or later, Git and an authenticated GitHub CLI account
+repository's root. They require PowerShell 7.6 or later, Git and an authenticated GitHub CLI account
 with the permissions the operation needs.
 
 ## Audit Settings

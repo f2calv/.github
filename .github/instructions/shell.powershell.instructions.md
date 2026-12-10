@@ -8,7 +8,8 @@ applyTo: '**/*.ps1,**/*.psm1,**/*.psd1'
 ## Structure
 
 - **Shebang**: Open every `.ps1` with `#!/usr/bin/env pwsh` so the script is portable to Linux and macOS. Omit it from `.psm1` and `.psd1`.
-- **Version requirement**: Follow the shebang with `#Requires -Version 7.4`. Windows PowerShell 5.1 is not a target.
+- **Version requirement**: Follow the shebang with `#Requires -Version 7.6`. Windows PowerShell 5.1 is not a target.
+- **Runtime setup**: Before invoking scripts, follow the [PowerShell runtime preflight](../skills/skill-library/references/powershell-runtime.md). Prefer one portable implementation; add another language only for a demonstrated consumer, with parity tests.
 - **Comment-based help**: Every non-trivial script needs `.SYNOPSIS`, `.DESCRIPTION`, one `.PARAMETER` per parameter, at least one `.EXAMPLE`, and `.NOTES` where preconditions such as credential scopes apply.
 - **CmdletBinding and typed parameters**: Declare `[CmdletBinding()]` and a typed `param()` block. Add `SupportsShouldProcess` to any script that writes to a remote system, and gate every write behind `$PSCmdlet.ShouldProcess(...)` so `-WhatIf` is honest.
 - **Location**: Place scripts in the dot-prefixed `.scripts/` folder at the repository root. Top-level developer entry points invoked directly by name, such as `build.ps1` and `clean.ps1`, live at the repository root instead, and have a matching `.sh` sibling where the task is not Windows-specific.

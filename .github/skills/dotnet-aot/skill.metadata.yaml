@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.0.1
+version: 2.0.0
 facets: [dotnet]
 related:
   - id: dotnet-upgrade
@@ -12,3 +12,7 @@ related:
     reason: Verify provider maturity, query generation and persistence behavior.
   - id: dotnet-grpc
     reason: Validate concrete RPC and serialization implementations for Native AOT.
+  - id: skill-library
+    reason: PowerShell runtime preflight and installation guidance bundled with this skill.
+externalFiles:
+  - .github/skills/skill-library/references/powershell-runtime.md

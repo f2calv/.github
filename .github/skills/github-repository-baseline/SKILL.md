@@ -6,13 +6,15 @@ argument-hint: '[repositories=owner/name,... | all-owned] [mode={audit|whatif|ap
 
 # Repository Baseline
 
+Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
+
 Standardize GitHub repository settings through the policy and PowerShell tools bundled with this
 skill. Use the scripts as the implementation authority and the linked runbook for operations.
 The tools work for any GitHub account or organization; only the policy file is owner-specific.
 
 ## Prerequisites
 
-- PowerShell 7.4 or later.
+- PowerShell 7.6 or later.
 - GitHub CLI authenticated with repository administration access.
 - Pester 5.7.1 only when changing the scripts or policy.
 - A clean understanding of which repositories are in scope. Never infer private repository names for
