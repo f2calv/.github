@@ -99,8 +99,17 @@ Verify matching generated paths and nonmatching maintained skills when changing 
 
 Use the bundled entry point from the central repository:
 
-When chaining validation with Git, use terminating PowerShell errors and explicitly check native
-exit codes. A failed hook must stop the caller before staging, committing or pushing.
+Keep the checkout stable while hooks run: finish edits first and coordinate concurrent agents.
+Even non-mutating XML/YAML checks can report modified files when another writer changes source.
+Inspect the exact fallout and rerun the unchanged full contract on stable source; never bypass a
+failed hook. If a Docker hook repeatedly reports modification without a host diff, inspect the index
+and, only during already authorized commit work, stage owned paths before that rerun.
+
+When chaining validation with Git, invoke the runner in a child `pwsh`, use terminating PowerShell
+errors and check `$LASTEXITCODE` explicitly. A script `exit` or nonterminating `Write-Error` must not
+be mistaken for success by the enclosing command. A failed hook stops the caller before subsequent
+staging, committing or pushing. For array-valued selections, retain the in-process binding recipe
+below inside the child rather than passing a comma-joined path string.
 
 ```powershell
 # Run every hook against every tracked file. Native pre-commit is preferred.
@@ -108,8 +117,7 @@ pwsh ./.github/skills/tooling-pre-commit/scripts/Invoke-PreCommit.ps1 `
   -RepoRoot <repository>
 
 # Run one hook or selected files.
-pwsh ./.github/skills/tooling-pre-commit/scripts/Invoke-PreCommit.ps1 `
-  -RepoRoot <repository> -HookId markdownlint -Files README.md,docs/example.md
+pwsh -Command '& ./.github/skills/tooling-pre-commit/scripts/Invoke-PreCommit.ps1 -RepoRoot "<repository>" -HookId markdownlint -Files @("README.md", "docs/example.md"); exit $LASTEXITCODE'
 
 # Deliberately update hook revisions.
 pwsh ./.github/skills/tooling-pre-commit/scripts/Invoke-PreCommit.ps1 `
@@ -128,6 +136,10 @@ pwsh ./.github/skills/tooling-pre-commit/scripts/Invoke-PreCommit.ps1 `
   -RepoRoot <repository> -Mode InstallPrePush
 ```
 
+Prefer normal `--all-files` execution (the runner default), then bounded `-Files` selections for
+untracked/new files. Do not expand every tracked path into Windows argv: argument-limit failures
+can misleadingly appear as output-encoding errors.
+
 For nested paths on Windows, pass Git-style repository-relative filenames, as returned by
 `git ls-files`, to `-Files`. Backslash-separated names can make hook type filtering skip existing
 files. A `no files to check` result does not validate the requested files; correct the selection
@@ -139,6 +151,17 @@ and pre-commit 4.6.2. A named cache volume preserves hook environments between r
 `-ContainerEngine Podman` selects that engine if a fallback is needed; `-ForceContainer` bypasses
 native execution. `-ForceDocker` retains its existing meaning and rejects a conflicting Podman
 selection. Containers do not share image/cache stores across engines.
+
+Bound both native-runtime discovery and engine/image-inspection probes with deadlines. An
+unresponsive engine inspection blocks the fallback; it is not an executed hook failure. Repeated
+retries never authorize restarting or pruning shared workstation resources.
+
+If neither the engine nor a real Python executable is available, a reviewed, explicitly approved
+portable toolchain may run the actual existing runner. Scope native Python, Node and Go cache/scratch
+paths to ignored owned directories before hook preparation; Go caches can also exhaust disk.
+Reclaim only inspected, owned completed-phase caches after their processes exit, retaining evidence,
+never shared resources. Do not change global interpreters, defaults or registry settings, or install
+Git hooks. A Store execution alias alone does not prove an executable runtime is available.
 
 ### 5. Verify
 

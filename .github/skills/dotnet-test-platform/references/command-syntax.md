@@ -7,6 +7,9 @@ Read before writing or changing any test command, filter or discovered-selection
 - Run from the repository containing the intended `global.json`; an absolute `--project` path does
   not select that file for SDK/test-runner discovery when the current directory is elsewhere. The
   symptom is `dotnet test` falling back to VSTest and rejecting `--project` with `MSB1001`.
+- Restore the selected configuration before switching native project commands. Stale assets from
+  another configuration can make an actual xUnit/MTP project appear to use VSTest; inspect evaluated
+  runner properties and current assets before changing runners.
 - Use the .NET 10 native command: `dotnet test --project <path.csproj>` or
   `dotnet test --solution <path.slnx>`. Never pass a project or solution as a bare positional
   argument, and do not use `dotnet run` as the normal test command.
@@ -28,3 +31,7 @@ Read before writing or changing any test command, filter or discovered-selection
   Class and method selectors intersect; they do not form a union. To combine complete classes
   with selected methods from another class, use one `--filter-method` list containing fully
   qualified `Namespace.Class.*` and method patterns, without a conflicting class selector.
+- Record the actual native selected/discovered and passed/failed/skipped totals for the current
+  command and source. Expanded theory/category cases can differ from substitute diagnostics; do not
+  hardcode an old substitute count as the native acceptance criterion or equate exit zero with the
+  expected selection.

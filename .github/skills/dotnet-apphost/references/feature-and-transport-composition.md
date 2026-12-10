@@ -42,6 +42,10 @@ primitives; the partial owns role selection, not their domain implementation.
 Registration and mapping must agree for controllers, gRPC, MCP, hubs, Razor Pages and static files.
 Treat static files and Razor Pages as endpoint categories during inventory. A disabled feature must
 not leave discovery metadata or routes whose dependencies cannot resolve.
+Infrastructure-only feature selection is not necessarily a supported launch module. Native
+protocol regressions must construct the application's supported host composition; for example,
+a SignalR companion may require Web API plus SignalR rather than SignalR alone. Do not weaken
+production composition validation to launch an unsupported test host.
 
 For single-host HTTP composition, keep controller discovery, API policies and authentication
 registration in `AppHost.WebApi.cs`, with ordered middleware and route orchestration in

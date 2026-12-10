@@ -64,9 +64,11 @@ user explicitly asks for parallel sessions.
     [repository preparation checks](release-decisions-and-rollouts.md#repository-preparation).
   - Preserve unrelated work. Do not create another branch or pull request when the current one is
     already the correct release branch.
-  - Fold every open Dependabot pull request into the repository's release pull request, including
-    major updates, then close each one as superseded. GitHub Actions majors are usually safe; NuGet
-    and other runtime majors still need the normal validation. Keep only documented holds, and any
+  - Fold in-scope Dependabot updates into the repository's release pull request, including major
+    updates, subject to the agreed arrival cutoff. Close only updates confirmed incorporated using
+    the [Dependabot refresh procedure](../../github-issues-and-pull-requests/SKILL.md#create-a-pull-request).
+    GitHub Actions majors are usually safe; NuGet and other runtime majors still need the normal
+    validation. Keep only documented holds, and any
     major update that fails validation, out of the release. Never close, merge, fold in or modify a
     pull request opened by a third-party contributor.
   - For a first package release, complete those preparation checks for publishing setup too.
@@ -82,8 +84,22 @@ user explicitly asks for parallel sessions.
     repository while that scope remains unchanged.
   - Use the [native test-platform commands](../../dotnet-test-platform/SKILL.md#command-syntax)
     from the target repository; absolute project paths do not select its runner.
-  - Restore and build the repository's Debug solution when it uses local `ProjectReference` paths.
-  - Restore and build its Release solution to prove the published `PackageReference` path.
+  - Select the actual configuration-specific solutions explicitly; bare `dotnet build` is ambiguous
+    when both exist. Restore and build Debug for local `ProjectReference` paths and Release for
+    published `PackageReference` paths.
+  - Retain current-head native logs with source revision, dirty-diff or source hashes, solution,
+    configuration, SDK, dependency graph, command and exit status. Check source stability across
+    execution; a changed source requires renewed affected validation. Linked-source harnesses,
+    substitute assemblies and interrupted copy/build/lint diagnostics never certify the real
+    solution, even when a diagnostic subset passes.
+  - Credential-free/offline fixtures restrict service access, not package resolution. Use approved
+    configured feeds unless downloads are explicitly prohibited; a cache miss is not evidence that
+    a registry is unavailable.
+  - For missing restored assets or locked package DLLs, record paths, timing and observed failures
+    as interference evidence without guessing the writer. Prefer an owned, short process-local
+    `NUGET_PACKAGES` cache to shared cleanup or process termination. Preflight disk space against
+    package/output footprint, retain only active verification caches, and remove only owned inactive
+    caches after their processes finish. Follow shared-output coordination in the .NET instructions.
   - Audit the Release dependency graph too. For `dotnet list package --vulnerable --include-transitive`,
     set the process environment's `Configuration=Release`; the solution filename does not select
     conditional references, and default Debug evaluation can disagree with restored Release assets.
@@ -140,6 +156,14 @@ user explicitly asks for parallel sessions.
   - Wait for default-branch CI and the immutable GitHub release tag. Select the run by the merge
     commit SHA (`gh run list --commit <sha>`), not by the latest run on the branch, which may still
     be the previous push.
+  - When manual post-merge analysis is in scope, verify that exact merge revision's default-branch
+    SonarQube gate independently of CI and publication. PR new-code analysis can miss issues included
+    by the default branch's previous-version baseline. Establish actual profile/baseline changes and confirm the original
+    blocking issues are fixed, not merely outside a newer scope. Repair published failures through
+    separately gated patches; never rewrite immutable tags.
+  - A waiver of manual post-merge validation does not remove automatic gates or release-job
+    dependencies. Inspect the actual release fan-in, clarify authorization before changing CI, and
+    report any unchanged blocker to publication; never bypass it or claim it passed.
   - For an Action repository, confirm the floating major tag now dereferences to the release commit
     (`git ls-remote --tags origin 'v1^{}'`).
   - Derive the released version from the tag; do not infer it from GitVersion output or a pull-request
@@ -147,10 +171,10 @@ user explicitly asks for parallel sessions.
   - If the repository publishes NuGet packages, verify every expected package ID at that exact
     version before continuing downstream, following
     [package publication verification](release-decisions-and-rollouts.md#package-publication-verification).
-  - For application images and charts, verify every expected platform's version/revision and the
-    published chart's effective image selection, not only its metadata. An umbrella `appVersion`
-    does not supply a dependency's image tag; honor documented explicit-tag requirements.
-    Use authorized registry access for restricted artifacts without changing their visibility.
+  - For application images and charts, apply the
+    [OCI verification procedure](release-decisions-and-rollouts.md#oci-publication-verification) and
+    verify the published chart's effective image selection, not only its metadata. An umbrella
+    `appVersion` does not supply a dependency's image tag; honor documented explicit-tag requirements.
   - If the repository publishes no packages, continue once its merge and artifact checks are complete.
   - For a .NET Kubernetes application, follow the upfront
     [clean-semver workload rollout decision](release-decisions-and-rollouts.md#clean-semver-workload-rollouts) after verifying its release.

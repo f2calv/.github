@@ -105,6 +105,10 @@ For sideload tests, use a Release APK with a stable keystore so updates preserve
   installed skill lacks this option, invoke the reviewed workspace helper without overwriting it.
   Sideload APKs need `EmbedAssembliesIntoApk=true`, including Debug: fast deployment can otherwise
   omit managed assemblies and fail outside an IDE.
+- If pre-publish clean fails on stale or missing package assets, restore the actual app with the
+  selected `Configuration` first, then retry the native APK path. Do not globally override
+  `TargetFrameworks`: that also retargets ordinary project dependencies and can remove their native
+  framework assets.
 - Before sharing an APK, verify its signature with `apksigner`, confirm the
   intended debuggable state, embedded managed assemblies and absence of private settings. Verify the copied
   file's SHA-256 against the build artifact. If `apksigner` rejects a stale `JAVA_HOME`, select

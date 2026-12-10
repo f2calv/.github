@@ -58,6 +58,10 @@ published-history rewrite. Stop the train if it fails.
 - Stop the chain when an upstream package is not published, a required check fails, a merge conflict
   needs judgment, or the user changes scope. Continue from that repository after the blocker is
   resolved.
+- Bound delegated work to its repository and final handoff or an explicit parent recipient; do not
+  broadcast to unrelated completed agents and revive stale claims. If a delegate cannot collect a
+  required approval, return the exact proposed operation and evidence for the parent to obtain it,
+  then resume the same delegate within that approval.
 
 ## Practical Rules
 

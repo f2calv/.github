@@ -108,9 +108,10 @@ role names. A naming default does not require extracting another project.
 - Restore the selected configuration before using `--no-restore` when project/package references are
   configuration-conditional. Assets restored for another configuration can otherwise surface both
   the published package and local project assembly and create a false duplicate-reference failure.
-- Serialize builds and test builds whose project-reference graphs share output directories, including
-  sibling dependencies used by different Debug solutions. Separate solution roots do not prevent
-  concurrent compilers from contending for the same dependency outputs.
+- Serialize restore, build, test builds and any approved cleanup across project-reference graphs
+  sharing output directories, including sibling dependencies. Use the same coordination boundary
+  (the same named mutex where one exists) for cleanup too; separate solution roots do not isolate
+  outputs. Never clean shared artifacts or stop another session's processes without approval.
 - After assembly renames, investigate loader failures against the current runtime assets and
   `deps.json`. Assembly discovery can find retired DLLs left in existing output folders; remove only
   confirmed orphan build artifacts rather than restoring obsolete compatibility dependencies.

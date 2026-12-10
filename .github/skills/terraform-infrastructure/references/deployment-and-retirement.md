@@ -27,6 +27,10 @@ retire infrastructure in reverse order.
 ## Plan and Apply
 
 1. Run formatting, backend-free initialization where needed and validation with the pinned tools.
+   Isolate temporary validation `TF_DATA_DIR` and provider caches outside every open workspace,
+   not merely outside the target repository, using an approved location. Git-sourced module clones
+   inside an open workspace can otherwise appear as unexpected detached repositories in the editor.
+   Keep these caches task-owned and clean up only after their processes finish.
    Use existing tests after approval; distinguish static validation, mocked plans and live checks.
    Verify that the intended cases actually ran: an unknown test-file filter can exit zero with
    no tests. Match platform-native test paths and reject zero-case success or filter warnings.

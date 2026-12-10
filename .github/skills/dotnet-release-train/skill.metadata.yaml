@@ -11,3 +11,5 @@ related:
     reason: Select and run native Microsoft.Testing.Platform commands.
   - id: containers-workflows
     reason: Verify explicitly approved released-image workload rollouts.
+  - id: github-issues-and-pull-requests
+    reason: Review complete release branches and verify exact-head merge gates.

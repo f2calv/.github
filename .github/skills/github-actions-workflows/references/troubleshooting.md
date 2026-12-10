@@ -7,6 +7,7 @@ Load for startup failures, missing checks, permission errors or skipped validati
 | Symptom | Cause and fix |
 | --- | --- |
 | `startup_failure`, no logs | Workflow-file error. Read the run page: usually a nested job requesting more permission than the caller grants |
+| A completed job's logs are unavailable | Record the job's completed status separately; logs may remain unavailable until the containing workflow finishes. Wait for workflow completion before downloading evidence, and never infer log contents from status alone |
 | A normalised value is ignored | A job or step `env:` of the same name overrides `GITHUB_ENV`; read raw inputs as `IN_*` |
 | `format()` JSON is invalid | Literal braces need `{{ }}`; better, build JSON with `jq` |
 | Pull request `BLOCKED`, all checks green | A required check name changed; update the ruleset policy |

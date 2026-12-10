@@ -103,6 +103,10 @@ applyTo: '**/*.py,**/pyproject.toml,**/uv.lock,**/.python-version,**/requirement
 - **Prefer the standard library.** Every dependency is install time, image size and supply-chain surface; add one only when it removes meaningful complexity.
 - **`pyproject.toml` is the single manifest.** Declare runtime dependencies under `[project]` and tooling under `[dependency-groups]` so development-only tools stay out of the production image.
 - **Pin the interpreter** in `.python-version` and in `requires-python`, and target the same version in the linter and type checker so all three agree.
+- **Scope uv's interpreter and cache before invocation.** Even `uv lock` can download managed Python
+  selected by `.python-version`. Use owned process-local `UV_PYTHON_INSTALL_DIR` and `UV_CACHE_DIR`;
+  when downloads are not approved, set `UV_PYTHON_DOWNLOADS=never`. Preserve the repository's selected
+  Python version rather than changing it or global interpreter settings to make resolution succeed.
 - **The lock file is committed**, and CI installs with a locked, no-update sync so the dependency graph cannot silently drift.
 - **Runtime dependency versions are pinned exactly**; the lock file records the full resolution and Dependabot proposes the updates.
 - **Leave hashed pip requirement continuation options unindented.** Tab-indented `--hash` lines can become part of the requirement instead of options. Validate changed hash records with pip's requirements parser without downloading packages.

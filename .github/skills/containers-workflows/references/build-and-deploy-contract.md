@@ -70,6 +70,6 @@ chart, manifest or deployment mode.
 | Debug dependency is missing | Clone it beside the caller or use a Release build |
 | Manifest kind is rejected | Use an Argo CD `Application` or `ApplicationSet` |
 | Registry authentication fails | Refresh GitHub CLI authentication with `write:packages` scope |
-| Workstation is sluggish after a reboot | Docker restarts every idle per-repository builder the scripts created (`<image>1`). Stop them with `docker stop` on the `buildx_buildkit_*` containers; the scripts start them again when needed |
+| Workstation is sluggish after a reboot | Inspect exact builder/container ownership; do not stop shared or pre-existing builders automatically. Stop only approved task-owned resources by exact identity |
 | GHCR owner cannot be derived | Add a GitHub `origin` remote; the image namespace is its owner |
 | Laptop runs out of memory during builds | Run one scripted build at a time; each multi-platform build emulates arm under QEMU in its own builder |

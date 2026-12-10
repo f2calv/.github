@@ -47,6 +47,10 @@ public instructions, examples, fixtures, build logs, workflow annotations or pub
 - Console summaries show counts only. Returned `Seeds`, `Findings`, `Value` and `Text`, and optional
   CSV reports, still contain confidential data: inspect locally, never echo the full result or
   attach it to a public report.
+- When calling `Invoke-PiiScan` programmatically after dot-sourcing, explicitly forward the
+  script's default `SeedFile` array; do not omit required seeds or print the returned sensitive object.
+- Secret-scanning API responses can include secret values. Project only safe alert metadata with
+  `gh --jq` before capturing or displaying the response; filtering a saved raw response is too late.
 
 For an untracked draft or generated text artifact, supply its explicit path through `-ScanFile`.
 Enumerate the reviewed final publication files, including rendered HTML, search indexes and text

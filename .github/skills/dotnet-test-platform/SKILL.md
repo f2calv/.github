@@ -12,6 +12,8 @@ in workflows, composite actions or `.vscode/tasks.json`. Test structure, naming 
 remain in the shared testing instructions; the
 [integration test setup](references/integration-test-setup.md) covers `TestBase`, configuration and
 credentials.
+Read [test authoring details](references/test-authoring.md) for the layout diagram, host/component
+fixture failures or the test-project README checklist.
 
 Never run tests without explicit user approval; they may be integration tests needing credentials
 or external services.

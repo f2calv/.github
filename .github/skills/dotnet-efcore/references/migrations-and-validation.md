@@ -37,6 +37,15 @@ repeatedly accepting or suppressing the warning:
 Record the old/new versions and changed pins. If updating is blocked or declined, state that
 explicitly and obtain a decision before further migration work.
 
+### Restored Tool Resolver Failure
+
+If local tool restore succeeds but `dotnet ef` resolution fails, inspect the exact restored
+package's `DotnetToolSettings.xml` entry point. With the existing execution approval, invoke that
+real restored tool through its declared runtime/entry point, retaining project/startup/context and
+configuration arguments. Verify its version and report the resolver limitation separately.
+Preserve offline design-time guards and non-routable configuration; do not start services, connect
+to a database or substitute a context assembly or imitation harness as proof of an EF tool check.
+
 ## Scaffold and Inspect
 
 - Change the model/mapping first. Scaffold from current compiled code; let `migrations add` build

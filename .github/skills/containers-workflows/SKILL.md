@@ -66,6 +66,9 @@ retires duplicated Bash deployment logic and keeps one Pester-covered implementa
 ## Troubleshooting
 
 Use the [symptom table](references/build-and-deploy-contract.md#troubleshooting) for shared-script discovery, missing dependencies, rejected manifests, registry access or builder resource pressure. Do not stop pre-existing workloads without authorization.
+For registry response decoding and exact published platform coverage, use the
+[OCI verification procedure](../dotnet-release-train/references/release-decisions-and-rollouts.md#oci-publication-verification);
+successful parsing or an empty platform loop is not publication proof.
 
 ## Maintaining This Skill
 

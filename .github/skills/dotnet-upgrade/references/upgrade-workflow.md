@@ -119,6 +119,9 @@ changes need explicit scope. New syntax alone is not a reason for a repository-w
    packages and tool manifests through their structured configuration. Respect holds and
    supported TFM combinations. Remove a redundant package only after verifying the target's
    framework reference supplies it. Regenerate existing lock files with restore.
+   Inspect the exact package API and resolved attributes before migrating serialization contracts;
+   annotation validity and discriminator APIs can change across majors. Preserve the actual wire
+   format: a JSON-only path does not justify a speculative binary polymorphic schema.
 3. Align CI SDKs, scripts, runtime requirements, container build/runtime images and Dev Containers.
    Verify published tags/digests and platform/OS/CPU support; preserve image profiles rather than
    changing distro or adopting AOT incidentally. Never assume a runtime or hosting environment

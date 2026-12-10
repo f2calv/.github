@@ -35,6 +35,8 @@ placeholders (`Example`, `charts/example`):
 
 1. List each workflow's jobs, `uses:` references and inline steps.
 2. Run `actionlint` and `zizmor` (via the repository's pre-commit, or the `tooling-pre-commit` skill).
+   When a caller has no local zizmor policy, pass the existing shared policy explicitly. Preserve
+   its declared tag-pin convention without disabling the unpinned-uses audit.
 3. Note the required status checks from the repository-baseline policy before renaming any job.
 
 ### 2. Compose The Caller

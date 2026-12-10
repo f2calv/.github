@@ -8,6 +8,9 @@ Gather foreseeable questions into one UI batch with recommendations and compatib
 reuse decisions already given.
 
 - Confirm the repositories, package-update scope, documented holds and excluded work.
+- Agree a dependency-update arrival cutoff and completion rule. Freeze verified repositories at
+  that boundary and retain genuinely new later updates for a subsequent train rather than
+  reopening completed releases indefinitely.
 - Batch needed minor/major decisions or obtain explicit semantic-versioning delegation, including
   breaking changes, pre-1.0 policy and retired framework targets. Follow the
   [version decision procedure](#release-version-decision).
@@ -68,10 +71,30 @@ decisions. Use the existing conversation or task notes, not a new release state 
   For example, `gha-dotnet-nuget` publishes stable packages from the default branch, not a tag dispatch.
   Recover missing packages using the exact release source without rebuilding or replacing an
   already-published image or chart; skipped publication steps are not success.
+- Verify release draft state, tag existence and source revision independently. An unpublished draft
+  can satisfy a release-existence check without a tag or publication. Obtain explicit permission
+  before preserving and replacing an obsolete draft through CI; do not treat it as a shipped release.
+- Keep NuGet hash domains separate. A signed cache's `.nupkg.sha512` describes the raw transport ZIP;
+  restore `contentHash` in assets/metadata uses NuGet's content hashing, excluding signature metadata.
+  Use native NuGet verification or compare hashes within the same domain, never raw archive SHA-512
+  against restore content hashes. Tool-store metadata can omit `source`: restrict verification to
+  approved official public feeds and compare downloaded versus installed archives directly with the
+  same raw-archive hash algorithm.
 - From this skill's directory, PowerShell:
   `./scripts/Test-NuGetPackageAvailability.ps1 -PackageId <ids> -Version <version>`.
   Invoke it in-process with `&`; `pwsh -File` binds an array of IDs positionally and fails.
 - Bash: `./scripts/test-nuget-package-availability.sh <version> <ids>`
+
+## OCI Publication Verification
+
+- Decode a PowerShell HTTP response's byte-array `Content` as UTF-8 before JSON parsing.
+- Require a nonempty platform set exactly matching the declared expected OS/architecture/variant
+  set; empty iteration, missing platforms or unexpected runtime platforms are not success.
+  Classify attestations separately from runnable image manifests. Verify version and revision for
+  every expected platform, not only the index or tag.
+- Restricted registry proof may use authorized read-only Registry HTTP access. Keep GitHub
+  credentials and exchanged registry tokens only in process memory; never persist login credentials,
+  print authorization material or change artifact visibility to obtain evidence.
 
 ## Clean-SemVer Workload Rollouts
 

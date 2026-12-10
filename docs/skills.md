@@ -17,7 +17,7 @@ gate rejects a stale or missing row.
 | [Document conversion](../.github/skills/document-conversion/SKILL.md) | `1.0.0` | Local Markdown-to-PDF rendering, embedded-text extraction to Markdown drafts and PDF page previews |
 | [Repository baseline](../.github/skills/github-repository-baseline/SKILL.md) | `1.1.2` | Auditing and reconciling GitHub settings, default-branch rules and analysis requirements |
 | [Repository privacy](../.github/skills/repository-privacy/SKILL.md) | `1.3.1` | Checking public changes for personal data, credentials and private-system details; stripping agent attribution before a push |
-| [Issues and pull requests](../.github/skills/github-issues-and-pull-requests/SKILL.md) | `1.0.4` | Issue quality, pull request descriptions, review findings and merge readiness |
+| [Issues and pull requests](../.github/skills/github-issues-and-pull-requests/SKILL.md) | `1.0.5` | Issue quality, pull request descriptions, review findings and merge readiness |
 | [Archive repository](../.github/skills/github-repository-archive/SKILL.md) | `1.0.2` | Explicitly requested retirement, archiving and optional local cleanup |
 | [Summarize for PR](../.github/skills/repository-pr-summary/SKILL.md) | `1.0.1` | An explicitly requested temporary branch-change summary for review |
 | [Dependabot management](../.github/skills/github-dependabot/SKILL.md) | `1.0.2` | Coverage, grouping and troubleshooting across dependency ecosystems |
@@ -59,7 +59,7 @@ gate rejects a stale or missing row.
 | [GitOps repository structure](../.github/skills/gitops-repository-structure/SKILL.md) | `1.0.2` | Argo CD Application discovery, ownership and stateful migrations |
 | [GitOps Helm upgrades](../.github/skills/gitops-helm-upgrade/SKILL.md) | `1.0.1` | Third-party chart upgrades across desired state, upstream values snapshots, bootstrap pins and inventories |
 | [NGINX ingress migration](../.github/skills/kubernetes-nginx-migration/SKILL.md) | `1.0.1` | Parallel controller rollout, compatibility mapping, cutover and rollback |
-| [Terraform IaC](../.github/skills/terraform-infrastructure/SKILL.md) | `1.0.3` | Onion-layered deployment roots, local/private child modules, mature external module repositories and safe provisioning/retirement |
+| [Terraform IaC](../.github/skills/terraform-infrastructure/SKILL.md) | `1.0.4` | Onion-layered deployment roots, local/private child modules, mature external module repositories and safe provisioning/retirement |
 | [Azure reporting](../.github/skills/azure-reporting/SKILL.md) | `1.0.1` | Subscription cost by service or resource group, model token usage per deployment and retail prices for cost estimates |
 | [OIDC app registration](../.github/skills/identity-oidc-registration/SKILL.md) | `1.0.6` | Entra ID and Google Workspace sign-in registrations, secrets, proxy callbacks and public exposure |
 | [UniFi network management](../.github/skills/network-unifi/SKILL.md) | `1.2.0` | Network discovery, VLANs, host networking and performance diagnostics |

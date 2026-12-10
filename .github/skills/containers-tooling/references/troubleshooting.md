@@ -35,6 +35,18 @@ non-root ownership and socket access. Do not assume Docker-outside-of-Docker wor
 Use bounded redacted logs and process exit codes. A health check may prove a service is listening
 without proving credentials, migrations, protocol connectivity or the intended application adapter.
 
+## Owned Native Dependency Probes
+
+For approved native dependency diagnostics on Windows, detached children can inherit redirected
+pipe handles. Use file-backed stdout/stderr, bound the launcher/root-process wait and separately
+verify the owned service PID and protocol readiness; do not await `ReadToEnd` indefinitely merely
+because the launcher exited. Record exact resource ownership before startup.
+
+For cleanup, verify executable, PID and command/data-directory identity, normalizing native
+slash-form paths before comparison. Stop only the exact task-owned processes and remove only their
+owned files after exit; preserve pre-existing services, shared caches and unrelated resources.
+Readiness failure never authorizes a shared restart or pruning.
+
 ## Official References
 
 * [Machine settings and storage separation](https://docs.podman.io/en/latest/markdown/podman-machine-set.1.html)

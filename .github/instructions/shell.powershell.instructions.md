@@ -35,6 +35,9 @@ applyTo: '**/*.ps1,**/*.psm1,**/*.psd1'
 - Wrap main execution in `try` / `catch`, and exit with an explicit code: `0` on success, `1` on failure.
 - `throw` for validation failures inside a function; `Write-Error -ErrorAction Continue` in a top-level catch before exiting.
 - Fail with a message that names the operation and the remedy. An HTTP status alone is not diagnosable.
+- Remove process-local environment variables through the `Env:` provider when absence is required;
+  passing `$null` to a .NET string environment API can become an empty value. For child tools,
+  distinguish an absent setting from an empty one, or supply the approved explicit value.
 
 ## Arrays and Shapes
 

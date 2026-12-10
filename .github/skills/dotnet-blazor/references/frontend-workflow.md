@@ -86,6 +86,11 @@ and `ShowMessageBoxAsync`.
   components can render.
 - Treat route identifiers such as a tenant key as requested targets. Authorize every one on the
   server against the authenticated user.
+- Structured JSON editors must apply canonical stored-size quotas to normalized JSON, not escaped
+  or indented presentation text or raw counters. Keep presentation and canonical counters distinct.
+  Verify preloaded maximum-size Unicode through save/reopen and native browser editing;
+  programmatic component changes can bypass browser `maxlength`. Preserve the server's quota
+  rather than treating browser enforcement as authoritative.
 
 ### 6. Authenticate With a Host-Owned Cookie
 
