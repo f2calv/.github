@@ -29,6 +29,7 @@ gate rejects a stale or missing row.
 | --- | --- | --- |
 | [Pre-commit management](../.github/skills/tooling-pre-commit/SKILL.md) | `2.0.0` | Configured lint hooks, pinned runtimes and native, Docker or Podman execution |
 | [EditorConfig management](../.github/skills/tooling-editorconfig/SKILL.md) | `2.0.0` | Shared formatting profiles, analyzer rules and drift |
+| [Git repository files](../.github/skills/tooling-git-files/SKILL.md) | `1.0.0` | Upstream VisualStudio ignore templates, custom sections, attributes, optional Git metadata and safe fleet alignment |
 | [Local overrides](../.github/skills/tooling-local-overrides/SKILL.md) | `1.0.5` | Ignore precedence and local-only Copilot instructions, skills and tool configuration |
 | [REST Client requests](../.github/skills/tooling-rest-client/SKILL.md) | `1.0.2` | Structured HTTP requests, authentication examples and secret handling |
 | [Vite tooling](../.github/skills/tooling-vite/SKILL.md) | `1.0.0` | Scaffolding, compatible toolchains, TypeScript checks, asset resolution and production hosting paths |

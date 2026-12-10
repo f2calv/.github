@@ -2,6 +2,8 @@
 version: 2.0.0
 facets: [github]
 related:
+  - id: tooling-git-files
+    reason: Bootstrap and align tracked Git housekeeping files using the central policy.
   - id: skill-library
     reason: PowerShell runtime preflight and installation guidance bundled with this skill.
 externalFiles:
