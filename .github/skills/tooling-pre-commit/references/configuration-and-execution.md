@@ -148,6 +148,12 @@ and rerun.
 The script prefers an existing `pre-commit` executable or installed Python module. When neither is
 available it builds and launches `pre-commit-runner:4.6.2`, containing Python 3.12, Node 22, Git,
 and pre-commit 4.6.2. A named cache volume preserves hook environments between runs.
+For native execution, verify both the pinned pre-commit version and the configured hooks' runtime
+requirements: `zizmor-pre-commit` v1.33.1 requires Python 3.11+, so Ubuntu 22.04's default Python 3.10
+cannot prepare that hook; `markdownlint-cli` v0.50.1 requires Node 22+. Preflight both before preparing
+hooks. Obtain approval before installing newer stable interpreters; use isolated environments rather
+than changing system defaults. When changing Node, use a fresh session-local `PRE_COMMIT_HOME`:
+cached `node_env-system` wrappers retain the old interpreter's absolute path.
 `-ContainerEngine Podman` selects that engine if a fallback is needed; `-ForceContainer` bypasses
 native execution. `-ForceDocker` retains its existing meaning and rejects a conflicting Podman
 selection. Containers do not share image/cache stores across engines.

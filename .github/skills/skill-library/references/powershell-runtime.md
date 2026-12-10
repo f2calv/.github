@@ -27,6 +27,8 @@ pwsh -NoLogo -NoProfile -NonInteractive -Command '
 Stop if either command fails. Confirm the reported OS matches the intended environment; for WSL,
 it must be Linux. In an existing PowerShell session, run the same version/OS check directly and
 resolve `Get-Command pwsh -CommandType Application -TotalCount 1` before launching a child process.
+On shared hosts, coordinate package changes so the runtime is not replaced during execution.
+Recheck the runtime version after validation; if it changed, rerun affected checks in a fresh process.
 
 ## Missing Or Unsupported Runtime
 
