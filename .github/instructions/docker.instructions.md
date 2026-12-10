@@ -57,8 +57,8 @@ engine's compatible CLI does not prove it supports the selected Dockerfile featu
   [.NET artifact identity reference](../skills/containers-images/references/dotnet-artifact-identity.md)
   holds the contract.
 - Choose managed versus Native AOT explicitly; `dotnet-aot` owns application compatibility, trimming
-  and dependency checks. Select SDK, TFM and runtime inputs together; .NET 11 requires verified GA,
-  actual tags and platform manifests, never guessed tags. AOT uses matching self-contained
+  and dependency checks. Select SDK, TFM and runtime inputs together from a released version;
+  verify actual tags and platform manifests, never guess tags. AOT uses matching self-contained
   `PublishAot` restore/publish inputs, a builder-only native toolchain, compatible `runtime-deps`
   and a native executable entrypoint; retain provenance and select ICU/globalization deliberately.
   Cross-architecture AOT is opt-in only with a real target toolchain/sysroot and matching libc.

@@ -37,7 +37,7 @@ frozen feature catalogue or permission to enable experimental features.
 | Target | Highlights and official sources | Reference status |
 | --- | --- | --- |
 | .NET 10, including retained library targets | [C# 14 and .NET 10 assessment](./references/net10.md) | Stable baseline; recheck servicing and workload support |
-| .NET 11 from .NET 10 | [Runtime, C# 15, libraries, web, EF and migration watchlist](./references/net11.md) | Feature docs rechecked 2026-11-05; prerelease, recheck at GA |
+| .NET 11 from .NET 10 | [Runtime, C# 15, libraries, web, EF and migration watchlist](./references/net11.md) | Released STS; release status and C# feature status rechecked 2026-12-10 |
 
 For a skipped major, review every intervening release's breaking changes and deprecations. If a
 target has no reference yet, research it using the procedure below, then add a concise version
@@ -70,8 +70,9 @@ reference in this central skill during an authorized upgrade, not a speculative 
   above, using verified official sources. Record the checked date and release status, selected
   high-value features with codebase search cues, and notable obsoletions/breaks with replacements.
   Retain prior references while they are needed for supported or skipped-major upgrade paths.
-- Recheck the .NET 11 RC2 reference at GA: remove withdrawn/renamed features, distinguish features
-  still experimental, and update status and source links instead of appending contradictory notes.
+- When a release reaches GA, replace prerelease status and future-release gates across the owning
+  reference, entry point and affected examples/container guidance. Verify support dates separately
+  from feature-level previews; update existing text instead of appending contradictory notes.
 - Recheck retirement dates and the library/language matrix before dropping TFMs; retain .NET 10
   guidance and managed container coverage while they remain supported.
 - Reassess the customization-review inventory when new .NET domains/skills are added, and ensure
