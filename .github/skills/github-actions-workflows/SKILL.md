@@ -1,6 +1,6 @@
 ---
 name: github-actions-workflows
-description: 'Create, align, audit and refactor GitHub Actions CI and deployment workflows using the shared reusable workflows and composite actions in gha-workflows. Use for a new repository''s ci.yml, adopting or changing a shared workflow, releasing a shared-workflow or Action change safely, required-check renames, and diagnosing startup failures, permission errors and skipped-but-passing checks.'
+description: 'Create, align, audit and refactor GitHub Actions CI and deployment workflows using shared reusable workflows and composite actions, such as the public gha-workflows library. Use for a new repository''s ci.yml, adopting or changing a shared workflow, releasing a shared-workflow or Action change safely, required-check renames, and diagnosing startup failures, permission errors and skipped-but-passing checks.'
 argument-hint: 'mode={create|align|audit|release} [archetype=library|app|action|terraform|minimal] [repository=path]'
 ---
 
@@ -13,27 +13,7 @@ permissions, naming, YAML style, security and release rules. This skill owns the
 
 ## Shared Building Blocks
 
-The catalogue, inputs and permission contract for each item live in the
-[gha-workflows README](https://github.com/f2calv/gha-workflows#readme); consult it before writing a
-caller. Reach for these before writing any inline job:
-
-| Need | Building block |
-| --- | --- |
-| Lint (pre-commit, actionlint, zizmor) | `lint.yml` |
-| Version, tag and release | `gha-release-versioning.yml` |
-| NuGet library build, test, pack and push | `gha-dotnet-nuget` composite action in a local `build` job; never a cross-repository reusable workflow, because nuget.org Trusted Publishing rejects it (see the NuGet instructions) |
-| .NET, Go, Python, Rust or npm frontend build and tests | `app-build-dotnet.yml`, `app-build-go.yml`, `app-build-python.yml`, `app-build-rust.yml`, `app-build-npm.yml` |
-| Static-site artifact preparation and trusted default-branch Pages deployment | `pages-publish.yml` |
-| Container image, Helm chart, chart lint | `container-image-build.yml`, `helm-chart-package.yml`, `helm-lint.yml` |
-| GitOps manifest bump | `gitops-helm-update.yml` |
-| Terraform validate, test, plan, apply | `terraform.yml` |
-| EF Core migration drift | `ef-migrations-drift.yml` |
-| Action README major-tag check | `readme-ref-check.yml` |
-| Public .NET SonarQube Cloud analysis | `sonarqube-dotnet.yml` (uses the companion Action's v3 contract; verify the wrapper's published reference) |
-| Clone sibling repositories, read devcontainer tool versions | `clone-extra-repos` and `devcontainer-tool-versions` composite actions |
-
-Keep a job inline only when it validates something specific to the repository, such as a chart
-script test. Two inline copies of the same job are a candidate for a new building block.
+Consult the [building-block catalog and its authoritative inputs](references/building-blocks.md) before writing inline jobs. Keep repository-specific checks local; repeated generic jobs are extraction candidates.
 
 ## Templates
 
@@ -100,22 +80,7 @@ naming, packaging coordinates and release validation.
 
 ### Document Complex Workflows
 
-Use the [architecture diagrams skill](../docs-architecture-diagrams/SKILL.md) when branching,
-matrix fan-out/fan-in, artifact transfer or credential boundaries make the catalog insufficient.
-Keep simple pass-through workflows in the catalog rather than creating an architecture page for each.
-
-1. Trace actual `needs`, conditions, scripts and nested actions before drawing. Distinguish
-   caller-owned dependencies from callee orchestration, and execution order from action references.
-2. Explain the hand-off artifact and its consumer, including identity and coverage checks. For
-   multi-platform images, show an index referencing per-platform manifests, not merged binaries;
-   separate registry digest publication from archive-based no-publication verification.
-   Keep platform inputs distinct from index evidence so retries cannot ingest their own outputs.
-3. Include a minimal caller with its permission union, runner selection, required secrets and
-   explicit side-effect gates. Trace each off switch: disabling release or publication may still
-   allow edits, authentication, tests or another publishing step.
-4. Link the catalog to the topic page and state which behavior is source-derived, locally checked
-   or still awaiting hosted CI, authentication or deployment validation. Mark unreleased contracts
-   rather than implying an existing floating alias already supports them.
+Use the [workflow documentation procedure](references/workflow-documentation.md) when orchestration, artifact transfer or credential boundaries need a diagram. Trace actual execution and off switches; distinguish source-derived behavior from hosted evidence.
 
 ### 5. Report
 
@@ -124,22 +89,11 @@ alone), and anything deliberately deferred.
 
 ## Pitfalls
 
-| Symptom | Cause and fix |
-| --- | --- |
-| `startup_failure`, no logs | Workflow-file error. Read the run page: usually a nested job requesting more permission than the caller grants |
-| A normalised value is ignored | A job or step `env:` of the same name overrides `GITHUB_ENV`; read raw inputs as `IN_*` |
-| `format()` JSON is invalid | Literal braces need `{{ }}`; better, build JSON with `jq` |
-| Pull request `BLOCKED`, all checks green | A required check name changed; update the ruleset policy |
-| nuget.org push fails with `401` from the token exchange | The push runs inside a reusable workflow from another repository; nuget.org Trusted Publishing validates `job_workflow_ref`. Move the push into a local job |
-| Dependabot pull request passes without testing | An actor-skipped job counts as passing; skip side effects, not validation |
-| Self-test tags the shared-workflows repository | A nested release ran; pass `release: false` or guard by repository |
-| Long-standing workaround such as `chart-testing-cli-command: skip` | Check the callee's history: the defect may already be fixed upstream |
-| Pinned tool fails on a new language version | Bump the pinned tool, such as staticcheck for a new Go release |
-| actionlint rejects a newly supported hosted-runner label | Verify a successful GitHub job used that exact label, then list only those verified labels in `.github/actionlint.yaml`; remove the workaround when actionlint recognises them |
+Use the [failure table](references/troubleshooting.md) to diagnose nested permissions, environment precedence, JSON construction, check-name drift, unsafe side effects and version-specific tooling failures.
 
 ## Maintaining This Skill
 
-- The building-block table and templates when gha-workflows adds, renames or retires a workflow.
+- The building-block table and templates when the selected shared library adds, renames or retires a workflow.
 - Pitfalls observed while changing shared workflows; keep invariants in the instructions file.
 - Workflow architecture pages when job dependencies, artifact formats, platform handling or
    side-effect and permission boundaries change.

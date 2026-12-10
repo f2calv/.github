@@ -63,165 +63,39 @@ MAC.
 
 ### 1. Establish The Existing State
 
-Inspect read-only before proposing a design:
-
-1. Existing networks, VLAN IDs, subnets, DHCP ranges and gateways.
-2. VPN, Teleport, guest or other configurations that reserve hidden subnets.
-3. Client identity, MAC, current IP, network and direct switch/port.
-4. Host interfaces, addresses, routes, rules and active network manager.
-5. Switch topology and uplinks.
-6. Application health through every user-facing path that must survive.
-7. Baseline link speed and throughput.
-
-UniFi may reject an apparently unused subnet because a dormant VPN server reserves it. Treat the
-validation error as authoritative; do not delete the VPN configuration merely to reuse its range.
+Inventory networks, hidden VPN allocations, endpoint identity, routes, topology, application paths and baseline speed using the [discovery checklist](references/controller-and-endpoints.md#1-establish-the-existing-state). Never delete a dormant VPN just to reuse its range.
 
 ### 2. Identify The Endpoint Port Correctly
 
-A MAC can appear on:
-
-- its direct endpoint port;
-- inter-switch uplinks;
-- gateway uplinks;
-- stale client or topology records.
-
-Prefer the client table's **Connection** field to locate the direct switch and port. Cross-check the
-port's connected client before changing it. Never select a port solely because the MAC appears in a
-global ports table.
-
-If the controller still shows an old IP/network after a move, distinguish stale client metadata from
-the current DHCP lease and endpoint address. Remove only the stale client record when required; do
-not remove the live reservation or unrelated client history.
+Use the client Connection field and cross-check the directly connected client; a MAC on an uplink is not the endpoint port. Follow [port identification and stale-record handling](references/controller-and-endpoints.md#2-identify-the-endpoint-port-correctly).
 
 ### 3. Design The Change
 
-For an additional host interface:
-
-- keep the established management interface and k3s/control-plane address unchanged;
-- put the new interface in a distinct subnet;
-- keep the global default route on management;
-- prevent storage/secondary DHCP from installing DNS or a default route;
-- use source policy routing when replies must leave through the interface that owns the source IP;
-- document a fallback endpoint separately from automatic failover.
-
-For a new network, select a VLAN/subnet only after overlap checks against every existing network,
-VPN pool and route.
+Preserve management, use distinct subnets and deliberate route/DNS ownership, and check all overlaps. Apply the [interface and network design rules](references/controller-and-endpoints.md#3-design-the-change).
 
 ### 4. Apply In Safe Order
 
-Preferred sequence:
-
-1. Create the UniFi network and DHCP scope.
-2. Create or confirm the endpoint's fixed DHCP reservation.
-3. Prepare the host profile with activation disabled.
-4. Change the verified direct switch port's native network.
-5. Activate the host profile.
-6. Verify address, link, routes and rules.
-7. Update service allow lists/listeners.
-8. Retest applications.
-
-When UniFi cannot create a reservation before the client joins the target network, allow one guarded
-DHCP lease, create the fixed reservation from that live client record, then renew the endpoint.
+Prepare the network, reservation and inactive profile before moving the verified port; activate, verify, then update services. Follow the [guarded sequence and reservation exception](references/controller-and-endpoints.md#4-apply-in-safe-order).
 
 ### 5. Configure Linux Endpoints
 
-For NetworkManager, a secondary routed interface normally needs:
-
-- profile bound to interface and MAC;
-- `connection.autoconnect yes`;
-- `ipv4.method auto`;
-- `ipv4.never-default yes`;
-- `ipv4.ignore-auto-dns yes`;
-- route metric higher than management;
-- IPv6 disabled unless explicitly designed;
-- source policy rule/table when clients live behind another interface's directly connected subnet.
-
-Validate:
-
-```bash
-ip -br address
-ip route show default
-ip rule show
-ip route show table <table-id>
-ip route get <management-client> from <secondary-address>
-ethtool <secondary-interface>
-```
-
-The global default must still use management. The source-specific query must use the secondary
-gateway/interface.
+Bind profiles to interface and MAC; suppress secondary default routes/DNS and prove source-route symmetry. Use the [NetworkManager contract and commands](references/controller-and-endpoints.md#5-configure-linux-endpoints).
 
 ### 6. Protect MetalLB And Other L2 Services
 
-Adding a second interface in the service's LAN can change ARP advertisement behavior even when the
-new interface has no default route. If a MetalLB service becomes client-specific or intermittent:
-
-1. Test the pod, ClusterIP/endpoint, LoadBalancer IP and public ingress separately.
-2. Inspect the client's ARP entry for the VIP.
-3. Remove the duplicate same-subnet interface/address.
-4. Refresh the relevant L2 advertisement only if needed.
-5. Retest from wired and Wi-Fi clients.
-
-A `200` response from the node does not prove a Wi-Fi client learned the correct VIP MAC.
+A node-local 200 does not prove client ARP behavior. Follow the [layered L2 checks](references/controller-and-endpoints.md#6-protect-metallb-and-other-l2-services) and remove accidental same-subnet duplication before refreshing advertisements.
 
 ### 7. Validate Link Negotiation
 
-Check both sides:
-
-```bash
-ethtool <interface>
-lsusb -t
-```
-
-Confirm:
-
-- USB generation/driver;
-- advertised endpoint modes;
-- link-partner modes;
-- negotiated speed and duplex;
-- carrier stability and reset/error logs.
-
-Do not force endpoint settings the driver rejects. For copper adapters behind an SFP+ transceiver,
-forcing the switch host-side rate can show carrier while breaking DHCP/data. Prefer compatible switch
-Auto settings and restart standard endpoint auto-negotiation when a supported link falls back.
+Check both link partners, USB generation, negotiated speed and stability; do not force rejected driver settings. Use the [link checklist](references/controller-and-endpoints.md#7-validate-link-negotiation).
 
 ### 8. Benchmark Before And After
 
-Use at least two layers:
-
-1. `iperf3` for network capacity.
-2. The real protocol/workload, such as concurrent SMB transfers.
-
-One 1 GbE peer cannot prove a 2.5 GbE uplink. Use several simultaneous peers or one faster peer.
-
-Requirements:
-
-- bind tests to the intended source/address;
-- use one server port per simultaneous `iperf3` client;
-- start temporary servers and record exact PIDs;
-- create uniquely named temporary workload files;
-- remove every PID, address, route, rule and file afterward;
-- record throttling, errors and application impact;
-- distinguish direct-L2 throughput from routed/VLAN throughput.
+Measure both capacity and real workload on the intended path; one slow peer cannot prove a faster uplink. Follow the [benchmark isolation and cleanup requirements](references/benchmark-and-rollback.md#8-benchmark-before-and-after).
 
 ### 9. Verify And Roll Back
 
-After every apply:
-
-- endpoint has expected IP and physical speed;
-- management default route is unchanged;
-- source policy route is symmetric;
-- approved clients reach the service;
-- critical applications remain healthy;
-- no unexpected USB/link resets or throttling occurred;
-- configuration management reports `changed=0` on a second run.
-
-Rollback order:
-
-1. deactivate the secondary endpoint profile;
-2. restore the previous switch-port native network and link setting;
-3. remove the new reservation/network only after clients are gone;
-4. confirm management, applications and L2 services;
-5. preserve diagnostic evidence in private documentation.
+Require management, symmetric routing, approved clients, application health and idempotence evidence. Follow the [acceptance and rollback order](references/benchmark-and-rollback.md#9-verify-and-roll-back) before declaring success.
 
 ## Completion Report
 

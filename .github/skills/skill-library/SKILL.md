@@ -14,58 +14,11 @@ or your Linux package manager.
 
 ## Sidecar
 
-Every skill folder has `skill.metadata.yaml`, validated by the
-[schema](./skill-metadata.schema.json). The component ID is the folder name.
-
-```yaml
-# yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.0.0
-facets: [documentation, architecture]
-required:
-  - id: repository-privacy
-    version: 1.0.0
-related:
-  - id: github-issues-and-pull-requests
-    reason: Publish or track an ADR as a GitHub issue.
-externalFiles:
-  - .github/instructions/markdown.instructions.md
-```
-
-- `facets` are search tags: catalog `tags`, `/speckit-skill-library search` terms and plugin
-  `keywords`. Reuse an existing facet before inventing one.
-- `required` skills are always installed with this one, at the pinned version.
-- `related` skills are offered with their `reason`; the user chooses whether to install them.
-- `externalFiles` are repository-root-relative files under `.github/`, outside the folder, that the
-  skill links to, typically instructions. Everything committed in the folder is packaged
-  automatically; link other repository files by URL.
-- Do not hand-edit `version` or required pins; use `Set-SkillVersion.ps1`.
-
-The [sidecar reference](https://github.com/f2calv/.github/blob/main/docs/skill-metadata.md) explains
-every field for human readers.
-
-An optional `apm.yml` beside the sidecar makes a skill installable with APM (ADR 0003; `docs-adr` is
-the pilot). `Test-SkillLibrary.ps1` requires its `name` and `version` to match the sidecar and its
-`dependencies.apm` to list exactly `<owner>/<repo>/.github/skills/<id>#<id>/<version>` for each
-required skill and `<owner>/<repo>/<file>#<this-id>/<this-version>` for each external file; edit it
-after every bump. The Spec Kit and Agent Plugin packages leave it out.
+Every skill has an independently versioned `skill.metadata.yaml`. Keep required pins exact, declare linked skills and external files, and never hand-edit versions. Follow the [sidecar and APM contract](references/metadata-and-configuration.md#sidecar) when changing metadata.
 
 ## Repository Configuration
 
-`.github/skill-library.config.yaml`, validated by the
-[configuration schema](./skill-library-config.schema.json), holds every value that differs between
-repositories using this framework, so the scripts and the bootstrap stay identical everywhere
-(ADR 0004):
-
-```yaml
-# yaml-language-server: $schema=skills/skill-library/skill-library-config.schema.json
-catalogUrl: https://<owner>.github.io/<repo>/catalog.json   # packaged into the bootstrap as skill-library.json
-pluginNamespace: io.github.<owner>.skill-library             # plugin.json extensions key
-catalogueDocument: docs/skills.md                            # optional; omit to skip the catalogue check
-```
-
-Every script fails without it, and rejects `example.com` or `com.example` template values. The
-bootstrap helpers take the catalog from `-CatalogUrl`, then `SKILL_LIBRARY_CATALOG_URL`, then the
-packaged `skill-library.json`; only commands that read the catalog fail when none is set.
+Keep repository-specific framework values in `.github/skill-library.config.yaml`, not scripts. The [configuration contract](references/metadata-and-configuration.md#repository-configuration) defines its schema and bootstrap precedence.
 
 ## Author and Audit
 
@@ -121,97 +74,11 @@ breaking guidance changes, `minor` for new capability and `patch` for fixes.
 
 ## Build and Release
 
-```powershell
-./.github/skills/skill-library/scripts/Build-SkillExtension.ps1 -Id docs-adr -OutputDirectory ./artifacts
-./.github/skills/skill-library/scripts/Publish-SkillRelease.ps1 -DryRun
-```
-
-A build packages committed files only and refuses uncommitted changes. The ZIP contains
-`extension.yml` and the files under `resources/<repository path>`, so relative links between the
-skill and its external files still resolve. Rebuilds are byte-identical.
-
-### Agent Plugins
-
-Every skill release also carries `<id>-<version>-plugin.zip`, an
-[Agent Plugins](https://agent-plugins.org/specification) v1.0.0 package; add `-AgentPlugin` to a
-local build to produce it. ADR 0002 under `docs/` records the design.
-
-- `plugin.json` maps id, version, description and facets; `required` and `related` go under the
-  configured `pluginNamespace` extension key because the format has no dependencies.
-- The skill sits at `skills/<id>/`; external files drop their `.github/` prefix, so
-  `../../instructions/<file>` links still resolve inside the plugin. `Test-SkillLibrary.ps1` rejects
-  external files outside `.github/` before they can fail the build.
-- `SKILL.md` frontmatter fields outside the [Agent Skills](https://agentskills.io/specification)
-  set, such as `argument-hint` and `user-invocable`, move into `metadata` as strings in the package
-  only. Sources keep them for VS Code.
-- `Test-SkillLibrary.ps1` checks the normalised frontmatter: `name` matches the folder, a
-  1-1024 character `description`, `compatibility` up to 500 characters and string `metadata`.
-- Instructions in a plugin are linked reference files; clients do not apply them by `applyTo`.
-- Releases published before this packaging have no plugin asset; a skill gains one on its next bump.
-
-On `main`, CI runs `Publish-SkillRelease.ps1`. Every component whose version has no tag is published
-as GitHub Release `<id>/X.Y.Z`, which also creates that tag on the merge commit. Then `catalog.json`
-and an `index.html` listing every skill are regenerated from all releases and deployed to GitHub
-Pages, which serves the configured `catalogUrl`. The ZIPs stay on the releases. Published releases are
-never changed. Versions live only in sidecars and tags; `package.json` holds test scripts.
-
-For a read-only preview, use `Publish-SkillRelease.ps1 -CatalogOnly`: it builds the catalog from
-existing immutable releases without publishing pending versions. `-RefreshCatalog` refreshes the
-catalog after the normal release pass even when no version was published. Shared Pages consumers
-assemble their outputs with that authoritative catalog before the single site deployment.
-
-Pages needs a one-time repository setting with the GitHub Actions source; the repository baseline
-does not manage it because few repositories publish a site:
-
-```powershell
-gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow
-```
-
-The `skill` bootstrap extension lives in [src/skill-library-extension](../../../src/skill-library-extension/).
-It is versioned in its `extension.yml` and released as `skill/X.Y.Z` the same way.
-
-For a local end-to-end test, add `-CatalogBaseUrl http://localhost:8765/` to a build, serve the output
-directory on that port, and set `SPECKIT_CATALOG_URL` and `SKILL_LIBRARY_CATALOG_URL` to its
-`catalog.json` in the consumer.
+Build only committed, validated source; releases and their assets are immutable. Read [packaging, Agent Plugins and release orchestration](references/distribution-and-consumers.md#build-and-release) before building or publishing. A build does not authorize publication.
 
 ## Install in a Consumer
 
-```powershell
-specify init --here --integration copilot --script ps
-$env:SPECKIT_CATALOG_URL = '<catalogUrl from .github/skill-library.config.yaml>'
-specify extension add skill
-Remove-Item Env:SPECKIT_CATALOG_URL
-```
-
-`--script sh` and `--script py` select the Bash and Python variants of the helper instead; the
-command's `scripts` map names all three, and their behaviour is identical.
-
-Then use `/speckit-skill-library search architecture`, `/speckit-skill-library install docs-adr` and
-`/speckit-skill-library load docs-adr`. The command plans the install, asks which related skills to
-add and runs `specify extension add` for each skill in dependency order. Spec Kit verifies each
-archive's SHA-256 from the catalog and unpacks skills under `.specify/extensions/<id>/`, which
-Copilot never scans, because Spec Kit 1.2.3 has no skill package type. The helper therefore copies
-each enabled skill's `resources/.github/` into the workspace `.github/` after every install,
-upgrade, `remove`, `prune` and `sync`, recording each copy's SHA-256, skill, version and date. It
-replaces or deletes a copy only while its bytes match that record and reports modified or unmanaged
-files as `Kept`.
-`/speckit-skill-library upgrade-all` moves every installed skill to its latest catalog version with
-`specify extension add --force`, required skills first, and installs skills an upgraded version
-newly requires. It offers related skills that an upgraded version newly lists and reports skills no
-chosen skill requires any more; `/speckit-skill-library prune` removes those with
-`specify extension remove --force`, and `remove <id>` removes one chosen skill nothing else requires.
-The helper records whether each skill was chosen or only
-required, with its version and enabled flag, in `.specify/extensions/.skill-library.json`, because
-Spec Kit's registry stores only versions; skills installed before that file existed count as chosen
-and are never pruned. Spec Kit has no install or uninstall hooks and cannot protect an extension, so
-every command except `help` warns about skills removed, installed, upgraded, enabled or disabled with
-`specify extension` directly, and each skill's generated `extension.yml` description says it is
-managed by the skill library.
-`upgrade-all` does not upgrade the `skill` bootstrap, which `specify extension add skill --force`
-replaces.
-
-Every script in `scripts/` has a matching `tests/<Name>.Tests.ps1`; the consumer helper's tests live
-there too so they are not packaged into the bootstrap. A repository test enforces the pairing.
+Use the managed bootstrap rather than copying skills by hand. Read [installation, upgrade, removal and drift ownership](references/distribution-and-consumers.md#install-in-a-consumer) before changing a consumer. Keep bootstrap upgrades separate from `upgrade-all`.
 
 ## Maintaining This Skill
 

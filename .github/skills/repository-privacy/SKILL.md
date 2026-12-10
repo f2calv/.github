@@ -31,76 +31,15 @@ window is not a licence to reference it publicly.
 
 ## Step 2 — Scan For Leaked Values
 
-Run the scanner against the repository before committing:
-
-```powershell
-pwsh ./.github/skills/repository-privacy/scripts/Find-Pii.ps1 -RepoRoot <path-to-repo>
-pwsh ./.github/skills/repository-privacy/scripts/Find-Pii.ps1 -RepoRoot <path-to-repo> -FailOnFind      # gate a commit
-pwsh ./.github/skills/repository-privacy/scripts/Find-Pii.ps1 -RepoRoot <path-to-repo> -IncludeHistory  # audit past commits
-```
-
-It works two ways: it reads the repository's gitignored local configuration to learn the *real*
-values and searches for those exact strings, and it applies always-on patterns for PII shapes. The
-first kind of hit is decisive; the second needs judgement.
-
-- **High-confidence hits are blocking.** This includes values seeded from local configuration and
-  machine-specific user-profile paths detected without a seed.
-- **Heuristic hits need review.** A mandated placeholder such as a documentation IP address or an
-  example phone number will match the shape while being entirely correct. Confirm it is a placeholder
-  rather than silencing the rule.
-- A shared public identity-provider hostname is not a private domain merely because local settings
-  use it. If seed extraction misclassifies one, verify the public authority and update the scanner's
-  existing public-domain list with regression coverage; tenant/account identifiers must remain
-  detectable. Never bypass a seeded finding without resolving its classification.
-- `-IncludeHistory` is the only way to find a value that was committed and later deleted. Removing it
-  from the working tree does not remove it from the history a clone carries.
+Run the [scanner procedure](references/scanning.md) before committing. Seeded and user-profile findings block publication; review heuristic findings rather than suppressing them. Include untracked and generated publication files explicitly, and print counts only.
 
 ### Private Workstation Inputs
 
-Private package-source endpoints, organization-specific feed paths, machine-local overlays and
-workstation guidance are confidential even when they contain no credentials. Never copy them into
-public instructions, examples, fixtures, build logs, workflow annotations or publication metadata.
-
-- Ordinary workstations need no private feed configuration: `-PrivateTerm` and `-ScanFile` default
-  to empty arrays. Never require a corporate skill, private runner, package feed or installation to
-  run the scanner. Missing default local configuration files remain optional.
-- When confidential workstation inputs exist, read only reviewed ignored local guidance or settings
-  and pass selected exact hosts, paths or identifiers through `Invoke-PiiScan -PrivateTerm` in memory.
-  Do not put real terms in command history, a tracked denylist or shared guidance. Supply the same
-  terms when scanning another repository; the scanner does not discover unrelated local guidance.
-- Explicit terms bypass public-domain and placeholder allowlists. Select the private host or feed
-  path, not an entire public vendor domain; public documentation and ordinary package sources must
-  remain usable. Include both the private URL and identifying host/path fragments when relevant.
-- Console summaries show counts only. Returned `Seeds`, `Findings`, `Value` and `Text`, and optional
-  CSV reports, still contain confidential data: inspect locally, never echo the full result or
-  attach it to a public report.
-
-For an untracked draft or generated text artifact, supply its explicit path through `-ScanFile`.
-Enumerate the reviewed final publication files, including rendered HTML, search indexes and text
-assets, rather than claiming that a Git-only scan covers them. Missing selected files fail the scan.
-Generate documentation from tracked, reviewed public inputs, not every file in the checkout;
-ignored guidance and private package-source overlays must never become pages or downloadable assets.
+Keep confidential scan terms in memory and use the [private-input rules](references/scanning.md#private-workstation-inputs). Ordinary workstations need no private feed or runner.
 
 ### Shared Guidance Files
 
-Instructions, skills, prompts and agents meant for reuse must also stay free of the owner's
-specific repositories, author name and circumstances. Scan them separately; the scanner seeds itself
-from the owner's GitHub repositories through `gh`, so it holds no private value:
-
-```powershell
-& ./.github/skills/repository-privacy/scripts/Find-SpecificReferences.ps1 -RepoRoot <path-to-repo>
-& ./.github/skills/repository-privacy/scripts/Find-SpecificReferences.ps1 -RepoRoot <path-to-repo> `
-    -Exclude '*/tests/*','*/policies/*' -IgnoreName 'Serilog' -Term 'lab.example.internal' -FailOnError
-```
-
-- **Errors are blocking**: a private repository name, the author's name or a `-Term` value.
-- **Review items need judgement**: a public repository or the owner login named outside example
-  wording ("for example", "such as"), a real-world-example section or file, an `examples/` or
-  `templates/` folder, or a later mention of a name the file already introduced as an example.
-  Reframe a legitimate reference as an example library; remove anything else.
-- Forks and one-word names such as `rust` collide with technology names, so forks are skipped and
-  one-word names match only as `owner/name`. Pass genuine collisions with `-IgnoreName`.
-- The output names private repositories; keep it local.
+Also run the [specific-reference scan](references/scanning.md#shared-guidance-files) for reusable guidance. Resolve errors and review owner/public-library mentions; no private repository identity may be published.
 
 ## Step 3 — Check What The Scanner Cannot See
 
@@ -148,26 +87,7 @@ published text again; do not rely on the request payload or a cached local draft
 
 ## Step 6 — Strip Agent Attribution Before Pushing
 
-Agent harnesses and extensions may add a `Co-authored-by:` trailer or a "Generated by" line despite
-the commit-message rules. Before every push, in public and private repositories alike, check the
-outgoing messages. On a non-default branch, run:
-
-```powershell
-pwsh ./.github/skills/repository-privacy/scripts/Remove-CommitAttribution.ps1 -RepoRoot <path-to-repo> -WhatIf
-pwsh ./.github/skills/repository-privacy/scripts/Remove-CommitAttribution.ps1 -RepoRoot <path-to-repo>
-```
-
-- It fetches every remote, then rewrites only commits on the current branch that no remote branch
-  or tag contains. Trees, identities, timestamps and merge topology are preserved and verified,
-  and the index and working tree are untouched. When nothing matches it changes nothing.
-- It refuses the default branch, a detached HEAD, an operation in progress and signed commits, and
-  it never pushes. The original tip stays at `refs/attribution-backup/<branch>/<time>`.
-- When repository-specific instructions explicitly permit default-branch commits, inspect the exact
-  outgoing messages read-only instead; even `-WhatIf` refuses that branch. Push only when no
-  attribution remains. If any is found, stop for explicit correction authorization rather than
-  bypassing the rewrite guard or changing branches merely to run the script.
-- Attribution already pushed stays in place: report it and request separate authorization before
-  rewriting published history with `--force-with-lease`.
+Before every push, inspect outgoing messages and follow the [attribution-removal procedure](references/commit-attribution.md). Rewrite only eligible unpushed commits, preserving trees and timestamps; never push as a side effect. Default-branch and published-history exceptions require the explicit handling in that reference.
 
 ## Notes
 

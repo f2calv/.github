@@ -58,6 +58,10 @@ description that makes its relevance obvious from the listing.
   decisive rules and link to detail, and `## Maintaining This Skill`. Long procedures,
   troubleshooting, worked examples and real-world inventories belong in `references/` or
   `examples/` from the first version, not after the file outgrows its budget.
+- The 16 KB budget is a ceiling, not a target. Review entries below it for substantial optional
+  detail, including unchanged skills during a library-wide audit. Keep concise decision workflows
+  intact; split by useful loading boundaries, not an arbitrary size or one file per paragraph.
+  Say when each resource is needed rather than requiring every reference on every invocation.
 - When a rule depends on agent compliance that harnesses or extensions may override, such as commit
   attribution, enforce it with a tested script that the rule calls, not with a longer procedure.
 - Keep reusable mechanics in the central owner and repository-specific policy, coordinates and
@@ -67,6 +71,8 @@ description that makes its relevance obvious from the listing.
 ## Splitting Safely
 
 1. Move text essentially verbatim into `references/<topic>.md`, each with one H1 and a purpose line.
+   Normalize extracted heading levels or add a meaningful parent so the new document does not
+   jump from H1 to H3; preserve heading text where consumers depend on its anchor.
 2. Add one level to relative links (`../../instructions/` becomes `../../../instructions/`).
 3. Search all available consumer repositories for `<skill-id>/SKILL.md#` links and plain skill-name
    references. Keep linked headings or update the links; when renaming, migrate every caller to the

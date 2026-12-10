@@ -118,7 +118,7 @@ implementations are selected.
    Keep application policy in its module; extract only contracts with real consumers.
 7. Prefer a local extraction of a cohesive service/contract when sufficient. Moving a capability
    across assemblies can alter DI discovery, controller parts, serialization and packaging;
-   validate those affected surfaces using the main workflow.
+   validate those affected surfaces using the [composition workflow](composition-workflow.md#5-validate-the-supported-compositions).
 
 ### Enforce Only What Can Be Proven
 
