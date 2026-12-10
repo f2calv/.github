@@ -30,6 +30,6 @@ the scripts with that environment's Python from the project directory.
 
 ## Maintaining This Skill
 
-Keep CLI contracts, package versions and the isolated Python regression tests
-in sync. Use synthetic fixtures; verify local-only resource handling whenever
-the rendering engine changes.
+- Keep CLI contracts, package versions and the isolated Python regression tests
+  in sync. Use synthetic fixtures; verify local-only resource handling whenever
+  the rendering engine changes.

@@ -62,9 +62,8 @@ def _convert(source: Path, target: Path, options: _Options) -> None:
     if not options.overwrite and (target.exists() or (options.write_html and debug.exists())):
         message = "Output already exists; use --overwrite to replace it"
         raise LayoutError(message)
-    document = markdown_to_html(
-        source.read_text(encoding="utf-8"), lang=options.lang, fallback_title=source.stem, allow_html=options.allow_html
-    )
+    markdown = source.read_text(encoding="utf-8")  # nosec S8707 - caller-selected local CLI file; no HTTP or LLM input.
+    document = markdown_to_html(markdown, lang=options.lang, fallback_title=source.stem, allow_html=options.allow_html)
     source_dir = source.resolve().parent
     fetcher = _LocalFetcher((source_dir, *(path.resolve().parent for path in options.stylesheets)))
     fonts = FontConfiguration()

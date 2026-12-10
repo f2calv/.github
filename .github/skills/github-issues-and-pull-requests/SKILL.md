@@ -113,7 +113,9 @@ After creating a pull request, and again before merging it:
    For a verified false positive, record a code-specific rationale within GitHub's 280-character
    dismissal-comment limit and resolve only the matching review thread. Verify the source tool's
    disposition as well as its GitHub mirror; synchronization is not proof that the Quality Gate has
-   been recalculated.
+   been recalculated. When a documented code-level suppression is appropriate, qualify the exact
+   rule and explain the real trust boundary; preserve legitimate caller-input contracts and never
+   use a blanket exclusion to satisfy a gate.
 3. Re-run affected analysis on the unchanged head when supported. Automatic default CodeQL exposes
    language checks and source analyses rather than necessarily a PR-only aggregate; dynamic default
    runs cannot be retried like authored workflows. Verify current unchanged-head source analyses and

@@ -96,8 +96,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends fonts-dejavu-core libharfbuzz-subset0 libpango-1.0-0 libpangoft2-1.0-0
 
-      - name: uv sync --locked
-        run: uv sync --locked --extra preview --extra render --group test
+      - name: uv sync --locked --no-build
+        run: uv sync --locked --no-build --extra preview --extra render --group test
 
       - name: Check formatting and lint
         run: |
