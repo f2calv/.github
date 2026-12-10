@@ -39,10 +39,15 @@ Use the existing configuration loader and preserve environment-variable override
 embedding connection-string fallbacks in C#. A service's Compose definition does not configure
 the test process automatically.
 
-Check Compose commands in wrapper scripts too. A valid model does not validate an obsolete
-`docker-compose` executable dependency, invalid CLI arguments, wrong working directory or caller
+Check Compose commands in wrapper scripts too. A valid model does not validate a missing or obsolete
+provider, invalid CLI arguments, wrong working directory or caller
 that omits a required profile. Treat existing uncommitted Compose edits as the audited working-tree
 state and preserve them during later synchronization.
+
+A modern `docker-compose` binary is not necessarily Python Compose V1 and is a supported external
+provider for `podman compose`. Record its actual version/path. Check long-form optional `env_file`,
+optional dependencies, health/completion conditions and wait flags against that provider and engine.
+Qualify image registries where required to avoid interactive short-name selection.
 
 ## Mount and State Checks
 
@@ -55,6 +60,11 @@ When consolidating projects or renaming volumes containing account registrations
 effective Docker volume identity explicitly; let users select the existing volume when former
 projects had separate registrations. A new empty volume is not a migration.
 Health checks can report readiness without proving credentials, schema or application queries work.
+
+For copied-source native build runners, check accumulated workspace size as well as dependency
+caches. Clean only the successfully created run-owned directory on shell exit, including failure;
+retain shared dependency caches and export any requested artifacts separately. Named volumes and
+`run --rm` do not bound accumulated build directories; daemon failure may also prevent exit cleanup.
 
 Compare each stateful image's effective storage path with the mount target, including its
 major-version-specific `VOLUME`/data-directory layout. A named volume at an obsolete path does not
@@ -95,8 +105,10 @@ Keep large models/GPU services optional and preserve existing downloaded data.
 
 ## Configuration Validation Without Running Containers
 
-Check `docker compose version` and relevant `--help` locally before relying on version-specific
-flags. Supply absolute file/project-directory paths; do not rely on shell working-directory state.
+Select the engine/provider through [container tooling](../../containers-tooling/SKILL.md).
+Check its version and relevant `--help` locally before relying on version-specific flags.
+The examples below use Docker; use `podman compose` with the selected provider on Podman.
+Supply absolute file/project-directory paths; do not rely on shell working-directory state.
 Example commands use synthetic paths and must be adapted to the actual invocation:
 
 ```powershell
@@ -138,7 +150,7 @@ platforms. Do not automatically pull images or enable digest resolution during a
 
 ## Runtime Validation Only With Authorization
 
-Confirm Docker context, project identity, selected profile/services, standard ports or justified
+Confirm engine endpoint, provider, project identity, selected profile/services, standard ports or justified
 overrides, expected side effects and cleanup before starting. Inspect existing resources read-only to avoid targeting
 someone else's stack. A project name does not fix globally named resources or host-port collisions.
 

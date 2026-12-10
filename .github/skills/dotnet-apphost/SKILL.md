@@ -9,28 +9,33 @@ argument-hint: '[design|apply|audit|diagnose] [application or host concern]'
 Keep application startup readable, testable and application-owned. Align composition roots without
 turning intentional differences into one hidden framework.
 
-## Authorities
+## Authorities and Resources
 
 - Follow the shared [.NET](../../instructions/dotnet.instructions.md),
   [C#](../../instructions/dotnet.csharp.instructions.md),
-  [configuration](../../instructions/dotnet.configuration.instructions.md), and
+  [configuration](../../instructions/dotnet.configuration.instructions.md) and
   [testing](../../instructions/dotnet.testing.instructions.md) instructions.
 - Use [dependency injection](../dotnet-dependency-injection/SKILL.md) for lifetimes, aliases,
-  factories, scopes and disposal.
-- Use [modular monolith](../patterns-modular-monolith/SKILL.md) for feature-selected modules,
-  runtime roles, worker/API composition and replica ownership.
+  factories, scopes and disposal; [modular monolith](../patterns-modular-monolith/SKILL.md) for
+  module/role boundaries and replica ownership.
 - Use [Web API](../dotnet-webapi/SKILL.md), [gRPC](../dotnet-grpc/SKILL.md),
-  [MCP](../dotnet-mcp/SKILL.md), [CLI](../dotnet-cli/SKILL.md), and
-  [background pipelines](../dotnet-background-pipelines/SKILL.md) for their protocol or lifecycle
-  details. This skill owns how those capabilities are composed into the application host.
-- Use [logging](../dotnet-logging/SKILL.md) for level policy, level layers and request summaries;
-  this skill owns only where logging, telemetry and the summary middleware are registered.
-- Use [EF Core](../dotnet-efcore/SKILL.md) for schema migration correctness and
+  [MCP](../dotnet-mcp/SKILL.md), [CLI](../dotnet-cli/SKILL.md) and
+  [background pipelines](../dotnet-background-pipelines/SKILL.md) for protocol and worker details.
+  This skill owns their composition into the application host.
+- Use [logging](../dotnet-logging/SKILL.md) for level policy, layers and request summaries;
+  [EF Core](../dotnet-efcore/SKILL.md) for schema migration correctness and
   [Helm](../kubernetes-helm/SKILL.md) for the external migration Job contract.
-- Load the [alignment reference](./references/apphost-alignment.md) for the comparison matrix,
-  preferred file roles and acceptance checks.
-- Use the [process outcome example](./examples/process-outcome.md) for Kubernetes daemon and finite
-  job exit semantics.
+- Start with the [alignment matrix and file roles](./references/apphost-alignment.md).
+  Load only the detailed references needed for the selected concern:
+
+  | Concern | Reference or example |
+  | --- | --- |
+  | Bootstrap ordering, provider precedence, cleanup and process results | [Lifecycle and outcomes](./references/lifecycle-and-outcomes.md) |
+  | Feature stages, transports, derived state and worker ownership | [Feature and transport composition](./references/feature-and-transport-composition.md) |
+  | Migration, ingestion, consoles, CLIs and build-conditional behavior | [Host modes](./references/host-modes.md) |
+  | Acceptance cases, execution boundaries and report | [Validation](./references/validation.md) |
+  | Daemon/finite exit semantics and child-process checks | [Process outcome example](./examples/process-outcome.md) |
+  | Typed migration override and owned finite execution | [Migration example](./examples/finite-migration.md) |
 
 ## Modes
 
@@ -45,165 +50,39 @@ Ask when the mode is ambiguous and the difference would change whether files are
 
 ## Workflow
 
-### 1. Establish Current Ownership
-
-1. Read repository instructions, current branch and worktree before editing. Treat current workspace
-   branches as authoritative when the user says parallel work is in progress.
-2. Do not edit a dirty repository whose changes belong to another session unless the requested file
-   and intended integration are unambiguous. Never revert or normalize unrelated changes.
-3. Inventory every executable entry point and the project or assembly containing its composition
-   root. Distinguish ASP.NET Core servers, Generic Host daemons, interactive consoles and finite
-   administrative modes. Test projects with `OutputType=Exe` are not application entry points
-   unless they own an application `Program` or host.
-4. Read host tests, deployment invocation, Docker entrypoint, feature/role configuration and shared
-   hosting package versions before proposing alignment.
-
-### 2. Trace the Effective Lifecycle
-
-Trace executed code in order:
-
-1. argument parsing or special modes;
-2. removal or normalization of host-only arguments before configuration binding;
-3. bootstrap logging;
-4. builder creation;
-5. configuration providers and secret-store augmentation;
-6. root options binding and validation;
-7. logging;
-8. infrastructure and dependency registration;
-9. observability;
-10. feature/role validation and registration;
-11. one background-feature supervisor after all feature registrations;
-12. Web API, MCP, gRPC and other transport registration;
-13. host options and shutdown;
-14. build;
-15. middleware, starting with the request summary before exception handling;
-16. endpoint mapping;
-17. run or finite operation;
-18. cancellation, failure, logging flush, disposal and process result.
-
-Record where each step lives and the state it passes to later phases. Do not infer behavior from
-filename symmetry.
-
-### 3. Separate Alignment From Behavior Change
-
-Classify each proposed change:
-
-- file-only movement;
-- naming or signature alignment;
-- lifecycle-order change;
-- service-registration change;
-- middleware-order change;
-- endpoint-contract change;
-- configuration or role-selection change;
-- failure, shutdown or exit-code change.
-
-File-only alignment should preserve behavior. Any other category requires explicit evidence,
-focused tests and user confirmation when it changes an external or operational contract.
-
-### 4. Apply the Smallest Useful Shape
-
-Prefer:
-
-- a tiny `Program.cs` that delegates to an application-owned `AppHost`;
-- one visible orchestration method;
-- focused partial files when the host is large;
-- an `AppHost.<Mode>.cs` partial when a migration, ingestion, benchmark or other mode has a distinct
-  lifecycle substantial enough to obscure the main orchestration;
-- feature methods that return early when disabled;
-- explicit transport and endpoint wiring;
-- shared primitives from existing packages;
-- typed local state when several later phases need the same derived switches.
-
-Avoid:
-
-- `Startup`/`UseStartup`;
-- inheritance-based application hosts;
-- generic module frameworks introduced only to reduce line count;
-- one `AddEverything` call hiding supported roles and surfaces;
-- assembly scanning when explicit registration is practical;
-- `BuildServiceProvider` during registration;
-- static mutable startup state;
-- moving domain policy into a shared hosting package;
-- making applications acquire unused controllers, transports or middleware for visual uniformity.
-
-### 5. Decide What Is Actually Shared
-
-Before extracting code, require at least two real consumers with matching semantics. Compare:
-
-- inputs and defaults;
-- configuration timing and validation;
-- service lifetimes;
-- middleware and endpoint order;
-- failure and cancellation behavior;
-- health meaning;
-- observable logs, metrics and traces;
-- test seams.
-
-Keep application-owned composition local when only the syntax matches. Shared hosting packages
-should expose primitives, not know application feature names, domain services or endpoint inventories.
-
-### 6. Update Every Surface
-
-When applying a change, update together:
-
-- entry points and AppHost partials;
-- project references and global usings;
-- configuration and options;
-- feature/role constants and validation;
-- controller discovery, API documentation and endpoint mapping;
-- health registrations and probe routes;
-- host/startup tests;
-- application README or architecture documentation;
-- Debug project references and Release package references where affected.
-
-Preserve `WebApplicationFactory` entry-point markers and test accessibility.
-
-## Validation
-
-Ask before builds or tests. Start with static compilation/editor diagnostics and the smallest host
-tests covering the change. When authorized, validate:
-
-- missing and invalid configuration fails safely;
-- every supported role resolves its DI graph;
-- disabled features expose no endpoints or workers;
-- middleware and endpoint inventory match the prior contract;
-- liveness and readiness retain their meanings;
-- finite modes do not start unrelated services;
-- command-line mode overrides have defined precedence and do not leak host-only arguments into
-  ordinary configuration;
-- worker-only roles expose only their intended operational surface;
-- interactive consoles translate Ctrl+C into cooperative cancellation and dispose their host;
-- Debug-only host modes fail clearly in Release rather than silently changing behavior;
-- shared infrastructure required by several features is registered once;
-- every registered `IBgFeature` has exactly one supervisor in each supported composition;
-- post-start observer callbacks contain and log rejected updates without hiding startup failures;
-- every thin entry point passes the intended entry assembly for user-secrets/configuration behavior;
-- cancellation and shutdown are bounded;
-- unexpected faults remain failures;
-- fatal background-service faults survive graceful `StopHost` shutdown as a nonzero process result;
-- logging and telemetry initialize once and flush, and each event reaches each sink once;
-- the actual process or test host starts for each affected composition.
-
-Build the complete Debug solution when it uses adjacent source references. Validate the Release
-solution after the required package versions exist; never predict unpublished versions.
-
-## Reporting
-
-Report:
-
-- entry points and supported host modes;
-- lifecycle before and after;
-- intentional differences retained;
-- files and contracts changed;
-- shared primitives reused or deliberately not extracted;
-- validation run and not run;
-- remaining operational risks.
-
-Do not commit, push, publish or deploy unless separately authorized.
+1. Establish ownership before editing: repository instructions, branch/worktree, executable entry
+   points, composition assembly, tests, deployment invocation, Docker entrypoint, role configuration
+   and shared package versions. Test executables are not application roots unless they own a host.
+   Treat current workspace branches as authoritative during parallel work; do not edit another
+   session's dirty files unless the intended integration is unambiguous or normalize unrelated work.
+2. Trace the [effective lifecycle](./references/lifecycle-and-outcomes.md#execution-order), not file
+   names: mode arguments, providers and snapshots, logging, infrastructure, telemetry, effective
+   roles, dependency-ordered feature/transport registration, supervision, build, middleware,
+   mapping, execution and cleanup. Record the state passed between phases.
+3. Use the [alignment matrix](./references/apphost-alignment.md) to classify movement/naming separately
+   from lifecycle, registration, middleware, endpoint, configuration/role or failure/exit changes.
+   Preserve behavior for file-only movement; obtain confirmation when an external or operational
+   contract changes, supported by evidence and focused tests.
+4. Apply the smallest useful shape: tiny entry point, visible orchestration and focused concern/mode
+   partials. Follow [feature/transport ownership](./references/feature-and-transport-composition.md)
+   and the selected [host-mode contract](./references/host-modes.md). Do not acquire unused
+   controllers, transports or state merely for visual uniformity.
+5. Reuse shared primitives first, but extract only after
+   [two consumers have matching semantics](./references/apphost-alignment.md#shared-package-extraction-gate).
+   Shared packages must not know application feature names, domain policy or endpoint inventories.
+6. Update dependent surfaces together: entry points/partials, project references/global usings,
+   configuration/options, role constants/validation, discovery/API docs/routes, health/probes,
+   host tests and application documentation. Preserve WebApplicationFactory markers/accessibility
+   and Debug source/Release package contracts.
+7. Follow [validation and reporting](./references/validation.md): ask before builds/tests, prove
+   affected supported compositions and actual outcomes, and distinguish static evidence from
+   observed execution. Do not commit, push, publish or deploy without separate authorization.
 
 ## Maintaining This Skill
 
-- Fold verified cross-application lessons into this skill or its alignment reference.
+- Fold verified cross-application lessons into the owning reference; keep one owner per rule.
 - Keep protocol-specific detail in the linked skills.
-- Add an acceptance case when a new host mode exposes a reusable lifecycle distinction.
+- Extend the relevant example and acceptance cases when a host mode reveals a reusable distinction.
+- Recheck provider ordering, host disposal, test-host abortion and background-failure behavior when
+  hosting packages or .NET change.
 - Do not add a second AppHost skill until repeated use demonstrates a genuinely separate workflow.

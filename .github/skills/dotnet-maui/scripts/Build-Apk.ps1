@@ -2,13 +2,14 @@
 #Requires -Version 7.4
 <#
 .SYNOPSIS
-Builds a Release APK of a .NET MAUI Android app for local sideload testing.
+Builds a signed APK of a .NET MAUI Android app for local sideload testing.
 
 .DESCRIPTION
-Publishes the app project as a Release APK, then copies it to an output folder under a versioned name and prints its
+Publishes the app project as an APK, then copies it to an output folder under a versioned name and prints its
 SHA-256. The version code grows each minute, so a newer build installs over an older one signed with the same key and
 keeps the app's sign-in and settings. CI builds made by the shared deploy-maui-android workflow with
 version-code-from-clock use the same scheme, so local and CI builds update each other.
+Managed assemblies are embedded even in Debug, so the APK can start without IDE fast deployment.
 
 The APK is signed with a sideload keystore when one is available:
 - ANDROID_SIGNING_KEYSTORE_BASE64 and ANDROID_SIGNING_KEYSTORE_PASSWORD;
@@ -31,6 +32,9 @@ The APK file name prefix. Defaults to the repository folder name.
 .PARAMETER TargetFramework
 The Android target framework. Defaults to net10.0-android.
 
+.PARAMETER Configuration
+The build configuration. Defaults to Release; use Debug for local project references and development diagnostics.
+
 .PARAMETER KeyAlias
 The key alias inside the sideload keystore.
 
@@ -41,7 +45,8 @@ The Key Vault secret holding the base64 keystore.
 The Key Vault secret holding the keystore password, which is also the key password.
 
 .PARAMETER OutputDirectory
-The folder that receives the APK. Defaults to artifacts/apk under the repository root.
+The folder that receives the APK. Overrides build-apk.local.psd1, then defaults to artifacts/apk under the repository root.
+Temporary signing and publish files remain under the repository's artifacts/apk directory.
 
 .PARAMETER VersionCode
 The Android version code. Defaults to the minutes elapsed since 2025-01-01 UTC, so later builds upgrade earlier ones.
@@ -57,6 +62,9 @@ The adb serial of the target when more than one emulator or device is connected.
 
 .EXAMPLE
 ./build-apk.ps1 -Install -Device emulator-5554
+
+.EXAMPLE
+./build-apk.ps1 -Configuration Debug
 
 .NOTES
 Needs the .NET SDK selected by global.json with the maui-android workload, the Android SDK and a JDK; -Install also
@@ -75,7 +83,9 @@ param(
     [ValidateRange(2, 2100000000)]
     [int]$VersionCode,
     [switch]$Install,
-    [string]$Device
+    [string]$Device,
+    [ValidateSet('Debug', 'Release')]
+    [string]$Configuration = 'Release'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -145,6 +155,34 @@ function Set-SigningEnvironment {
 #endregion
 
 #region Helpers
+function Get-ApkOutputDirectory {
+    param(
+        [Parameter(Mandatory)][string]$Root,
+        [string]$OutputDirectory,
+        [bool]$ExplicitOutputDirectory
+    )
+
+    if ($ExplicitOutputDirectory) {
+        if ([string]::IsNullOrWhiteSpace($OutputDirectory)) { throw 'OutputDirectory must not be empty.' }
+        return [IO.Path]::GetFullPath($OutputDirectory)
+    }
+
+    $localFile = Join-Path $Root 'build-apk.local.psd1'
+    if (Test-Path -LiteralPath $localFile -PathType Leaf) {
+        $local = Import-PowerShellDataFile -LiteralPath $localFile
+        foreach ($key in $local.Keys) {
+            if ($key -ne 'OutputDirectory') { throw "Unknown APK build setting '$key'." }
+        }
+        if (-not $local.ContainsKey('OutputDirectory') -or $local.OutputDirectory -isnot [string] `
+            -or [string]::IsNullOrWhiteSpace($local.OutputDirectory) `
+            -or -not [IO.Path]::IsPathFullyQualified($local.OutputDirectory)) {
+            throw 'Set OutputDirectory to an absolute path in build-apk.local.psd1.'
+        }
+        return $local.OutputDirectory
+    }
+    return Join-Path $Root 'artifacts/apk'
+}
+
 function Get-ApkVersionCode {
     param([Parameter(Mandatory)][DateTimeOffset]$Now)
 
@@ -223,49 +261,73 @@ function Build-Apk {
         [string]$Framework = 'net10.0-android',
         [string]$Alias = 'sideload',
         [string]$KeystoreSecret = 'android-sideload-keystore',
-        [string]$PasswordSecret = 'android-sideload-keystore-password'
+        [string]$PasswordSecret = 'android-sideload-keystore-password',
+        [ValidateSet('Debug', 'Release')]
+        [string]$Configuration = 'Release'
     )
 
     $projectFile = Join-Path $Root $ProjectPath
     if (-not (Test-Path -LiteralPath $projectFile -PathType Leaf)) { throw "The app project '$ProjectPath' was not found under '$Root'." }
-    if (-not $PSCmdlet.ShouldProcess($projectFile, "Publish Release APK $DisplayVersion ($Code)")) { return $null }
+    if (-not $PSCmdlet.ShouldProcess($projectFile, "Publish $Configuration APK $DisplayVersion ($Code)")) { return $null }
 
-    New-Item -ItemType Directory -Path $Destination -Force | Out-Null
-    $publishDirectory = Join-Path $Destination 'publish'
-    $signingDirectory = Join-Path $Destination 'signing'
-    if (Test-Path -LiteralPath $publishDirectory) { Remove-Item -LiteralPath $publishDirectory -Recurse -Force }
-    Push-Location -LiteralPath $Root
+    $staging = Join-Path (Join-Path $Root 'artifacts/apk') "staging-$([guid]::NewGuid().ToString('N'))"
+    $publishDirectory = Join-Path $staging 'publish'
+    $signingDirectory = Join-Path $staging 'signing'
     try {
-        $keystore = Get-SigningKeystore -Directory $signingDirectory -Alias $Alias -KeystoreSecret $KeystoreSecret -PasswordSecret $PasswordSecret
-        Set-SigningEnvironment -Keystore $keystore
-        # Run from the root so global.json selects the SDK; without AndroidKeyStore the debug key signs the APK.
-        # Clean first: an incremental publish keeps the previous package when only the version changes.
-        Invoke-DotNet clean $projectFile -f $Framework -c Release -nologo -v q | Out-Host
-        if ($LASTEXITCODE -ne 0) { throw "dotnet clean failed with exit code $LASTEXITCODE." }
-        Invoke-DotNet publish $projectFile -f $Framework -c Release -o $publishDirectory -nologo `
-            '-p:AndroidPackageFormat=apk' "-p:ApplicationVersion=$Code" "-p:ApplicationDisplayVersion=$DisplayVersion" | Out-Host
-        if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed with exit code $LASTEXITCODE." }
+        New-Item -ItemType Directory -Path $staging -Force | Out-Null
+        Push-Location -LiteralPath $Root
+        try {
+            $keystore = Get-SigningKeystore -Directory $signingDirectory -Alias $Alias -KeystoreSecret $KeystoreSecret -PasswordSecret $PasswordSecret
+            Set-SigningEnvironment -Keystore $keystore
+            # Run from the root so global.json selects the SDK; without AndroidKeyStore the debug key signs the APK.
+            # Clean first: an incremental publish keeps the previous package when only the version changes.
+            Invoke-DotNet clean $projectFile -f $Framework -c $Configuration -nologo -v q | Out-Host
+            if ($LASTEXITCODE -ne 0) { throw "dotnet clean failed with exit code $LASTEXITCODE." }
+            Invoke-DotNet publish $projectFile -f $Framework -c $Configuration -o $publishDirectory -nologo `
+                '-p:AndroidPackageFormat=apk' '-p:EmbedAssembliesIntoApk=true' `
+                "-p:ApplicationVersion=$Code" "-p:ApplicationDisplayVersion=$DisplayVersion" | Out-Host
+            if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed with exit code $LASTEXITCODE." }
+        }
+        finally {
+            Set-SigningEnvironment -Keystore $null
+            if (Test-Path -LiteralPath $signingDirectory) { Remove-Item -LiteralPath $signingDirectory -Recurse -Force }
+            Pop-Location
+        }
+
+        $signed = @(Get-ChildItem -LiteralPath $publishDirectory -Filter '*-Signed.apk' -File)
+        if ($signed.Count -ne 1) { throw "Expected one signed APK in '$publishDirectory' but found $($signed.Count)." }
+        $packagedCode = Get-PackagedVersionCode -Path $signed[0].FullName
+        if ($packagedCode -ne $Code) { throw "The APK has version code $packagedCode instead of $Code; delete the app's bin and obj folders and build again." }
+
+        $sourceHash = (Get-FileHash -LiteralPath $signed[0].FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+        New-Item -ItemType Directory -Path $Destination -Force | Out-Null
+        $target = Join-Path $Destination "$ApkName-$DisplayVersion-$Code.apk"
+        if (Test-Path -LiteralPath $target) {
+            if ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant() -ne $sourceHash) {
+                throw 'An APK with the same name already exists with different contents; choose another output directory.'
+            }
+        }
+        else {
+            [IO.File]::Copy($signed[0].FullName, $target, $false)
+            if ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant() -ne $sourceHash) {
+                throw 'The copied APK checksum does not match the built APK.'
+            }
+        }
+        Remove-Item -LiteralPath $publishDirectory -Recurse -Force
+        return [pscustomobject]@{
+            Path           = $target
+            Sha256         = $sourceHash
+            VersionCode    = $Code
+            DisplayVersion = $DisplayVersion
+            Configuration  = $Configuration
+            SignedWith     = if ($keystore) { "sideload keystore ($($keystore.Source))" } else { 'this machine''s debug key' }
+        }
     }
     finally {
-        Set-SigningEnvironment -Keystore $null
-        if (Test-Path -LiteralPath $signingDirectory) { Remove-Item -LiteralPath $signingDirectory -Recurse -Force }
-        Pop-Location
-    }
-
-    $signed = @(Get-ChildItem -LiteralPath $publishDirectory -Filter '*-Signed.apk' -File)
-    if ($signed.Count -ne 1) { throw "Expected one signed APK in '$publishDirectory' but found $($signed.Count)." }
-    $packagedCode = Get-PackagedVersionCode -Path $signed[0].FullName
-    if ($packagedCode -ne $Code) { throw "The APK has version code $packagedCode instead of $Code; delete the app's bin and obj folders and build again." }
-
-    $target = Join-Path $Destination "$ApkName-$DisplayVersion-$Code.apk"
-    Copy-Item -LiteralPath $signed[0].FullName -Destination $target -Force
-    Remove-Item -LiteralPath $publishDirectory -Recurse -Force
-    return [pscustomobject]@{
-        Path           = $target
-        Sha256         = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant()
-        VersionCode    = $Code
-        DisplayVersion = $DisplayVersion
-        SignedWith     = if ($keystore) { "sideload keystore ($($keystore.Source))" } else { 'this machine''s debug key' }
+        if ((Test-Path -LiteralPath $staging -PathType Container) `
+            -and @(Get-ChildItem -LiteralPath $staging -Force).Count -eq 0) {
+            Remove-Item -LiteralPath $staging
+        }
     }
 }
 
@@ -296,16 +358,19 @@ if ($MyInvocation.InvocationName -ne '.') {
         if (-not $RepositoryRoot -or -not $Project) { throw 'Pass -RepositoryRoot and -Project; a repository build-apk.ps1 shim supplies both.' }
         $root = (Resolve-Path -LiteralPath $RepositoryRoot).Path
         $apkName = if ($Name) { $Name } else { Split-Path $root -Leaf }
-        $destination = if ($OutputDirectory) { $OutputDirectory } else { Join-Path $root 'artifacts/apk' }
+        $destination = Get-ApkOutputDirectory -Root $root -OutputDirectory $OutputDirectory `
+            -ExplicitOutputDirectory ($PSBoundParameters.ContainsKey('OutputDirectory'))
         $code = if ($PSBoundParameters.ContainsKey('VersionCode')) { $VersionCode } else { Get-ApkVersionCode -Now ([DateTimeOffset]::UtcNow) }
-        $displayVersion = Get-ApkDisplayVersion -Root $root
+        $label = if ($Configuration -eq 'Debug') { 'debug' } else { 'local' }
+        $displayVersion = Get-ApkDisplayVersion -Root $root -Label $label
 
         $apk = Build-Apk -Root $root -ProjectPath $Project -ApkName $apkName -Destination $destination -Code $code `
-            -DisplayVersion $displayVersion -Framework $TargetFramework -Alias $KeyAlias `
+            -DisplayVersion $displayVersion -Framework $TargetFramework -Configuration $Configuration -Alias $KeyAlias `
             -KeystoreSecret $KeyVaultKeystoreSecret -PasswordSecret $KeyVaultPasswordSecret
         if ($apk) {
             Write-Host "APK:     $($apk.Path)"
             Write-Host "Version: $($apk.DisplayVersion) ($($apk.VersionCode))"
+            Write-Host "Config:  $($apk.Configuration)"
             Write-Host "SHA-256: $($apk.Sha256)"
             Write-Host "Signed:  $($apk.SignedWith)"
             if ($Install) {

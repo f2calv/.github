@@ -55,8 +55,11 @@ Run cheap checks first:
   is present, with no missing, stale, or unreachable records.
 11. Ask before building or rebuilding.
 12. After approval, rebuild from a clean cache for image or Feature upgrades.
-13. Inside the rebuilt container, print required tool versions, verify recommended extensions are
-   installed in the expected extension host, and run only approved checks.
+13. Check the final CLI outcome and validate the actual emitted image, including Feature layers;
+   registry metadata warnings can be nonfatal. A base-image check is not a Dev Container build check.
+14. Inside the rebuilt container, print required tool versions, verify recommended extensions are
+   installed in the expected extension host, and run only approved checks. Distinguish image/tool
+   verification from editor attachment, extension installation and application checks.
 
 A parse alone is insufficient for an implementation. When build approval or tooling is unavailable,
 report the unperformed dynamic checks rather than claiming them. An audit is complete when it reports

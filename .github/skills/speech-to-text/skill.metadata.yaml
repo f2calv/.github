@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
+version: 1.0.0
+facets: [integration, documentation]
+related:
+  - id: ai-edge-inference
+    reason: Tune and evaluate model inference and hardware.
+  - id: document-conversion
+    reason: Extract or render documents separately from audio transcription.

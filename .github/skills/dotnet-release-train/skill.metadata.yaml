@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.2.0
+version: 1.2.1
 facets: [dotnet]
 required:
   - id: repository-privacy
-    version: 1.3.0
+    version: 1.3.1
 related:
   - id: docs-readme
     reason: Update package tables, migration notes and fulfilled publication caveats.
@@ -11,3 +11,5 @@ related:
     reason: Select and run native Microsoft.Testing.Platform commands.
   - id: containers-workflows
     reason: Verify explicitly approved released-image workload rollouts.
+  - id: github-issues-and-pull-requests
+    reason: Review complete release branches and verify exact-head merge gates.

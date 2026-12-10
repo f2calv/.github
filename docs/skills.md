@@ -10,89 +10,101 @@ gate rejects a stale or missing row.
 
 | Skill | Version | Use it for |
 | --- | --- | --- |
-| [README authoring](../.github/skills/docs-readme/SKILL.md) | `1.0.1` | Consumer-focused documentation for public and private applications, libraries, Actions, workflows and infrastructure |
-| [MkDocs and Pages](../.github/skills/docs-mkdocs/SKILL.md) | `1.0.0` | Public documentation sites, pull-request validation and coordinated Pages publication that preserves catalogs and chart feeds |
-| [ADR authoring](../.github/skills/docs-adr/SKILL.md) | `1.0.5` | Evidence-backed architecture decisions kept current across sessions, with optional GitHub issues labelled adr |
-| [Architecture diagrams](../.github/skills/docs-architecture-diagrams/SKILL.md) | `1.1.0` | Top-down Mermaid views from system context to components, runtime scenarios, flows and dependency graphs, with README versus `docs/` placement |
-| [Repository baseline](../.github/skills/github-repository-baseline/SKILL.md) | `1.1.1` | Auditing and reconciling GitHub settings, default-branch rules and analysis requirements |
-| [Repository privacy](../.github/skills/repository-privacy/SKILL.md) | `1.3.0` | Checking public changes for personal data, credentials and private-system details; stripping agent attribution before a push |
-| [Issues and pull requests](../.github/skills/github-issues-and-pull-requests/SKILL.md) | `1.0.4` | Issue quality, pull request descriptions, review findings and merge readiness |
-| [Archive repository](../.github/skills/github-repository-archive/SKILL.md) | `1.0.1` | Explicitly requested retirement, archiving and optional local cleanup |
+| [README authoring](../.github/skills/docs-readme/SKILL.md) | `1.0.2` | Consumer-focused documentation for public and private applications, libraries, Actions, workflows and infrastructure |
+| [MkDocs and Pages](../.github/skills/docs-mkdocs/SKILL.md) | `1.0.1` | Public documentation sites, pull-request validation and coordinated Pages publication that preserves catalogs and chart feeds |
+| [ADR authoring](../.github/skills/docs-adr/SKILL.md) | `1.0.6` | Evidence-backed architecture decisions kept current across sessions, with optional GitHub issues labelled adr |
+| [Architecture diagrams](../.github/skills/docs-architecture-diagrams/SKILL.md) | `1.1.1` | Top-down Mermaid views from system context to components, runtime scenarios, flows and dependency graphs, with README versus `docs/` placement |
+| [Document conversion](../.github/skills/document-conversion/SKILL.md) | `1.0.0` | Local Markdown-to-PDF rendering, embedded-text extraction to Markdown drafts and PDF page previews |
+| [Repository baseline](../.github/skills/github-repository-baseline/SKILL.md) | `1.1.2` | Auditing and reconciling GitHub settings, default-branch rules and analysis requirements |
+| [Repository privacy](../.github/skills/repository-privacy/SKILL.md) | `1.3.1` | Checking public changes for personal data, credentials and private-system details; stripping agent attribution before a push |
+| [Issues and pull requests](../.github/skills/github-issues-and-pull-requests/SKILL.md) | `1.0.5` | Issue quality, pull request descriptions, review findings and merge readiness |
+| [Archive repository](../.github/skills/github-repository-archive/SKILL.md) | `1.0.2` | Explicitly requested retirement, archiving and optional local cleanup |
 | [Summarize for PR](../.github/skills/repository-pr-summary/SKILL.md) | `1.0.1` | An explicitly requested temporary branch-change summary for review |
-| [Dependabot management](../.github/skills/github-dependabot/SKILL.md) | `1.0.1` | Coverage, grouping and troubleshooting across dependency ecosystems |
-| [GitHub Actions workflows](../.github/skills/github-actions-workflows/SKILL.md) | `1.1.0` | Composing CI from shared reusable workflows, starter templates and releasing shared-workflow changes safely |
+| [Dependabot management](../.github/skills/github-dependabot/SKILL.md) | `1.0.2` | Coverage, grouping and troubleshooting across dependency ecosystems |
+| [GitHub Actions workflows](../.github/skills/github-actions-workflows/SKILL.md) | `1.2.0` | Composing CI from shared reusable workflows, starter templates and releasing shared-workflow changes safely |
 
 ## Tooling and Agent Setup
 
 | Skill | Version | Use it for |
 | --- | --- | --- |
-| [Pre-commit management](../.github/skills/tooling-pre-commit/SKILL.md) | `1.0.3` | Configured lint hooks, pinned runtimes and native or Docker execution |
-| [EditorConfig management](../.github/skills/tooling-editorconfig/SKILL.md) | `1.0.2` | Shared formatting profiles, analyzer rules and drift |
-| [Local overrides](../.github/skills/tooling-local-overrides/SKILL.md) | `1.0.3` | Ignore precedence and local-only Copilot instructions, skills and tool configuration |
-| [REST Client requests](../.github/skills/tooling-rest-client/SKILL.md) | `1.0.1` | Structured HTTP requests, authentication examples and secret handling |
-| [Script tests](../.github/skills/scripting-tests/SKILL.md) | `1.0.3` | Pester, pytest and bats-core suites for PowerShell, Python and Bash scripts, fakes on PATH and cross-language parity |
-| [Dev Containers](../.github/skills/containers-devcontainer/SKILL.md) | `1.0.1` | Development images, Features, lifecycle commands and editor integration |
-| [Spec Kit bootstrap](../.github/skills/spec-kit-bootstrap/SKILL.md) | `1.0.0` | Spec-driven development setup for new or existing repositories, with a Specify-ready Dev Container |
-| [Spec Kit session tutor](../.github/skills/spec-kit-guide/SKILL.md) | `1.0.1` | Where you are in a feature, the last observed command, recommended next actions and optional-stage shortcuts |
-| [Skill library](../.github/skills/skill-library/SKILL.md) | `1.5.0` | Skill sidecars, version bumps, Spec Kit extension releases, `/speckit-skill-library` installation and context-budget authoring |
+| [Pre-commit management](../.github/skills/tooling-pre-commit/SKILL.md) | `1.1.0` | Configured lint hooks, pinned runtimes and native, Docker or Podman execution |
+| [EditorConfig management](../.github/skills/tooling-editorconfig/SKILL.md) | `1.0.3` | Shared formatting profiles, analyzer rules and drift |
+| [Local overrides](../.github/skills/tooling-local-overrides/SKILL.md) | `1.0.4` | Ignore precedence and local-only Copilot instructions, skills and tool configuration |
+| [REST Client requests](../.github/skills/tooling-rest-client/SKILL.md) | `1.0.2` | Structured HTTP requests, authentication examples and secret handling |
+| [Vite tooling](../.github/skills/tooling-vite/SKILL.md) | `1.0.0` | Scaffolding, compatible toolchains, TypeScript checks, asset resolution and production hosting paths |
+| [Script tests](../.github/skills/scripting-tests/SKILL.md) | `1.1.0` | Pester, pytest and bats-core suites for PowerShell, Python and Bash scripts, fakes on PATH and cross-language parity |
+| [Dev Containers](../.github/skills/containers-devcontainer/SKILL.md) | `1.1.0` | Development images, Features, lifecycle commands and editor integration |
+| [Spec Kit bootstrap](../.github/skills/spec-kit-bootstrap/SKILL.md) | `1.0.1` | Spec-driven development setup for new or existing repositories, with a Specify-ready Dev Container |
+| [Spec Kit session tutor](../.github/skills/spec-kit-guide/SKILL.md) | `1.0.2` | Where you are in a feature, the last observed command, recommended next actions and optional-stage shortcuts |
+| [Skill library](../.github/skills/skill-library/SKILL.md) | `1.5.1` | Skill sidecars, version bumps, Spec Kit extension releases, `/speckit-skill-library` installation and context-budget authoring |
 | [Skill library vendoring](../.github/skills/skill-library-vendoring/SKILL.md) | `1.0.1` | Adopting and upgrading the skill-library framework in another repository from release tags, with a lock and a clean hard cut |
+
+## Browser Frontends
+
+| Skill | Version | Use it for |
+| --- | --- | --- |
+| [D3 rendering and interaction](../.github/skills/frontend-d3/SKILL.md) | `1.0.0` | Charts, SVG editors, keyed joins, coordinate transforms, pan/zoom and accessible gestures |
+| [Progressive web apps](../.github/skills/frontend-pwa/SKILL.md) | `1.0.0` | Installation, manifests/icons, offline release caches, deployment scope and safe multi-tab updates |
 
 ## Containers, Kubernetes and Infrastructure
 
 | Skill | Version | Use it for |
 | --- | --- | --- |
-| [Container images](../.github/skills/containers-images/SKILL.md) | `1.2.0` | Dockerfile authoring, image profiles, build strategy and static auditing |
-| [Docker Compose](../.github/skills/containers-docker-compose/SKILL.md) | `1.0.7` | Local stacks, profiles, readiness, storage/network isolation, troubleshooting and workspace-wide audits |
-| [Container workflows](../.github/skills/containers-workflows/SKILL.md) | `1.0.2` | Shared local container build and GitOps deployment scripts |
-| [Helm charts](../.github/skills/kubernetes-helm/SKILL.md) | `1.0.3` | Chart contracts, values, dependencies, documentation and OCI packaging |
-| [File to ConfigMap](../.github/skills/kubernetes-configmap-sync/SKILL.md) | `1.0.1` | Reviewed non-secret JSON, XML or UTF-8 text synchronized into one existing GitOps ConfigMap key |
+| [Container tooling](../.github/skills/containers-tooling/SKILL.md) | `1.0.0` | Docker Desktop and Podman setup, explicit engine/provider selection, workstation compatibility and troubleshooting |
+| [Container images](../.github/skills/containers-images/SKILL.md) | `1.3.0` | Dockerfile authoring, image profiles, build strategy and static auditing |
+| [Docker Compose](../.github/skills/containers-docker-compose/SKILL.md) | `1.1.0` | Local stacks, profiles, readiness, storage/network isolation, troubleshooting and workspace-wide audits |
+| [Container workflows](../.github/skills/containers-workflows/SKILL.md) | `1.1.0` | Shared local container build and GitOps deployment scripts |
+| [Helm charts](../.github/skills/kubernetes-helm/SKILL.md) | `1.0.4` | Chart contracts, values, dependencies, documentation and OCI packaging |
+| [File to ConfigMap](../.github/skills/kubernetes-configmap-sync/SKILL.md) | `1.0.2` | Reviewed non-secret JSON, XML or UTF-8 text synchronized into one existing GitOps ConfigMap key |
 | [GitOps repository structure](../.github/skills/gitops-repository-structure/SKILL.md) | `1.0.2` | Argo CD Application discovery, ownership and stateful migrations |
 | [GitOps Helm upgrades](../.github/skills/gitops-helm-upgrade/SKILL.md) | `1.0.1` | Third-party chart upgrades across desired state, upstream values snapshots, bootstrap pins and inventories |
 | [NGINX ingress migration](../.github/skills/kubernetes-nginx-migration/SKILL.md) | `1.0.1` | Parallel controller rollout, compatibility mapping, cutover and rollback |
-| [Terraform IaC](../.github/skills/terraform-infrastructure/SKILL.md) | `1.0.3` | Onion-layered deployment roots, local/private child modules, mature external module repositories and safe provisioning/retirement |
-| [Azure reporting](../.github/skills/azure-reporting/SKILL.md) | `1.0.0` | Subscription cost by service or resource group, model token usage per deployment and retail prices for cost estimates |
-| [OIDC app registration](../.github/skills/identity-oidc-registration/SKILL.md) | `1.0.5` | Entra ID and Google Workspace sign-in registrations, secrets, proxy callbacks and public exposure |
-| [UniFi network management](../.github/skills/network-unifi/SKILL.md) | `1.1.0` | Network discovery, VLANs, host networking and performance diagnostics |
+| [Terraform IaC](../.github/skills/terraform-infrastructure/SKILL.md) | `1.0.4` | Onion-layered deployment roots, local/private child modules, mature external module repositories and safe provisioning/retirement |
+| [Azure reporting](../.github/skills/azure-reporting/SKILL.md) | `1.0.1` | Subscription cost by service or resource group, model token usage per deployment and retail prices for cost estimates |
+| [OIDC app registration](../.github/skills/identity-oidc-registration/SKILL.md) | `1.0.6` | Entra ID and Google Workspace sign-in registrations, secrets, proxy callbacks and public exposure |
+| [UniFi network management](../.github/skills/network-unifi/SKILL.md) | `1.2.0` | Network discovery, VLANs, host networking and performance diagnostics |
 
 ## Architecture Patterns
 
 | Skill | Version | Use it for |
 | --- | --- | --- |
-| [Modular monolith](../.github/skills/patterns-modular-monolith/SKILL.md) | `1.0.5` | One image with configured API/worker roles, module composition, endpoint gating and supervised lifecycles |
-| [Ports and adapters](../.github/skills/patterns-ports-and-adapters/SKILL.md) | `1.0.5` | Application-owned integration contracts, provider substitution, dependency inversion and shared behavioral tests |
-| [Architecture review](../.github/skills/patterns-architecture-review/SKILL.md) | `1.0.2` | Evidence-backed architecture smells with proportionate fixes, and realigning code to its components view |
+| [Architecture patterns](../.github/skills/patterns-architecture/SKILL.md) | `1.0.0` | Evidence-backed architecture and namespace profiles, library-suite reviews and language-specific namespace alignment |
+| [Modular monolith](../.github/skills/patterns-modular-monolith/SKILL.md) | `1.0.6` | One image with configured API/worker roles, module composition, endpoint gating and supervised lifecycles |
+| [Ports and adapters](../.github/skills/patterns-ports-and-adapters/SKILL.md) | `1.0.6` | Application-owned integration contracts, provider substitution, dependency inversion and shared behavioral tests |
+| [Architecture review](../.github/skills/patterns-architecture-review/SKILL.md) | `1.0.3` | Evidence-backed architecture smells with proportionate fixes, and realigning code to its components view |
 
 ## AI And Retrieval
 
 | Skill | Version | Use it for |
 | --- | --- | --- |
 | [Edge inference](../.github/skills/ai-edge-inference/SKILL.md) | `1.0.0` | Local/edge model runtime tuning, GPU and host memory budgets, quantization, context, concurrency and reproducible measurements, with separate llama.cpp guidance |
-| [Retrieval-augmented generation](../.github/skills/ai-rag/SKILL.md) | `1.0.0` | Language-neutral document RAG, cloud/edge embedding contracts, durable budgets, vector publication, authorized retrieval and evaluation, with optional .NET integration guidance |
+| [Retrieval-augmented generation](../.github/skills/ai-rag/SKILL.md) | `1.0.1` | Language-neutral document RAG, cloud/edge embedding contracts, durable budgets, vector publication, authorized retrieval and evaluation, with optional .NET integration guidance |
+| [Speech to text](../.github/skills/speech-to-text/SKILL.md) | `1.0.0` | Authorized audio transcription and English translation, Whisper service requests, timestamps and transcript review |
 
 ## .NET
 
 | Skill | Version | Use it for |
 | --- | --- | --- |
-| [AppHost bootstrapping](../.github/skills/dotnet-apphost/SKILL.md) | `1.0.5` | Thin entry points, configuration/logging ordering, feature registration, endpoints, health, shutdown and process results |
-| [Logging](../.github/skills/dotnet-logging/SKILL.md) | `1.0.2` | Balanced level policy, request summaries, level layers, runtime level switches and log privacy |
-| [Dependency injection](../.github/skills/dotnet-dependency-injection/SKILL.md) | `1.0.5` | Lifetimes, provider factories, shared-instance aliases, scopes, disposal and composition validation |
-| [Polymorphic configuration](../.github/skills/dotnet-polymorphic-configuration/SKILL.md) | `1.0.4` | Discriminator-based DTO graphs, merged configuration bridges and derived-type startup validation |
-| [Background pipelines](../.github/skills/dotnet-background-pipelines/SKILL.md) | `1.0.5` | Bounded channels, backpressure, delivery boundaries, fault supervision and shutdown draining |
-| [Cron scheduling](../.github/skills/dotnet-cron-scheduling/SKILL.md) | `1.0.5` | Cronos expressions, time zones, missed occurrences, non-overlap and injected clocks |
-| [Leadership election](../.github/skills/dotnet-leadership-election/SKILL.md) | `1.0.4` | Redlock-backed leader lifecycles, safe failover, shared caching integration and replica-aware validation |
-| [HTTP integrations](../.github/skills/dotnet-http-integrations/SKILL.md) | `1.0.5` | Outbound clients, authentication, retry safety, timeouts, streaming and fake-handler tests |
-| [Web API](../.github/skills/dotnet-webapi/SKILL.md) | `1.2.1` | Thin controllers, TypedResults, DTO services and verified HTTP/OpenAPI contracts |
-| [gRPC](../.github/skills/dotnet-grpc/SKILL.md) | `1.0.5` | Protobuf contracts, HTTP/2 clients and servers, stream recovery, acknowledgements and Kubernetes operations |
-| [MCP servers](../.github/skills/dotnet-mcp/SKILL.md) | `1.0.6` | Read-only Streamable HTTP tools, registration, contracts and protocol validation |
-| [Blazor frontend](../.github/skills/dotnet-blazor/SKILL.md) | `1.0.7` | Render modes, co-hosted WebAssembly clients, cookie authentication and multi-replica frontends |
-| [MAUI apps](../.github/skills/dotnet-maui/SKILL.md) | `1.2.1` | Workstation bootstrap, emulators, a Windows development target, platform services, MSAL sign-in, HybridWebView, emulator testing and sideload APK builds |
-| [CLI applications](../.github/skills/dotnet-cli/SKILL.md) | `1.0.5` | Command parsing, help/version isolation, configuration precedence, finite jobs and verified process outcomes |
-| [EF Core data access](../.github/skills/dotnet-efcore/SKILL.md) | `1.0.6` | Contexts, mappings, query performance, PostgreSQL, transactions, concurrency and safe schema migrations |
-| [Redis data access](../.github/skills/dotnet-redis/SKILL.md) | `1.0.5` | Key roles, cache-aside reads, expiry, invalidation, streams and endpoint placement |
-| [Exceptions](../.github/skills/dotnet-exceptions/SKILL.md) | `1.1.0` | Throw-site audits and area-specific domain exception types |
-| [Cleanup](../.github/skills/dotnet-cleanup/SKILL.md) | `1.0.5` | Source layout, naming and analyzer-driven cleanup |
-| [Performance](../.github/skills/dotnet-performance/SKILL.md) | `1.0.1` | Measured hot-path, allocation and parsing improvements |
-| [Test platform](../.github/skills/dotnet-test-platform/SKILL.md) | `1.0.3` | Microsoft.Testing.Platform and xUnit v3 configuration and migration |
-| [Upgrade](../.github/skills/dotnet-upgrade/SKILL.md) | `1.2.1` | Major-version and NuGet upgrades, release-note-driven improvements, deprecations and compatibility checks |
+| [AppHost bootstrapping](../.github/skills/dotnet-apphost/SKILL.md) | `1.0.6` | Thin entry points, configuration/logging ordering, feature registration, endpoints, health, shutdown and process results |
+| [Logging](../.github/skills/dotnet-logging/SKILL.md) | `1.0.3` | Balanced level policy, request summaries, level layers, runtime level switches and log privacy |
+| [Dependency injection](../.github/skills/dotnet-dependency-injection/SKILL.md) | `1.0.6` | Lifetimes, provider factories, shared-instance aliases, scopes, disposal and composition validation |
+| [Polymorphic configuration](../.github/skills/dotnet-polymorphic-configuration/SKILL.md) | `1.0.5` | Discriminator-based DTO graphs, merged configuration bridges and derived-type startup validation |
+| [Background pipelines](../.github/skills/dotnet-background-pipelines/SKILL.md) | `1.0.6` | Bounded channels, backpressure, delivery boundaries, fault supervision and shutdown draining |
+| [Cron scheduling](../.github/skills/dotnet-cron-scheduling/SKILL.md) | `1.0.6` | Cronos expressions, time zones, missed occurrences, non-overlap and injected clocks |
+| [Leadership election](../.github/skills/dotnet-leadership-election/SKILL.md) | `1.0.5` | Redlock-backed leader lifecycles, safe failover, shared caching integration and replica-aware validation |
+| [HTTP integrations](../.github/skills/dotnet-http-integrations/SKILL.md) | `1.0.6` | Outbound clients, authentication, retry safety, timeouts, streaming and fake-handler tests |
+| [Web API](../.github/skills/dotnet-webapi/SKILL.md) | `1.2.2` | Thin controllers, TypedResults, DTO services and verified HTTP/OpenAPI contracts |
+| [gRPC](../.github/skills/dotnet-grpc/SKILL.md) | `1.0.6` | Protobuf contracts, HTTP/2 clients and servers, stream recovery, acknowledgements and Kubernetes operations |
+| [MCP servers](../.github/skills/dotnet-mcp/SKILL.md) | `1.0.7` | Read-only Streamable HTTP tools, registration, contracts and protocol validation |
+| [Blazor frontend](../.github/skills/dotnet-blazor/SKILL.md) | `1.0.8` | Render modes, co-hosted WebAssembly clients, cookie authentication and multi-replica frontends |
+| [MAUI apps](../.github/skills/dotnet-maui/SKILL.md) | `1.3.0` | Workstation bootstrap, emulators, a Windows development target, platform services, MSAL sign-in, HybridWebView, emulator testing and sideload APK builds |
+| [CLI applications](../.github/skills/dotnet-cli/SKILL.md) | `1.0.6` | Command parsing, help/version isolation, configuration precedence, finite jobs and verified process outcomes |
+| [EF Core data access](../.github/skills/dotnet-efcore/SKILL.md) | `1.0.7` | Contexts, mappings, query performance, PostgreSQL, transactions, concurrency and safe schema migrations |
+| [Redis data access](../.github/skills/dotnet-redis/SKILL.md) | `1.0.6` | Key roles, cache-aside reads, expiry, invalidation, streams and endpoint placement |
+| [Exceptions](../.github/skills/dotnet-exceptions/SKILL.md) | `1.1.1` | Throw-site audits and area-specific domain exception types |
+| [Cleanup](../.github/skills/dotnet-cleanup/SKILL.md) | `1.0.6` | Source layout, naming and analyzer-driven cleanup |
+| [Performance](../.github/skills/dotnet-performance/SKILL.md) | `1.0.2` | Measured hot-path, allocation and parsing improvements |
+| [Test platform](../.github/skills/dotnet-test-platform/SKILL.md) | `1.0.4` | Microsoft.Testing.Platform and xUnit v3 configuration and migration |
+| [Upgrade](../.github/skills/dotnet-upgrade/SKILL.md) | `1.2.2` | Major-version and NuGet upgrades, release-note-driven improvements, deprecations and compatibility checks |
 | [Native AOT](../.github/skills/dotnet-aot/SKILL.md) | `1.0.1` | Native deployment readiness, heuristic source scans, trimming, generated metadata and per-platform validation |
-| [Release train](../.github/skills/dotnet-release-train/SKILL.md) | `1.2.0` | Dependency-ordered NuGet updates, releases and consumer propagation |
+| [Release train](../.github/skills/dotnet-release-train/SKILL.md) | `1.2.1` | Dependency-ordered NuGet updates, releases and consumer propagation |

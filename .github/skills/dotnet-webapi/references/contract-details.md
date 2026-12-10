@@ -45,3 +45,9 @@ Detailed JSON, OpenAPI, caching, authorization and DTO validation rules behind t
   Validate integral bounds without floating-point rounding: a large `long` limit can select a
   double-based `Range` overload and lose precision. Use typed integral bounds or explicit integer
   validation, and test the exact accepted/rejected boundary values over HTTP.
+- For bounded arbitrary JSON metadata, define the quota's representation and unit explicitly:
+  normalized stored JSON is distinct from escaped typed-client transport, and character limits
+  differ from byte-based request-body limits. Align validation with persistence and leave transport
+  headroom for legitimate escaping; do not silently relax the stored quota. Verify maximum-size
+  Unicode through real HTTP, persistence, reload and a second save, including exact boundaries.
+  Decoded first-save assertions alone do not prove the round trip.

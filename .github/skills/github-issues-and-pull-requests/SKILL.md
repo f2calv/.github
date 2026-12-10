@@ -80,6 +80,9 @@ examples with explicit evidence and unchecked publication gates. They are not re
    it is small, compatible and safe to validate in the same pull request, then document and close the
    superseded Dependabot pull request. Keep major migrations, documented holds, incompatible updates
    and changes needing independent risk review separate.
+   Immediately before closure, refresh the bot pull request's head SHA and residual diff against the
+   merged default branch. A bot can retarget the same pull request number to a new update; retain any
+   unincorporated change rather than relying on the earlier number, title or diff.
 2. Generate the title and description from every change in the branch compared with its resolved base,
    not only the latest commit or the working tree, filling the pull-request template (see
    [Templates](#templates)). Include validation, compatibility notes and operational follow-up, and
@@ -110,9 +113,14 @@ After creating a pull request, and again before merging it:
    For a verified false positive, record a code-specific rationale within GitHub's 280-character
    dismissal-comment limit and resolve only the matching review thread. Verify the source tool's
    disposition as well as its GitHub mirror; synchronization is not proof that the Quality Gate has
-   been recalculated.
-3. Re-run affected analysis on the unchanged head. A result from a superseded commit is not evidence
-   for the current pull request.
+   been recalculated. When a documented code-level suppression is appropriate, qualify the exact
+   rule and explain the real trust boundary; preserve legitimate caller-input contracts and never
+   use a blanket exclusion to satisfy a gate.
+3. Re-run affected analysis on the unchanged head when supported. Automatic default CodeQL exposes
+   language checks and source analyses rather than necessarily a PR-only aggregate; dynamic default
+   runs cannot be retried like authored workflows. Verify current unchanged-head source analyses and
+   code-specific disposition instead of inventing a rerun or aggregate. A result from a superseded
+   commit is not evidence for the current pull request.
 4. Treat a missing expected build, test or SonarQube check as a coverage gap, not a pass. Apply the
    [GitHub merge gates and analysis-capability boundary](../../instructions/github.instructions.md):
    require current-head checks and supported PR analysis; report an edition/visibility limitation

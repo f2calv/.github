@@ -1,0 +1,21 @@
+### whisper.cpp template
+
+@baseUrl = {{$dotenv WHISPER_CPP_BASE_URL}}
+@audioFile = {{$dotenv WHISPER_AUDIO_FILE}}
+
+### Transcribe compatible WAV
+# @name transcribeWav
+# @note Uploads the selected recording and uses inference compute. Confirm the destination and file.
+POST {{baseUrl}}/inference
+Content-Type: multipart/form-data; boundary=----WhisperCppBoundary
+
+------WhisperCppBoundary
+Content-Disposition: form-data; name="file"; filename="audio.wav"
+Content-Type: audio/wav
+
+< {{audioFile}}
+------WhisperCppBoundary
+Content-Disposition: form-data; name="response_format"
+
+verbose_json
+------WhisperCppBoundary--

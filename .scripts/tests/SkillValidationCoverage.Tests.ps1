@@ -58,7 +58,7 @@ Describe 'Persistent .NET example validation' -Tag 'Unit' {
         $workflow.jobs.release.needs | Should -Contain 'dotnet-examples'
         $sdkVersions = @($job.steps | Where-Object { $_.ContainsKey('uses') -and $_.uses -like 'actions/setup-dotnet@*' } |
             ForEach-Object { $_.with['dotnet-version'] })
-        $sdkVersions | Should -Contain '10.0.x'
+        $sdkVersions | Should -Contain '11.0.x'
         $runs = @($job.steps | Where-Object { $_.ContainsKey('run') } | ForEach-Object { $_.run })
         $runs | Should -Contain 'dotnet build Example.CountParsing.slnx --configuration Release'
         $test = @($runs | Where-Object { $_ -match '^dotnet test ' -and $_ -match 'Example\.CountParsing\.Tests\.csproj' })
@@ -74,14 +74,17 @@ Describe 'Persistent .NET example validation' -Tag 'Unit' {
         $global.test.runner | Should -Be 'Microsoft.Testing.Platform'
     }
 
-    It 'builds and tests the HTTP fixture with its pinned SDK, artifact paths and complete case count' {
+    It 'builds and tests the HTTP fixture with its selected SDK, artifact paths and complete case count' {
         $job = $workflow.jobs['dotnet-examples']
         $httpRelativePath = '.github/skills/dotnet-webapi/examples/http-contract'
         $httpRoot = Join-Path $repositoryRoot $httpRelativePath
         $global = Get-Content -LiteralPath (Join-Path $httpRoot 'global.json') -Raw | ConvertFrom-Json
+        $properties = [xml](Get-Content -LiteralPath (Join-Path $httpRoot 'Directory.Build.props') -Raw)
+        $targetFramework = $properties.Project.PropertyGroup.TargetFramework
         $sdkVersions = @($job.steps | Where-Object { $_.ContainsKey('uses') -and $_.uses -like 'actions/setup-dotnet@*' } |
             ForEach-Object { $_.with['dotnet-version'] })
-        $sdkVersions | Should -Contain $global.sdk.version
+        $sdkVersions | Should -Contain (($targetFramework -replace '^net', '') + '.x')
+        $global.sdk.allowPrerelease | Should -BeFalse
         $global.test.runner | Should -Be 'Microsoft.Testing.Platform'
         $build = @($job.steps | Where-Object { $_.ContainsKey('run') -and $_.run -eq 'dotnet build Example.HttpContract.slnx --configuration Release' })
         $build.Count | Should -Be 1
@@ -94,7 +97,7 @@ Describe 'Persistent .NET example validation' -Tag 'Unit' {
                 @{ Variable = 'EXAMPLE_MINIMAL_PATH'; Project = 'Example.Minimal.SampleApp' }
             )) {
             $project = $adapter.Project
-            $expected = '${{ github.workspace }}/' + "$httpRelativePath/src/$project/bin/Release/net10.0/$project.dll"
+            $expected = '${{ github.workspace }}/' + "$httpRelativePath/src/$project/bin/Release/$targetFramework/$project.dll"
             $test[0].env[$adapter.Variable] | Should -Be $expected
         }
         $test[0].run | Should -Match '--configuration Release'

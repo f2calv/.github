@@ -108,7 +108,7 @@ Describe 'Worked skill examples' -Tag 'Unit' {
             $root = Join-Path $skillsRoot $name
             $skill = Get-Content -LiteralPath (Join-Path $root 'SKILL.md') -Raw
             foreach ($example in Get-ChildItem -LiteralPath (Join-Path $root 'examples') -Filter '*.md') {
-                $skill | Should -Match ([regex]::Escape("./examples/$($example.Name)"))
+                $skill | Should -Match ("\]\((?:\./)?examples/" + [regex]::Escape($example.Name) + "(?:#[^)]*)?\)")
                 $text = Get-Content -LiteralPath $example.FullName -Raw
                 foreach ($link in [regex]::Matches($text, '\]\((\.\.?/[^)#]+)(?:#[^)]*)?\)')) {
                     $target = Join-Path $example.DirectoryName $link.Groups[1].Value

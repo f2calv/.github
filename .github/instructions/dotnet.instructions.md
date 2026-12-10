@@ -36,6 +36,10 @@ role names. A naming default does not require extracting another project.
 - Declare one `UserSecretsId` for the whole repository in the root `Directory.Build.props`, as a GUID. Never declare a second one in an individual project file: each distinct identifier creates a separate secrets store, so per-project identifiers scatter the same credentials across several places and make them easy to set in one project and miss in another.
 - Changing an existing `UserSecretsId` orphans whatever is already stored under the old one. Check for an existing store before changing it, and migrate the contents rather than silently stranding them.
 - Keep individual project files minimal — only project-specific properties and references belong there.
+- Generally keep each `ItemGroup` focused on one MSBuild item type. Separate `PackageReference`,
+  `ProjectReference`, `InternalsVisibleTo`, `Content` and other item types into their own groups.
+  Mix types only when tightly coupled item operations make the grouping clearer; preserve
+  conditions and nested item metadata when splitting groups.
 - Declare `appsettings*.json` copy, publish and pack metadata as described in the
   [configuration instructions](dotnet.configuration.instructions.md#appsettings-build-items).
 - Keep repository-wide generated assembly attributes and `AssemblyMetadata` items in the root
@@ -91,8 +95,7 @@ role names. A naming default does not require extracting another project.
 
 ## SDK Selection
 
-- Stable .NET releases do not require an SDK version in `global.json`; let the installed compatible stable SDK and the CI setup step select it.
-- Pin the SDK `version` and `rollForward` policy when using a preview SDK, isolating an SDK regression, or when a workflow requires bit-for-bit reproducibility.
+- Keep `sdk.allowPrerelease` set to `false` in tracked `global.json` files. Do not pin `sdk.version` or `sdk.rollForward`; select the SDK in CI or in a dedicated local environment.
 - Keep `global.json` when it configures repository-wide .NET CLI behaviour without pinning an SDK.
   Every .NET repository's root `global.json` selects the test runner with
   `{ "test": { "runner": "Microsoft.Testing.Platform" } }`, even before it has tests; use the
@@ -105,9 +108,10 @@ role names. A naming default does not require extracting another project.
 - Restore the selected configuration before using `--no-restore` when project/package references are
   configuration-conditional. Assets restored for another configuration can otherwise surface both
   the published package and local project assembly and create a false duplicate-reference failure.
-- Serialize builds and test builds whose project-reference graphs share output directories, including
-  sibling dependencies used by different Debug solutions. Separate solution roots do not prevent
-  concurrent compilers from contending for the same dependency outputs.
+- Serialize restore, build, test builds and any approved cleanup across project-reference graphs
+  sharing output directories, including sibling dependencies. Use the same coordination boundary
+  (the same named mutex where one exists) for cleanup too; separate solution roots do not isolate
+  outputs. Never clean shared artifacts or stop another session's processes without approval.
 - After assembly renames, investigate loader failures against the current runtime assets and
   `deps.json`. Assembly discovery can find retired DLLs left in existing output folders; remove only
   confirmed orphan build artifacts rather than restoring obsolete compatibility dependencies.

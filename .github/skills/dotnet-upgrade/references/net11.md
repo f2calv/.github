@@ -1,10 +1,11 @@
 # .NET 11 Upgrade Highlights
 
-Research entry points for .NET 10 to 11, rechecked **2026-11-05** against Microsoft's feature
-documentation, which still identifies its snapshot as **RC2**, with GA expected in November 2026.
-The feature snapshot is not the current release/support record or a GA checklist. Recheck those
-records separately before proposing changes; prerelease adoption requires explicit approval.
-No specific GA day or future package version is asserted here. For retained .NET 10 assets, use the
+Research entry points for .NET 10 to 11. Release status and C# feature status rechecked
+**2026-12-10** against Microsoft's support policy, GA overview and C# 15 documentation.
+.NET 11 is a released **Standard Term Support (STS)** version, generally available since
+**2026-11-10**, with support ending **2028-11-14**. Recheck current servicing releases,
+supported platforms and provider compatibility before proposing changes; these highlights are
+not a complete migration checklist. For retained .NET 10 assets, use the
 [target/language matrix](./library-targeting.md) rather than adopting C# 15 across shared files.
 
 ## Official Starting Points

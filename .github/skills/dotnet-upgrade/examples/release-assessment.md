@@ -16,14 +16,15 @@ The application owns its TFM in `src/Example.App/Example.App.csproj`:
 </Project>
 ```
 
-After GA availability and compatible providers are verified, its requested target becomes
-`net11.0`. That does not mean every `net10.0` string in the solution should change.
+.NET 11 is released STS. After compatible providers and deployment support are verified, the
+application's requested target becomes `net11.0`. That does not mean every `net10.0` string in
+the solution should change.
 
 | Surface discovered | Assessment and action |
 | --- | --- |
 | Application TFM | Raise to `net11.0` after target approval; preserve RID/platform settings. |
 | Library with a retained .NET 10 consumer | Preserve `net10.0`; add `net11.0` only when justified. Validate every retained target rather than breaking the consumer for cosmetic alignment. |
-| Approved retirement of .NET 8/9 library assets | After .NET 11 GA and support verification, replace the selected matrix with `net10.0;net11.0`; validate both package assets and consumers. Keep C# 14-compatible shared source where required. |
+| Approved retirement of .NET 8/9 library assets | After consumer and support verification, replace the selected matrix with `net10.0;net11.0`; validate both package assets and consumers. Keep C# 14-compatible shared source where required. |
 | `Directory.Packages.props` | Verify released compatible EF/provider/tool versions from their feeds. Keep unrelated packages on their own version schemes and preserve documented holds. |
 | `global.json` selecting Microsoft.Testing.Platform | Keep the runner selection. Do not replace the file with a new SDK-only pin. |
 | Container SDK/runtime stages and CI setup | Align their verified available versions while preserving image profile and platforms. One new SDK does not prove the deployed runtime supports the target. |
@@ -32,8 +33,9 @@ After GA availability and compatible providers are verified, its requested targe
 | Central C# instruction still naming a previous language version | Verify the new default, then update the owning rule at a scope compatible with retained TFMs. Do not force all consumers to use newer syntax. |
 | Test-platform skill examples using changed CLI options | Verify the installed SDK/runner contract; update the owning examples and validate their affected usage with approval. |
 
-If the target is still RC rather than GA, stop before mutation and offer a readiness assessment
-or explicit prerelease adoption. Do not write future stable package versions into configuration.
+For a future prerelease target, stop before mutation and offer a readiness assessment or explicit
+prerelease adoption. This does not apply to released .NET 11. Do not write unverified package
+versions into configuration.
 
 ## Candidate Improvements
 

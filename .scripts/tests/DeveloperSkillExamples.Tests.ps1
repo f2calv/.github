@@ -15,7 +15,7 @@ BeforeAll {
 Describe 'Performance example structure' -Tag 'Unit' {
     It 'keeps the library source-only and includes all projects in the solution' {
         $properties = [xml](Get-Content -LiteralPath (Join-Path $performanceRoot 'Directory.Build.props') -Raw)
-        $properties.Project.PropertyGroup.TargetFramework | Should -Be 'net10.0'
+        $properties.Project.PropertyGroup.TargetFramework | Should -Be 'net11.0'
         $properties.Project.PropertyGroup.IsPackable | Should -Be 'false'
         $solution = [xml](Get-Content -LiteralPath (Join-Path $performanceRoot 'Example.CountParsing.slnx') -Raw)
         $solution.Solution.Folder.Project.Count | Should -Be 3

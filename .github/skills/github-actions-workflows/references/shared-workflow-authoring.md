@@ -19,6 +19,34 @@ so that basename, `Chart.yaml` `name` and the coordinate's final segment must ma
 the source repository name into the artifact path; that produces nested coordinates such as
 `<owner>/<source-repository>/<chart-name>`.
 
+## Public SonarQube Cloud Analysis
+
+- Retain automatic analysis where eligible; never enable automatic and CI-based analysis for the
+  same project. Use a shared CI scanner when compiled source, coverage or unsupported automatic
+  analysis requires it.
+- Reuse the existing `gha-sonarqube-dotnet` Action for .NET scanner logic. The
+  `sonarqube-dotnet.yml` wrapper uses that Action's v3 contract; publish the Action first,
+  then the wrapper, then migrate callers. Verify published references before adoption.
+- Prefer the official `SonarSource/sonarqube-auth-action@v1` for secretless public Cloud scans.
+  Enable secretless analysis in the bound SonarQube Cloud organization, grant only the analysis job
+  `contents: read` and `id-token: write`, and restore workloads before requesting its 30-minute
+  token. Pass discovered project/organization keys rather than hardcoding owner coordinates.
+- Analyze the repository root and supported fixture/test sources; exclude generated output, not
+  all tests. C# needs a compiled project and all relevant platform targets. Keep normal build,
+  language lint and smoke-test gates; a Sonar scan does not replace them.
+- Fail authentication, scanner, build and Quality Gate errors explicitly; never treat an absent
+  token or skipped scan as success. Verify fork and Dependabot OIDC behavior in hosted CI before
+  requiring the check. Never run untrusted PR source with `pull_request_target`.
+- Include the analysis job in release fan-in. Keep temporary baseline exclusions until the expected
+  `SonarCloud Code Analysis` check reports, then remove and apply them through the baseline skill.
+- The first main-branch Cloud analysis establishes the baseline and may return an uncomputed
+  Quality Gate, causing a waiting scanner to fail. Rerun analysis on the unchanged commit; Cloud
+  computes the gate after the second analysis. If it remains uncomputed, verify the project's new
+  code definition rather than disabling the gate.
+
+See the [official secretless setup](https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/ci-based-analysis/github-actions-for-sonarcloud/secretless-github)
+for organization prerequisites and the underlying ephemeral-token contract.
+
 ## Release Validation
 
 Action and reusable-workflow repositories validate before release that their README consumer

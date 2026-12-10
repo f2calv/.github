@@ -5,17 +5,19 @@ They are literal authoring substitutions, not a version resolver. Choose the dep
 then resolve the complete bundle before rendering. Keep `global.json` compatible with the selected
 SDK and the project's target framework.
 
-## Stable Bundle and Release Gate
+## Stable Bundle and Compatibility Checks
 
-The [.NET 10 substitution table](../examples/dotnet-service.md#resolve-inputs) is the stable baseline.
+The [.NET 10 substitution table](../examples/dotnet-service.md#resolve-inputs) is a retained stable example.
 The [official SDK tag listing](https://github.com/dotnet/dotnet-docker/blob/main/README.sdk.md) and
 [runtime-deps listing](https://github.com/dotnet/dotnet-docker/blob/main/README.runtime-deps.md)
 confirm Noble and Noble AOT SDK tags and the Noble chiseled-extra runtime-deps variant.
 
-For .NET 11, require all of these before replacing the bundle:
+.NET 11 is released STS. When selecting its inputs, or another supported release's bundle:
 
-1. Verify GA from the [.NET release index](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json)
-   and version-specific release metadata; preview/RC and an unqualified major tag are not GA proof.
+1. Select the current servicing release from the [.NET release index](https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json)
+   and version-specific release metadata. Check the
+   [support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core);
+   a released runtime does not establish image or platform compatibility.
 2. Read the actual SDK, aspnet/runtime or runtime-deps tag listing for the chosen version and OS.
    Never assume Noble remains the default or derive an AOT tag by appending a suffix.
 3. Inspect each selected registry manifest for every declared platform, including the AOT SDK.
@@ -23,8 +25,9 @@ For .NET 11, require all of these before replacing the bundle:
 4. Align SDK/TFM/runtime, distribution age, glibc versus musl and native libraries. Then render the
    existing templates, audit them and, with approval, build/smoke-test on each native target.
 
-Until that evidence exists, keep .NET 10 inputs; there is deliberately no concrete .NET 11 bundle
-here. A tag listing can contain moving aliases pointing to prerelease images.
+Keep an existing supported bundle until its replacement's image and platform compatibility is
+verified. The retained .NET 10 example does not imply .NET 11 is prerelease or unavailable; resolve
+the chosen release's actual inputs rather than mechanically substituting a major version.
 
 ## Native Toolchain and Culture
 

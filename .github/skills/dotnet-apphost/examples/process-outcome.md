@@ -1,17 +1,14 @@
 # Process Outcome Example
 
-Use one process outcome shared by the AppHost and background supervisor. Graceful shutdown returns
-zero. Startup, direct-operation and fatal background failures return one after cleanup and logging
-flush.
+Use one process outcome shared by the AppHost and background supervisor. This orchestration
+fragment assumes configuration, effective role selection, logging, feature/transport registration
+and supervision have completed according to the [lifecycle contract](../references/lifecycle-and-outcomes.md).
+The helper APIs below are supplied, for example, by the public `CasCap.Common` libraries; an
+application may use equivalent shared primitives.
+
+## Retained Process State
 
 ```csharp
-var builder = WebApplication.CreateBuilder(args);
-builder.Configuration.AddStandardConfiguration(
-    builder.Environment.EnvironmentName,
-    typeof(Program).Assembly);
-builder.Services.AddApplicationHostLifecycle(builder.Configuration);
-builder.Services.AddFeatureFlagService(enabledFeatures);
-
 try
 {
     await using var app = builder.Build();
@@ -32,6 +29,12 @@ finally
     await Log.CloseAndFlushAsync();
 }
 ```
+
+Normal graceful RunAsync completion returns the retained exit state. Startup, direct-operation and
+fatal supervised background failures produce one; cleanup runs before the process exits.
+Cancellation exceptions excluded by this catch propagate: this is not a blanket conversion of
+startup or unexpected cancellation into zero. Apply the application's explicit owned-cancellation
+policy and test it separately.
 
 Exclude `HostAbortedException`: `WebApplicationFactory` throws it at `Build()` to take over the entry
 point. A handler that catches it returns 1 instead, and every in-process test host then fails with

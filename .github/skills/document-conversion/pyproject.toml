@@ -1,0 +1,47 @@
+[project]
+name = "document-conversion-tooling"
+version = "0.0.0"
+description = "Local Markdown and PDF conversion commands."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+preview = ["pymupdf==1.28.2"]
+render = ["markdown-it-py==4.2.0", "weasyprint==70.0"]
+
+[dependency-groups]
+test = [
+  "mypy==2.4.1",
+  "pytest==9.2.0",
+  "ruff==0.17.3",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "COM812", # the formatter controls trailing commas
+  "CPY001", # covered by the repository licence
+  "D203",   # use D211 instead
+  "D213",   # use D212 instead
+  "EXE002", # Windows bind mounts report files as executable
+  "INP001", # standalone scripts and tests are not packages
+]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/tests/*.py" = ["D103", "PLR2004", "S101"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["scripts/tests"]
+addopts = "-ra --strict-markers"
