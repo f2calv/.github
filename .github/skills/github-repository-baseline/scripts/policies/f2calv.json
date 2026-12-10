@@ -135,7 +135,7 @@
                 "context": "build / app-build-dotnet"
               },
               {
-                "context": "image / container-image-build"
+                "context": "container-image-result"
               }
             ]
           }

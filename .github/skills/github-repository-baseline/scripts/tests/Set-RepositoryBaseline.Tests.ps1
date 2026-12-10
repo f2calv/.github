@@ -153,7 +153,7 @@ Describe 'Get-DesiredRuleset' -Tag 'Unit' {
                 'lint / lint',
                 'versioning / gha-release-versioning',
                 'build / app-build-dotnet',
-                'image / container-image-build'
+                'container-image-result'
             )
         }
         @{

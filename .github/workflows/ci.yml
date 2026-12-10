@@ -55,7 +55,7 @@ jobs:
           ./.github/skills/skill-library/scripts/Publish-SkillRelease.ps1
           -CatalogOnly -OutputDirectory .catalog-preview -SiteDirectory .pages-preview
 
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: mkdocs-site
           path: .docs-site
@@ -74,7 +74,7 @@ jobs:
             if (-not (Test-Path (Join-Path .pages-preview $Path) -PathType Leaf)) { throw 'Complete Pages preview is missing an expected output.' }
           }
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: complete-pages-preview
           path: .pages-preview
@@ -224,7 +224,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: ./.github/skills/skill-library/scripts/Publish-SkillRelease.ps1 -RefreshCatalog
 
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: mkdocs-site
           path: .docs-site
@@ -243,7 +243,7 @@ jobs:
             if ((Get-FileHash $Item.Path).Hash -ne $Item.Hash) { throw 'A protected catalog output changed.' }
           }
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: steps.publish.outputs.site-directory != ''
         with:
           name: complete-pages
