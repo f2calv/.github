@@ -32,7 +32,7 @@ turning intentional differences into one hidden framework.
   | --- | --- |
   | Bootstrap ordering, provider precedence, cleanup and process results | [Lifecycle and outcomes](./references/lifecycle-and-outcomes.md) |
   | Feature stages, transports, derived state and worker ownership | [Feature and transport composition](./references/feature-and-transport-composition.md) |
-  | Migration, ingestion, consoles, CLIs and build-conditional behavior | [Host modes](./references/host-modes.md) |
+  | Local web ports, migration, ingestion, consoles, CLIs and build-conditional behavior | [Host modes](./references/host-modes.md) |
   | Acceptance cases, execution boundaries and report | [Validation](./references/validation.md) |
   | Daemon/finite exit semantics and child-process checks | [Process outcome example](./examples/process-outcome.md) |
   | Typed migration override and owned finite execution | [Migration example](./examples/finite-migration.md) |

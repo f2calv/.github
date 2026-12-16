@@ -86,7 +86,7 @@ gate rejects a stale or missing row.
 
 | Skill | Version | Use it for |
 | --- | --- | --- |
-| [AppHost bootstrapping](../.github/skills/dotnet-apphost/SKILL.md) | `1.0.6` | Thin entry points, configuration/logging ordering, feature registration, endpoints, health, shutdown and process results |
+| [AppHost bootstrapping](../.github/skills/dotnet-apphost/SKILL.md) | `1.0.7` | Thin entry points, configuration/logging ordering, feature registration, endpoints, health, shutdown and process results |
 | [Logging](../.github/skills/dotnet-logging/SKILL.md) | `1.0.3` | Balanced level policy, request summaries, level layers, runtime level switches and log privacy |
 | [Dependency injection](../.github/skills/dotnet-dependency-injection/SKILL.md) | `1.0.7` | Lifetimes, provider factories, shared-instance aliases, scopes, disposal and composition validation |
 | [Polymorphic configuration](../.github/skills/dotnet-polymorphic-configuration/SKILL.md) | `1.0.5` | Discriminator-based DTO graphs, merged configuration bridges and derived-type startup validation |
@@ -97,7 +97,7 @@ gate rejects a stale or missing row.
 | [Web API](../.github/skills/dotnet-webapi/SKILL.md) | `1.2.2` | Thin controllers, TypedResults, DTO services and verified HTTP/OpenAPI contracts |
 | [gRPC](../.github/skills/dotnet-grpc/SKILL.md) | `1.0.6` | Protobuf contracts, HTTP/2 clients and servers, stream recovery, acknowledgements and Kubernetes operations |
 | [MCP servers](../.github/skills/dotnet-mcp/SKILL.md) | `1.0.7` | Read-only Streamable HTTP tools, registration, contracts and protocol validation |
-| [Blazor frontend](../.github/skills/dotnet-blazor/SKILL.md) | `1.0.8` | Render modes, co-hosted WebAssembly clients, cookie authentication and multi-replica frontends |
+| [Blazor frontend](../.github/skills/dotnet-blazor/SKILL.md) | `1.0.9` | Render modes, co-hosted WebAssembly clients, cookie authentication and multi-replica frontends |
 | [MAUI apps](../.github/skills/dotnet-maui/SKILL.md) | `2.0.0` | Workstation bootstrap, emulators, a Windows development target, platform services, MSAL sign-in, HybridWebView, emulator testing and sideload APK builds |
 | [CLI applications](../.github/skills/dotnet-cli/SKILL.md) | `1.0.7` | Command parsing, help/version isolation, configuration precedence, finite jobs and verified process outcomes |
 | [EF Core data access](../.github/skills/dotnet-efcore/SKILL.md) | `1.0.7` | Contexts, mappings, query performance, PostgreSQL, transactions, concurrency and safe schema migrations |
