@@ -2,6 +2,7 @@
 version: 1.1.0
 facets: [github]
 externalFiles:
+  - .github/skills/skill-library/references/powershell-runtime.md
   - .github/ISSUE_TEMPLATE/1-bug.yml
   - .github/ISSUE_TEMPLATE/2-feature.yml
   - .github/ISSUE_TEMPLATE/3-task.yml
@@ -10,3 +11,6 @@ externalFiles:
   - .github/ISSUE_TEMPLATE/6-support.yml
   - .github/instructions/github.instructions.md
   - .github/pull_request_template.md
+related:
+  - id: skill-library
+    reason: PowerShell runtime preflight and installation guidance bundled with this skill.

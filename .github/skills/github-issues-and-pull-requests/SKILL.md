@@ -1,6 +1,6 @@
 ---
 name: github-issues-and-pull-requests
-description: 'Create, update, review, and merge GitHub issues and pull requests: issue types, labels and quality, pull request descriptions from the full branch diff, assignees, Dependabot folding, code-scanning and SonarQube gates, and merge readiness. Use when creating, updating, reviewing or merging an issue or pull request.'
+description: 'Audit, tidy and categorize GitHub backlogs, validate issue forms, preview approved migrations and report coverage. Use when creating or updating issues, reviewing or merging pull requests, writing PR descriptions from the full diff, folding Dependabot updates or checking code scanning and SonarQube gates.'
 argument-hint: 'mode={issue|pr-create|pr-update|pr-merge} [repository=owner/name]'
 ---
 
@@ -19,6 +19,10 @@ GitHub permission.
   label, comment or review.
 
 ## Issues
+
+For backlog reviews start with the [compact audit and migration workflow](references/backlog-audit.md)
+before reading individual bodies. Follow the [PowerShell preflight](../skill-library/references/powershell-runtime.md)
+before running scripts.
 
 1. Follow the [issue contract](./references/issue-contract.md) for intake, triage, delivery
    route, readiness and completion. A submitted form does not authorize agent execution.
@@ -119,5 +123,6 @@ current head, folded or closed Dependabot pull requests, and any check still pen
 - `gh` and GitHub API commands, including which refs code scanning and checks report against.
 - Ruleset behaviours that block merges, such as required review threads and up-to-date branches.
 - Issue types, labels and description conventions.
+- Form inheritance, Markdown rendering, issue pagination, review signals and guarded updates.
 - Keep example headings and checklist wording aligned with the effective forms; never promote
   synthetic evidence or unchecked submission requirements into claims about a real issue or PR.
