@@ -11,15 +11,16 @@ Python-only image just to run Spec Kit.
 
 Required capabilities:
 
-* Python 3.11+ (or the selected release's higher minimum), `uv`, and Git.
+* Python 3.11+ (or the selected release's higher minimum), `uv` or `pipx`, and Git.
 * The `specify` executable installed once for the non-root development user, with its tool-bin
   directory on `PATH` in both terminals and the agent's execution environment.
 * The [chosen helper runtime](#choose-a-helper-runtime) in the execution environment.
 * Copilot available in the selected VS Code harness. Do not install an unrelated agent CLI or
   mount credentials just to satisfy a tool-presence check.
 
-Use an exact published `specify-cli` version with `uv tool install`, or the official source-install
-form pinned to a release tag. Verify availability before writing the pin. Let `uv` manage its
+Use an exact published `specify-cli` version with `uv tool install` or
+[preinstalled pipx](portable-setup.md#docker-or-podman-dev-container), or the official source-install
+form pinned to a release tag. Verify availability before writing the pin. Let the installer manage its
 isolated tool environment; do not create a repository virtual environment or add Spec Kit to the
 application's dependencies. Install through one image/Feature/lifecycle owner and never initialize
 the repository from a container lifecycle hook.
@@ -47,11 +48,11 @@ Python runtime is not necessarily available to Python helpers on `PATH`. For a n
 confirm upstream support, document the runtime check and verify a representative generated
 helper before claiming compatibility. Keep issue forms and workflow stages independent of it.
 
-After an approved build or rebuild, run inside the container:
+After an approved build or rebuild, check the chosen installer (`uv --version` or
+`pipx --version`) and run inside the container:
 
 ```text
 python --version
-uv --version
 git --version
 specify version
 specify init --help
