@@ -14,9 +14,7 @@ Required capabilities:
 * Python 3.11+ (or the selected release's higher minimum), `uv`, and Git.
 * The `specify` executable installed once for the non-root development user, with its tool-bin
   directory on `PATH` in both terminals and the agent's execution environment.
-* The chosen helper runtime: default to `--script sh` in a Linux container; use `ps` when the
-  repository intentionally uses PowerShell and `py` when Python helpers are preferred. Include
-  that runtime explicitly rather than inheriting the Windows host's default.
+* The [chosen helper runtime](#choose-a-helper-runtime) in the execution environment.
 * Copilot available in the selected VS Code harness. Do not install an unrelated agent CLI or
   mount credentials just to satisfy a tool-presence check.
 
@@ -26,10 +24,28 @@ isolated tool environment; do not create a repository virtual environment or add
 application's dependencies. Install through one image/Feature/lifecycle owner and never initialize
 the repository from a container lifecycle hook.
 
-The reusable [Specify installer](../scripts/Install-Specify.ps1) accepts an exact release version,
-adds the non-root user's tool-bin directory to `PATH`, and verifies `specify version`. Compose it
-with the generic Dev Container tool verifier from a thin repository lifecycle entry point only
-when this repository needs Spec Kit; generic container initialization must not install it.
+Without PowerShell, run `uv tool install "specify-cli==<version>"` with the verified pin
+and expose the directory reported by `uv tool dir --bin` on `PATH`. Where PowerShell is
+already available, the optional [Specify installer](../scripts/Install-Specify.ps1) handles
+the pin, tool path and version check. Neither installer determines the generated script language.
+Generic container initialization must not install Spec Kit.
+
+### Choose a helper runtime
+
+Use the pinned release's `specify init --help` as the authority for `--script`. These
+are examples, not an allowlist. Check the actual interpreter inside the target environment.
+
+| Example | Flag | Runtime check |
+| --- | --- | --- |
+| Bash | `--script sh` | `bash --version` (not just a POSIX shell) |
+| Python | `--script py` | `python --version` or the interpreter named by the generated helpers |
+| PowerShell | `--script ps` | `pwsh --version` |
+
+Choose one variant for the shared generated files, not one per contributor. On Linux with
+no project preference, Bash is a reasonable starting point if available. The CLI's isolated
+Python runtime is not necessarily available to Python helpers on `PATH`. For a new variant,
+confirm upstream support, document the runtime check and verify a representative generated
+helper before claiming compatibility. Keep issue forms and workflow stages independent of it.
 
 After an approved build or rebuild, run inside the container:
 
@@ -41,13 +57,13 @@ specify version
 specify init --help
 ```
 
-Confirm the reported CLI version matches the pin and the selected helper shell is available.
+Confirm the reported CLI version matches the pin and the selected interpreter is available.
 If rebuilding is declined or unavailable, report runtime validation as outstanding.
 
 ## 3. Initialize Deliberately
 
-Run from the target repository root inside the container. For a fresh, empty target, the current
-Copilot/Linux setup is:
+Run from the target repository root inside the development environment. For a fresh, empty
+target, this example selects Bash. Substitute the agreed `--script` value before initialization:
 
 ```text
 specify init --here --integration copilot --script sh --non-interactive

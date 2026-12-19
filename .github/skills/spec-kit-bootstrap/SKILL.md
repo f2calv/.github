@@ -5,7 +5,8 @@ description: 'Bootstrap a new or existing repository with GitHub Spec Kit and th
 
 # Spec Kit Bootstrap
 
-Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
+PowerShell is optional. Only when using a bundled PowerShell script, follow the
+[runtime preflight](../skill-library/references/powershell-runtime.md).
 
 Add Spec Kit's project scaffolding and a reproducible development environment, then hand off to
 the first bounded feature. Do not retroactively specify an entire existing application or start
@@ -31,6 +32,9 @@ implementation merely because bootstrap was requested.
 4. Check the official installation guide and a published release before choosing the CLI version.
    Record an exact version in the container's installation source, not a floating Git branch.
    Verify that release's `specify init --help`; flags and generated command formats have changed.
+5. Preserve the project's existing helper choice. For a new setup, select a supported
+   [helper runtime](references/container-and-initialization.md#choose-a-helper-runtime)
+   available to contributors and agents. Do not infer it from the maintainer's host OS.
 
 ## 2. Prepare the Dev Container
 
