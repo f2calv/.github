@@ -8,7 +8,7 @@ see. Run them in a disposable demo repository, never in a real project.
 | --- | --- | --- |
 | [1. Instructions apply automatically](#1-instructions-apply-automatically) | Copilot following shared conventions with no prompt engineering | VS Code with Copilot |
 | [2. Invoke a skill](#2-invoke-a-skill) | A task-specific workflow with safety gates | VS Code with Copilot |
-| [3. Version a skill change](#3-version-a-skill-change) | One bump per branch, the pin cascade and the pull request gate | PowerShell 7.4+, Git, `yq` v4 |
+| [3. Version a skill change](#3-version-a-skill-change) | One bump per branch, the pin cascade and the pull request gate | PowerShell 7.6+, Git, `yq` v4 |
 | [4. Package a skill](#4-package-a-skill) | Deterministic Spec Kit extension ZIPs | As demo 3 |
 | [5. Install from the catalog](#5-install-from-the-catalog) | Required and related skills installed through Spec Kit | Specify CLI and the helper variant's runtime |
 | [6. Upgrade installed skills](#6-upgrade-installed-skills) | `upgrade-all` moving every skill to its latest version, and `prune` | As demo 5 |

@@ -5,6 +5,8 @@ description: 'Assess, implement and validate .NET Native AOT for libraries, work
 
 # .NET Native AOT
 
+Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
+
 Native AOT is an explicitly selected deployment mode, not a mandatory consequence of a framework
 upgrade. Keep managed .NET available for workloads whose dependencies or features are incompatible.
 Support both .NET 10 and 11; verify the selected release and dependency versions on every use.

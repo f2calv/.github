@@ -20,6 +20,11 @@ Record before creating anything:
 Reuse one registration per application and environment. Never share a client between unrelated
 applications, because consent, assignment and secret rotation then couple them.
 
+For native .NET development, use the AppHost skill's
+[local web port convention](../../dotnet-apphost/references/host-modes.md#local-web-ports).
+Add the chosen HTTPS localhost sign-in and sign-out callbacks as Web redirect URIs, preserving
+deployed callbacks. Verify them before launching sign-in rather than waiting for a redirect mismatch.
+
 ### 2. Choose the Provider and Authorization Claim
 
 | Concern | Microsoft Entra ID | Google Workspace |

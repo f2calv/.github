@@ -1,7 +1,9 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.0.6
+version: 1.0.7
 facets: [identity]
 related:
+  - id: dotnet-apphost
+    reason: Owns native .NET development ports used by localhost callback registrations.
   - id: dotnet-blazor
     reason: Linked from SKILL.md.
 externalFiles:

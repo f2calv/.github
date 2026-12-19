@@ -13,13 +13,10 @@ repository, and when auditing one for drift.
 - **Documentation** beyond the root `README.md` is Markdown under `docs/`.
 - `.editorconfig` is the single source of truth for indentation, line endings and analyzer or
   formatting rules; `GitVersion.yml` drives semantic versioning.
-- `.gitattributes` standardises line endings across Windows and Linux:
-
-  ```gitattributes
-  * text=auto eol=lf
-  *.{cmd,[cC][mM][dD]} text eol=crlf
-  *.{bat,[bB][aA][tT]} text eol=crlf
-  ```
+- For `.gitignore`, `.gitattributes` and optional Git metadata, use the central
+  [Git repository files workflow](../../tooling-git-files/SKILL.md), including during bootstrap.
+  It owns upstream templates, custom rules, line endings and verification; do not invent a
+  minimal substitute or copy its policy into the new repository's instructions.
 
 ## Bootstrapping From Exemplars
 

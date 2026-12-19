@@ -1,7 +1,9 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.0.8
+version: 1.0.9
 facets: [dotnet]
 related:
+  - id: dotnet-apphost
+    reason: Owns native development port allocation and launch-profile consistency.
   - id: dotnet-webapi
     reason: Linked from SKILL.md.
   - id: containers-images

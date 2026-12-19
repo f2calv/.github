@@ -1,0 +1,67 @@
+name: Research spike
+description: Investigate an uncertainty and recommend a decision, not a rollout
+title: "[Spike]: "
+type: Task
+body:
+  - type: markdown
+    attributes:
+      value: Search existing investigations first. Omit sensitive information.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What uncertainty prevents a decision?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Which decision should the findings enable?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Bound the options, effort and stopping point.
+    validations:
+      required: true
+  - type: textarea
+    id: exclusions
+    attributes:
+      label: Out of scope
+      description: What must not be built, purchased or changed?
+  - type: textarea
+    id: questions
+    attributes:
+      label: Research questions
+      description: What evidence would distinguish the options, including keeping the current approach?
+    validations:
+      required: true
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: Expected deliverables
+      description: Specify the comparison, evidence, limitations and recommendation needed to stop.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Identify prerequisites and approvals needed to gather evidence.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and references
+      description: Link previous findings and relevant sources.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checks
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed credentials, personal data and private-system details.
+          required: true

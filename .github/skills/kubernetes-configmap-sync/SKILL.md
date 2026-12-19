@@ -6,6 +6,8 @@ argument-hint: '[source file] [check|sync]'
 
 # Sync File To ConfigMap
 
+Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
+
 Use the [script](./scripts/Set-ConfigMapFromFile.ps1) to replace **one existing `data` string**
 in **one existing, single-document ConfigMap**. The source is authoritative: embed the complete
 text, normalizing CRLF and CR to LF only. Preserve whitespace, comments within the source, ordering,
@@ -27,7 +29,7 @@ and trailing newlines. Do not parse and reserialize JSON or XML as the embedded 
 
 ## Inputs And Prerequisites
 
-Require local PowerShell 7.4+, Git and Mike Farah `yq` v4. Read the [input and local-data contract](references/input-and-safety-contract.md#inputs-and-prerequisites): explicit contained source/target roots, exact tracked clean ConfigMap identity/key, format and review approval are mandatory. Never infer namespace, privacy or format from filenames.
+Require local PowerShell 7.6+, Git and Mike Farah `yq` v4. Read the [input and local-data contract](references/input-and-safety-contract.md#inputs-and-prerequisites): explicit contained source/target roots, exact tracked clean ConfigMap identity/key, format and review approval are mandatory. Never infer namespace, privacy or format from filenames.
 
 ## Workflow
 

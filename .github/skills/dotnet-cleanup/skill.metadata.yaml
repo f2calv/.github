@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.0.6
+version: 2.0.0
 facets: [dotnet]
 related:
   - id: patterns-architecture
@@ -8,7 +8,10 @@ related:
     reason: Review persistence ownership and dependency boundaries before extracting a data project.
   - id: dotnet-apphost
     reason: Review composition ownership before extracting a shared hosting project.
+  - id: skill-library
+    reason: PowerShell runtime preflight and installation guidance bundled with this skill.
 externalFiles:
   - .github/instructions/dotnet.instructions.md
   - .github/instructions/dotnet.csharp.instructions.md
   - .github/instructions/dotnet.efcore.instructions.md
+  - .github/skills/skill-library/references/powershell-runtime.md

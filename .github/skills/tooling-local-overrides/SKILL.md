@@ -49,8 +49,8 @@ or a shared customization authority to solve a clone-local need.
 2. **Inspect without changing state.** Load the reference's semantics and inspection sections.
    Capture status/staged baseline, tracking, resolved metadata and winning exclusions; distinguish
    command exit codes from tracking evidence and preserve existing configuration.
-3. **Apply the selected procedure.** For team rules, use the alignment procedure and positive/
-   negative probes. For clone-local work, follow the local-only sequence, excluding approved
+3. **Apply the selected procedure.** For team rules, follow the alignment link to the central
+   Git-files owner. For clone-local work, follow the local-only sequence, excluding approved
    untracked paths before creating private content. Do not automatically untrack files.
 4. **Verify guidance and behavior separately.** When assistant guidance is involved, load its
    scope/discovery section, inspect links to shared authorities and verify actual invocation.

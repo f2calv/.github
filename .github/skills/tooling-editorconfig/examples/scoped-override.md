@@ -17,7 +17,7 @@ directory; expand it deliberately if the repository generates nested migration d
 
 ## Preview, Generate, Check
 
-Run from PowerShell 7.4 with the central checkout and target root explicitly selected:
+Run from PowerShell 7.6 with the central checkout and target root explicitly selected:
 
 ```powershell
 $central = '<absolute-central-checkout>'

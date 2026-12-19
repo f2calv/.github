@@ -14,7 +14,7 @@ default and needs none of this.
 
   | `--script` | Helper | Needs |
   | --- | --- | --- |
-  | `ps` | `Invoke-SkillLibrary.ps1` | PowerShell 7.4 or later |
+  | `ps` | `Invoke-SkillLibrary.ps1` | PowerShell 7.6 or later |
   | `sh` | `bash/skill-library.sh` | Bash 4 or later, `jq`, `sha256sum` or `shasum`, and `curl` |
   | `py` | `python/skill_library.py` | The Python that runs the Specify CLI; no packages |
 

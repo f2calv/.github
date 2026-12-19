@@ -6,6 +6,8 @@ argument-hint: '[scope=repository|workflow] [mode={audit|migrate|update}]'
 
 # .NET Test Platform
 
+Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
+
 Every .NET repository is forward-only on `Microsoft.Testing.Platform` (MTP) with xUnit v3. Use this
 workflow when adding the first test project, migrating from VSTest, or authoring `dotnet test` steps
 in workflows, composite actions or `.vscode/tasks.json`. Test structure, naming and assertion rules

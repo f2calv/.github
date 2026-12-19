@@ -67,27 +67,9 @@ Check `$LASTEXITCODE` immediately, before another native command overwrites it.
 
 ## Align Team-Wide Ignore Rules
 
-1. Agree the repository set before inspection. A request about changes from the current session
-   includes only those repositories, not every checkout in the workspace.
-2. Inventory existing rules and supported filename families. Consolidate equivalent rules without
-   dropping existing exclusions or unrelated exceptions. Use unanchored root rules when the same
-   filename family must be ignored in every project directory.
-3. Verify positive and negative synthetic paths at both root and project depth with
-   `git check-ignore -v --no-index`. Require the tracked repository ignore file to supply the
-   positive matches; a personal or clone-local exclusion does not protect another contributor.
-4. Check `git ls-files` separately for already tracked private files. Ignore rules do not untrack
-   them; report any matches rather than automatically removing them.
-
-For example, .NET local configuration can use both prefix-local and suffix-local filenames:
-
-```gitignore
-appsettings.Local*.json
-appsettings.*.Local.json
-```
-
-Verify ordinary and environment-specific local files, including the test-local overlay, are ignored
-in both locations. Base, deployment and automated-test configuration without a local marker must
-remain eligible for tracking. Do not replace these patterns with `appsettings*.json`.
+Use the [Git repository files workflow](../../tooling-git-files/SKILL.md) for tracked template
+selection, custom sections, consolidation and team-wide or fleet verification. It owns that
+procedure; this reference owns the ignore semantics and local-only operations it relies on.
 
 Ignore alignment does not enable configuration loading or prevent publication by other tools.
 Before recommending a switch from a secret store to local files, trace the actual loader, its

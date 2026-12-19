@@ -3,6 +3,23 @@
 Use this reference to select the lifecycle contract for entry points, finite operations, worker-only
 hosts, interactive consoles and parser-owned tools.
 
+## Local Web Ports
+
+Use HTTP `5000` and HTTPS `5001` for the first native .NET web host. For simultaneous hosts,
+allocate consecutive even/odd HTTP/HTTPS pairs in `5000`-`5099`, such as `5002`/`5003`, and
+record the allocation in each host's launch profile. Check listeners before allocating; never
+stop another process or silently choose a different port. Keep OIDC browser origins on HTTPS.
+
+Containers listen on HTTP `8080` internally; independently allocate host-published ports without
+colliding with native hosts. TLS termination and public ingress ports remain deployment concerns.
+These are defaults, not a reason to migrate unrelated repositories during another task.
+
+When changing a host's ports, update its launch profile and directly dependent clients, CORS
+origins and documentation together. Confirm the identity registration's exact HTTPS sign-in and
+sign-out callback URIs before starting an authenticated browser flow. Preserve deployed callbacks,
+and obtain approval before modifying the registration. Do not copy real registration identifiers
+or private deployment origins into tracked examples.
+
 ## Multiple Thin Entry Points
 
 One shared AppHost can serve several entry assemblies or launch profiles. Verify that each entry:

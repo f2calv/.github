@@ -2,10 +2,12 @@
 name: containers-images
 description: 'Create, update, migrate and audit Dockerfiles and .dockerignore files: image profiles, workload shapes, platforms, runtime bases, caching, provenance, entrypoints and debug variants. Use when authoring or reviewing an image or its BuildKit checks. Engine setup and Podman/WSLC capability selection belong to containers-tooling; Compose stacks belong to containers-docker-compose.'
 argument-hint: 'mode={create|update|migrate|audit} [path=Dockerfile-or-directory] [profile={published|single-arch|vendor|debug|sample}]'
-compatibility: 'The static audit requires PowerShell 7.4. Build/run validation requires a capability-checked engine and builder. BuildKit checks and publication require Buildx with a supported backend; cross-platform execution needs native workers or verified emulation.'
+compatibility: 'The static audit requires PowerShell 7.6. Build/run validation requires a capability-checked engine and builder. BuildKit checks and publication require Buildx with a supported backend; cross-platform execution needs native workers or verified emulation.'
 ---
 
 # Container Images
+
+Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
 
 ## Overview
 
@@ -18,7 +20,7 @@ those.
 ## Prerequisites
 
 * Read the target repository's `copilot-instructions.md` and existing Dockerfiles before editing.
-* PowerShell 7.4 for `scripts/Test-Dockerfile.ps1`.
+* PowerShell 7.6 for `scripts/Test-Dockerfile.ps1`.
 * Select the engine and builder with [container tooling](../containers-tooling/SKILL.md). Its
   capability checks cover Docker, Podman and WSLC; never infer full Buildx from a compatible CLI.
 * Buildx with a supported BuildKit backend for `--check` and the existing publication contract.

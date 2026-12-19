@@ -22,7 +22,7 @@ installation that Spec Kit already provides. It never published a release. Git h
    `facets`, `required` skills pinned to exact versions, `related` skills with a reason, and
    `externalFiles` outside the folder. The component ID is the folder name.
 2. **PowerShell and `yq` for maintainer tooling.** Repository tooling that validates, versions, builds
-   and publishes skills uses PowerShell 7.4+, Git and `yq` v4 only. The consumer helper in decision
+   and publishes skills uses PowerShell 7.6+, Git and `yq` v4 only. The consumer helper in decision
    8 is the one exception.
 3. **One extension per skill.** A build packages the skill folder, its external files and `LICENSE`
    into a deterministic Spec Kit extension ZIP. Required skills are separate extensions, not bundled.
@@ -90,7 +90,7 @@ serves the catalog, `specify extension list` and `search`, not Copilot discovery
 ## Consequences
 
 - Consumers need the `specify` CLI, network access to GitHub Pages and Releases, and the runtime of
-  their helper variant: PowerShell 7.4+, Bash 4+ with `jq`, `curl` and a SHA-256 tool, or the Python
+  their helper variant: PowerShell 7.6+, Bash 4+ with `jq`, `curl` and a SHA-256 tool, or the Python
   that Spec Kit already uses. macOS ships Bash 3.2, so macOS consumers choose `ps` or `py`, or install
   a newer Bash.
 - Every helper change is made three times. A scenario added to one test suite must be added to the
@@ -201,7 +201,7 @@ bootstrap still reads.
 3. Merge, then confirm both new releases and their versions in the Pages catalog. Tick the
    pin-cascade box.
 
-**Next session, part 2: Windows consumer.** Install PowerShell 7.4+, Git, GitHub CLI, `yq` v4
+**Next session, part 2: Windows consumer.** Install PowerShell 7.6+, Git, GitHub CLI, `yq` v4
 (`winget install MikeFarah.yq`) and the Specify CLI
 (`uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.2.3`, or the pip
 route above). Then:

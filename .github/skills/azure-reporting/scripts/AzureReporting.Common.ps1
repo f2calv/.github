@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.6
 
 # Helpers dot-sourced by the azure-reporting scripts and tested through them.
 

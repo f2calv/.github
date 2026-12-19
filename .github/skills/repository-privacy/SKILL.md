@@ -1,10 +1,12 @@
 ---
 name: repository-privacy
 description: 'Check that a commit, issue, pull request, review, release note or generated documentation is safe to publish: PII, confidential package feeds, owner-specific references, placeholders, the public/private boundary and attribution in unpushed commits. Use before committing, pushing or posting GitHub content.'
-compatibility: 'The scripts require PowerShell 7.4 and git. Run them against the repository being checked with -RepoRoot.'
+compatibility: 'The scripts require PowerShell 7.6 and git. Run them against the repository being checked with -RepoRoot.'
 ---
 
 # Repository Privacy
+
+Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
 
 ## Overview
 

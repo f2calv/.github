@@ -11,6 +11,10 @@ Read the host bootstrap, middleware order, authentication schemes, authorization
 controllers and contracts, solution files, Dockerfile and deployment chart before editing. Record
 the routes the browser must call and which of them already serve machine callers.
 
+Choose native development ports from the AppHost skill's
+[local web port convention](../../dotnet-apphost/references/host-modes.md#local-web-ports)
+and verify the registered HTTPS callbacks before testing browser sign-in.
+
 ### 2. Choose the Render Mode
 
 | Mode | Use when | Costs |
@@ -151,6 +155,11 @@ end-to-end browser journeys with Playwright. Keep credentials out of tests.
 - Use `HtmlRenderer` for static render checks when no component-test library exists. Query-bound
   parameters are cascading inputs: register `AddSupplyValueFromQueryProvider` and set the test
   `NavigationManager` URI rather than passing them through `ParameterView`.
+- For editor wrappers, verify loaded source reaches the nested control and rendered input, not only
+  that callbacks update the model. String-valued Razor parameters require an explicit `@` for a
+  C# expression; otherwise a member name is passed as literal text.
+- For live warnings, test edit-and-revert without submitting. Keep warning visibility separate
+  from acknowledgement so displaying a warning cannot bypass a required publish confirmation.
 
 ### 9. Validate and Document
 

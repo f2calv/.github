@@ -7,6 +7,8 @@ compatibility: 'Authoring is cross-platform. Rebuild validation requires a verif
 
 # Dev Container
 
+Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
+
 ## Overview
 
 Build a development environment that matches the repository's actual responsibilities without

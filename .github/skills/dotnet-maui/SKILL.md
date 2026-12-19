@@ -6,6 +6,8 @@ compatibility: 'Workstation bootstrap covers Windows with Visual Studio 2026 or 
 
 # .NET MAUI
 
+Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
+
 Set up a workstation, choose where to debug and keep platform code behind platform-neutral
 contracts, so most development happens without a phone. Verify current tooling versions while
 working; MAUI, Android and workload guidance changes with each .NET release.

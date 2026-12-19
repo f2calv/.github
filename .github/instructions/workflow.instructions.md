@@ -10,6 +10,9 @@ procedures live in skills.
 
 ## Execution
 
+- **Preflight required tools where commands run.** If missing or too old, offer installation with
+  explicit consent or report the step blocked; never silently install, bypass validation or
+  invent replacements.
 - **Never run tests without asking.** They may be integration tests that need credentials or
   services; offer a yes/no choice first.
 - **Read before writing**: consult the repository's notes and conventions for a subsystem first.

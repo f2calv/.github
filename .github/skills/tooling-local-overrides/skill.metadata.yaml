@@ -1,6 +1,9 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.0.4
+version: 1.0.5
 facets: [tooling]
+related:
+  - id: tooling-git-files
+    reason: Own tracked ignore templates, custom sections and team-wide alignment.
 externalFiles:
   - .github/instructions/github.instructions.md
   - .github/instructions/workflow.instructions.md

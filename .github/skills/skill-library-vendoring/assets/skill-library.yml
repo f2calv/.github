@@ -2,7 +2,7 @@
 # Adjust runner labels and action availability for your host. On GitHub Enterprise Server, check the
 # actions/deploy-pages compatibility table and that Pages is enabled, or publish catalog.json elsewhere
 # and point catalogUrl in .github/skill-library.config.yaml at it. Publish-SkillRelease.ps1 needs
-# PowerShell 7.4+, Git, gh and Mike Farah yq v4 on the runner.
+# PowerShell 7.6+, Git, gh and Mike Farah yq v4 on the runner.
 name: skill-library
 
 'on':

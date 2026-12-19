@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.0.1
+version: 2.0.0
 facets: [authoring, spec-kit]
 related:
   - id: skill-library
     reason: Framework being vendored; its tooling validates and releases the target's skills.
+externalFiles:
+  - .github/skills/skill-library/references/powershell-runtime.md

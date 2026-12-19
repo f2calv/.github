@@ -21,6 +21,12 @@ Select the repository's supported native Bug type or its existing fallback label
 other accurate available labels. Type, labels and assignee are metadata, not additional body
 headings. Retrieve the created issue to verify both metadata and body.
 
+## Engineering Task
+
+The [task draft](./task.md) follows the [task form](../../../ISSUE_TEMPLATE/3-task.yml).
+Acceptance describes the result; verification describes how to observe it. This bounded
+documentation change can use the direct route in the [issue contract](../references/issue-contract.md).
+
 ## Pull Request Without an Issue
 
 The [pull-request draft](./pull-request.md) retains every section and checklist statement of the

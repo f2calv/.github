@@ -1,5 +1,5 @@
 #!/usr/bin/env pwsh
-#Requires -Version 7.4
+#Requires -Version 7.6
 #Requires -Modules @{ ModuleName = 'Pester'; RequiredVersion = '5.7.1' }
 
 BeforeAll {
@@ -73,7 +73,7 @@ Describe 'Dev Container tooling example' -Tag 'Unit' {
         $container.remoteUser | Should -Be 'vscode'
         @($container.features.Keys) | Should -Be @('ghcr.io/devcontainers/features/powershell:2')
         $feature = $container.features['ghcr.io/devcontainers/features/powershell:2']
-        $feature.version | Should -Be '7.4'
+        $feature.version | Should -Be '7.6'
         $feature.modules | Should -Be 'Pester==5.7.1'
         $feature.preserveHistory | Should -BeFalse
         @($container.customizations.vscode.extensions | ForEach-Object { $_.ToLowerInvariant() } | Sort-Object) |

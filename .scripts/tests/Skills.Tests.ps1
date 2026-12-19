@@ -74,6 +74,23 @@ Describe 'Skill <Name>' -Tag 'Unit' -ForEach $script:Skills {
         }
     }
 
+    It 'bundles runtime setup guidance when the skill provides PowerShell scripts' {
+        $root = Split-Path $Path -Parent
+        $scripts = @(Get-ChildItem -LiteralPath $root -Recurse -File |
+            Where-Object { $_.Extension -in @('.ps1', '.psm1') -and $_.FullName -notmatch '[/\\]tests[/\\]' })
+        if ($scripts.Count -eq 0) { return }
+        $text = $script:Lines -join "`n"
+        $text | Should -Match '\]\([^)]*references/powershell-runtime\.md\)'
+        if ($Name -ne 'skill-library') {
+            $metadataPath = Join-Path $root 'skill.metadata.yaml'
+            $json = & yq -o=json '.' $metadataPath
+            if ($LASTEXITCODE -ne 0) { throw "Cannot parse runtime packaging metadata for $Name." }
+            $metadata = ($json -join "`n") | ConvertFrom-Json -AsHashtable
+            $metadata.externalFiles | Should -Contain '.github/skills/skill-library/references/powershell-runtime.md'
+            @($metadata.related | ForEach-Object { $_.id }) | Should -Contain 'skill-library'
+        }
+    }
+
     It 'lists at least one drift trigger in that section' {
         $Section = $script:Lines | Select-Object -Skip ($script:HeadingIndex[0] + 1) |
         ForEach-Object -Begin { $Stop = $false } -Process {

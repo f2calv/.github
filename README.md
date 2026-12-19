@@ -93,6 +93,14 @@ the PowerShell components behind them.
 
 ## Use with Copilot
 
+### Script Prerequisites
+
+Reading instructions and skills needs no PowerShell installation. Bundled `.ps1` scripts require
+stable PowerShell 7.6 or later in the environment where they run, including inside WSL. Follow the
+[runtime preflight and installation choices](.github/skills/skill-library/references/powershell-runtime.md)
+before running them; installation is offered with consent, never automatic. A Bash or Python skill
+installer does not remove a bundled script's runtime requirement.
+
 ### Add to a Workspace
 
 1. Clone this repository alongside the repository you are working on.

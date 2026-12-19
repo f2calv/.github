@@ -2,10 +2,12 @@
 name: tooling-editorconfig
 description: 'Audit, generate, align, tighten and validate .editorconfig files across repositories: shared language profiles, drift checks, .NET analyzer enforcement, formatting fallout and staged cross-repository rollouts. Use when an .editorconfig is missing, drifting or being tightened; C# source cleanup belongs to dotnet-cleanup.'
 argument-hint: '[repositories=current-workspace|path,...] [mode={audit|generate|check|tighten}] [profile={Base|DotNet|Go|Python|Rust|Terraform}]'
-compatibility: 'Generation requires PowerShell 7.4. .NET tightening requires a compatible .NET SDK and repository build entry point.'
+compatibility: 'Generation requires PowerShell 7.6. .NET tightening requires a compatible .NET SDK and repository build entry point.'
 ---
 
 # EditorConfig Management
+
+Before running bundled PowerShell scripts, follow the [runtime preflight](../skill-library/references/powershell-runtime.md).
 
 Manage tracked root `.editorconfig` files from the central composable fragments. Keep the universal
 text policy consistent, preserve formatter ownership, and tighten analyzer policy in measured

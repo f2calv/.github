@@ -20,47 +20,20 @@ GitHub permission.
 
 ## Issues
 
-1. Search existing open and closed issues before creating a new one.
-2. Fill the matching issue form (see [Templates](#templates)).
-3. Inspect the repository's supported issue types. When types are enabled, assign the closest native
-   type: `Bug` for unexpected behavior, `Feature` for a request or new capability, and `Task` for
-   bounded investigation or implementation work.
-4. When native types are unavailable, apply the closest canonical type label: `bug`, `enhancement`
-   for a feature, or `task`. Create a missing canonical label only when label administration is in
-   scope.
-5. Inspect available labels and apply every other label that accurately describes the issue. Native
-   types and labels are separate metadata; setting one does not replace the other.
-6. Verify the title, body, type and labels after creation.
-7. When rewriting an existing body from PowerShell, read it as one string (``-join "`n"``) and upload
-   it with `--body-file`. `gh` returns its output as an array of lines, and an implicit array-to-string
-   conversion joins them with spaces, flattening the whole body.
-
-### Issue Quality
-
-An issue is a durable record that outlives the conversation that produced it, so write it for
-someone arriving cold months later.
-
-- State the decision and the evidence behind it, not only the intent. Record measured figures with
-  their conditions, and mark approximate or unverified figures as such.
-- Record rejected options and why; that reasoning cannot be recovered from the code.
-- Deep-link generously: every file the work created or changed, upstream projects, vendor
-  documentation and related issues. Prefer a table of links over prose.
-- Link repository files on the default branch so links survive the merge, and note when they do not
-  resolve yet. Use a commit permalink when the exact revision matters.
-- Never deep-link a private repository from a public issue or expose private coordinates through a
-  link target; describe the dependency generically.
-- Keep the issue current: tick the checklist, correct figures that proved wrong, and say explicitly
-  when remaining items are parked.
+1. Follow the [issue contract](./references/issue-contract.md) for intake, triage, delivery
+   route, readiness and completion. A submitted form does not authorize agent execution.
+2. Use the [templates](#templates) and verify the published result, not just the request.
 
 ## Templates
 
 See the [completed submission guide](./examples/completed-submissions.md),
-[bug draft](./examples/bug-report.md) and [PR draft](./examples/pull-request.md) for form-aligned
+[bug draft](./examples/bug-report.md), [task draft](./examples/task.md) and
+[PR draft](./examples/pull-request.md) for form-aligned
 examples with explicit evidence and unchecked publication gates. They are not real submissions.
 
 - Keep generic issue forms and the pull request template in the public account-level `.github`
   repository so repositories inherit one contribution workflow.
-- Prefer YAML issue forms for structured bug, feature and support reports. Pull request templates
+- Use YAML issue forms for intake. Pull request templates
   remain Markdown because GitHub does not support YAML pull request forms.
 - A repository-local `ISSUE_TEMPLATE` configuration suppresses inherited templates. Keep local
   templates only for repository-specific fields; never copy the central templates.

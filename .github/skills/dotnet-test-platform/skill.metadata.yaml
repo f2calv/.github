@@ -1,5 +1,9 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.0.4
+version: 2.0.0
 facets: [dotnet]
 externalFiles:
   - .github/instructions/dotnet.testing.instructions.md
+  - .github/skills/skill-library/references/powershell-runtime.md
+related:
+  - id: skill-library
+    reason: PowerShell runtime preflight and installation guidance bundled with this skill.

@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
+version: 1.0.0
+facets: [tooling]
+related:
+  - id: tooling-local-overrides
+    reason: Choose local or global exclusions and inspect Git ignore semantics and tracking safely.
+  - id: github-dependabot
+    reason: Configure automated revision updates for existing submodules.
+  - id: tooling-editorconfig
+    reason: Align editor formatting with Git normalization without duplicating formatting policy.
+  - id: tooling-pre-commit
+    reason: Run repository-configured lint checks without installing hooks implicitly.

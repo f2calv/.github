@@ -6,7 +6,7 @@ rules live in the repository's own [Copilot instructions](../.github/copilot-ins
 ## Tests
 
 The central Pester runner discovers root script tests and every skill's `scripts/tests` directory.
-With PowerShell 7.4+, Pester 5.7.1, Git, Bash, Helm, Mike Farah yq v4, the .NET 10 SDK and npm
+With PowerShell 7.6+, Pester 5.7.1, Git, Bash, Helm, Mike Farah yq v4, the .NET 10 SDK and npm
 available, run from the repository root after test approval:
 
 ```powershell
@@ -18,6 +18,21 @@ npm run test:release-train
 release-train command is a focused alternative, not a suite omitted by `test:ps`. Empty or failed
 runs return a nonzero exit code. Some fixtures use `chmod` and shebang fake commands, so run the
 suite on Linux or in CI rather than on a Windows host.
+
+WSL with Linux-native PowerShell is a native Linux test environment; no container is required.
+Follow the [runtime preflight and installation choices](../.github/skills/skill-library/references/powershell-runtime.md)
+inside the selected distribution, including consent before installing PowerShell or test tools.
+Use the same checkout and branch, preserving other sessions' work. After approval, a focused
+EditorConfig compatibility run from Bash is:
+
+```bash
+pwsh -NoLogo -NoProfile -NonInteractive -File ./.scripts/Invoke-Tests.ps1 \
+  -TestPath ./.github/skills/tooling-editorconfig/scripts/tests
+```
+
+Expand to other script suites only after checking their native-tool and service requirements.
+Record the Linux runtime version, selected suites, executed/passed/failed/skipped counts and any
+blockers; Windows results and script syntax checks alone do not prove Linux compatibility.
 
 The Bash and Python variants of the skill bootstrap helper have their own suites. The root
 [docker-compose.yml](../docker-compose.yml) defines one-shot test services behind the `test`

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.3.0
+version: 2.0.0
 facets: [dotnet]
 related:
   - id: dotnet-test-platform
@@ -8,8 +8,11 @@ related:
     reason: Choose lifetimes and optional dependencies for platform services and pages.
   - id: github-actions-workflows
     reason: Build and publish the Android target in CI with the shared workflow.
+  - id: skill-library
+    reason: PowerShell runtime preflight and installation guidance bundled with this skill.
 externalFiles:
   - .github/instructions/dotnet.configuration.instructions.md
   - .github/instructions/dotnet.csharp.instructions.md
   - .github/instructions/dotnet.instructions.md
   - .github/instructions/dotnet.testing.instructions.md
+  - .github/skills/skill-library/references/powershell-runtime.md

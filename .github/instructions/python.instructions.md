@@ -110,10 +110,10 @@ applyTo: '**/*.py,**/pyproject.toml,**/uv.lock,**/.python-version,**/requirement
 - **The lock file is committed**, and CI installs with a locked, no-update sync so the dependency graph cannot silently drift.
 - **Runtime dependency versions are pinned exactly**; the lock file records the full resolution and Dependabot proposes the updates.
 - **Leave hashed pip requirement continuation options unindented.** Tab-indented `--hash` lines can become part of the requirement instead of options. Validate changed hash records with pip's requirements parser without downloading packages.
-- **Run tooling inside the development container**, installing into the image's interpreter (or
-  `pip install --user`) and letting VS Code use that interpreter. The container already isolates
-  packages, so create a virtual environment only for a documented need, such as `uv sync` into a
-  project `.venv` or isolating conflicting tool dependencies. Do not remove an existing environment
-  as part of a guidance-only change, and never reuse or mount a host-created one.
+- **When using a development container, run tooling inside it**, installing into the image's
+  interpreter (or `pip install --user`) and letting VS Code use that interpreter. The container
+  already isolates packages, so create a virtual environment only for a documented need, such as
+  `uv sync` into a project `.venv` or isolating conflicting tool dependencies. Do not remove an
+  existing environment as part of a guidance-only change, and never reuse or mount a host-created one.
   The [dev container lifecycle reference](../skills/containers-devcontainer/references/lifecycle-scripts.md)
   covers installation in lifecycle scripts.

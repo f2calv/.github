@@ -1,7 +1,12 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.0.5
+version: 1.1.0
 facets: [github]
 externalFiles:
   - .github/ISSUE_TEMPLATE/1-bug.yml
+  - .github/ISSUE_TEMPLATE/2-feature.yml
+  - .github/ISSUE_TEMPLATE/3-task.yml
+  - .github/ISSUE_TEMPLATE/4-spike.yml
+  - .github/ISSUE_TEMPLATE/5-epic.yml
+  - .github/ISSUE_TEMPLATE/6-support.yml
   - .github/instructions/github.instructions.md
   - .github/pull_request_template.md

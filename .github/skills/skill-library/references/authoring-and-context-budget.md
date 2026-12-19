@@ -67,6 +67,9 @@ description that makes its relevance obvious from the listing.
 - Keep reusable mechanics in the central owner and repository-specific policy, coordinates and
   automation in a thin local adapter. Retain a separate local skill only when its invocation adds
   domain behavior; otherwise use repository instructions or a linked operational profile.
+- Script-backed skills link the [runtime preflight](powershell-runtime.md) from their body, not
+  only compatibility metadata. Declare this guide in `externalFiles` and `skill-library` as related
+  so standalone packages carry it without requiring the authoring toolkit.
 
 ## Splitting Safely
 

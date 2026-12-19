@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.3.0
+version: 2.0.0
 facets: [containers]
 related:
   - id: containers-tooling
@@ -10,5 +10,8 @@ related:
     reason: Check application and dependency compatibility before choosing Native AOT container publishing.
   - id: dotnet-grpc
     reason: Linked from references/patterns.md.
+  - id: skill-library
+    reason: PowerShell runtime preflight and installation guidance bundled with this skill.
 externalFiles:
   - .github/instructions/docker.instructions.md
+  - .github/skills/skill-library/references/powershell-runtime.md

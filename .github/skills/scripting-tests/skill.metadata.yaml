@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.1.0
+version: 1.1.1
 facets: [tooling, testing]
 related:
   - id: containers-tooling
@@ -8,7 +8,10 @@ related:
     reason: .NET test projects run on Microsoft.Testing.Platform rather than Pester, pytest or bats.
   - id: tooling-pre-commit
     reason: Run shellcheck and ruff as pre-commit hooks alongside the test suites.
+  - id: skill-library
+    reason: PowerShell runtime preflight and installation guidance bundled with this skill.
 externalFiles:
   - .github/instructions/python.instructions.md
   - .github/instructions/shell.bash.instructions.md
   - .github/instructions/shell.powershell.instructions.md
+  - .github/skills/skill-library/references/powershell-runtime.md
