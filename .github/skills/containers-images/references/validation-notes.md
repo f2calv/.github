@@ -23,8 +23,13 @@ Practical limits and checks when validating an image locally, after the audit an
 * Verify the actual ignore-file contract, not just individual `COPY` flags: check that a nested
   allow-listed source file arrives and an excluded synthetic sentinel does not. Podman 5.8.10
   remote builds omitted nested sources from a deny-then-allow context during `COPY . .`.
-  Adding a broad parent-directory exception also copied excluded sentinels. Treat this as a
-  failed compatibility gate, not permission to weaken the allow-list or copy private settings.
+  A broad parent exception also admitted excluded sentinels. For a bounded source tree, a
+  Podman-specific `.containerignore` can reopen each required parent then immediately deny
+  its contents (`!src`, `src/**`, `!src/App`, `src/App/**` on separate lines) before the
+  file exceptions. Repeat for each deeper directory. Podman uses this **instead of**
+  `.dockerignore`: preserve all exclusions and compare the actual copied file manifest
+  against expected sources and forbidden siblings after directory changes. Keep the Docker
+  baseline independent. A matching fixture is not an application build pass.
 * Without the containerd image store, `--load` accepts one platform; use
   `--output type=oci,dest=image.tar` or a push to keep every platform.
 * Chiselled and distroless images have no shell, so `docker exec` cannot inspect them. Inspect a

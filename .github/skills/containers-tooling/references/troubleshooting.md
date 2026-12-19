@@ -11,7 +11,7 @@ Trace the selected host/toolchain before changing tracked application configurat
 | Podman prompts for an image registry | Resolve the intended fully qualified image name; do not globally weaken registry policy |
 | Registry/package TLS fails | Check proxy and trusted CA setup on host, machine, builder and image separately; never disable TLS verification |
 | VPN blocks VM networking | Diagnose DNS/routes first; Podman WSL user-mode networking is an opt-in change affecting other WSL distributions |
-| Windows host service is unreachable | Probe the real listener's bind address through the selected VM route: `host-gateway` and either host alias can resolve without reaching Windows loopback. Renaming the alias alone is not a fix. Ask before changing listener binding, firewall or WSL networking |
+| Windows host service is unreachable | Verify [the Windows listener and WSL route](#windows-development-listeners-on-wsl-nat) independently of host alias resolution. |
 | Mount is missing or becomes a directory | Check source existence, file/directory type and host-to-VM path translation before startup |
 | Named volume appears empty | Check engine, project/volume identity and rootful/rootless connection; stores are separate, not automatically migrated |
 | Buildx command or Dockerfile flag fails | Check the selected builder's real capabilities; Podman's compatibility alias is not full Buildx |
@@ -34,6 +34,27 @@ non-root ownership and socket access. Do not assume Docker-outside-of-Docker wor
 
 Use bounded redacted logs and process exit codes. A health check may prove a service is listening
 without proving credentials, migrations, protocol connectivity or the intended application adapter.
+
+## Windows Development Listeners on WSL NAT
+
+On a rootless WSL machine, a name resolving inside a container does not imply that the
+Windows loopback interface is reachable. Ask before changing listeners, networking or firewall
+rules. Do not expose a loopback-only service to the LAN.
+
+1. Read `ip -4 route show default` in the selected machine. Confirm the gateway matches the
+   Windows WSL virtual adapter's IPv4 address with `Get-NetIPAddress`. Stop if the route is
+   ambiguous or the network uses another mode. Rediscover the address after restarts.
+2. Compare a temporary loopback-only listener with one bound **only** to that adapter on
+   an ephemeral port. Use synthetic data. Check `Get-NetTCPConnection` for the exact listener
+   address and port. Reject wildcard or LAN bindings. Other WSL clients can still reach that
+   interface; it is not authentication or per-container isolation.
+3. Verify the host response, then pass `--add-host "win-dev.test:$gateway"` to the test
+   container with the verified address. Check `getent hosts win-dev.test`, then fetch
+   `http://win-dev.test:<port>/` without a proxy and with a short timeout. Compare the body,
+   not just the status. In the verified NAT case both names resolved, but only the adapter
+   binding returned the expected body. Changing the alias cannot fix a loopback-only listener.
+4. Stop the owned listener and verify its port is no longer listening. If blocked, report
+   the limitation rather than opening the firewall or changing the WSL network globally.
 
 ## Owned Native Dependency Probes
 

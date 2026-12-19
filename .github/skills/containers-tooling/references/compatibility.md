@@ -58,7 +58,22 @@ Short image names can trigger Podman's registry-selection prompts. Prefer a veri
 qualified registry reference for unattended commands; preserve the intended image/version.
 Check local image naming and pull policy before changing a built service to a registry image.
 
-### Foreign-Architecture Checks
+### Workspace-only VS Code acceptance
+
+List required profiles before testing. For a workspace-only profile, select Podman via
+`dev.containers.dockerPath` in an isolated editor profile. Disable credential forwarding
+and Git configuration copying. Open a disposable workspace through Dev Containers, then
+verify the selected machine owns the running container and inspect its mount destinations.
+Never infer an editor pass from a CLI build.
+
+Open a file that activates the expected tools. Confirm the local extension host resolved
+the Dev Container and the remote extension host activated the workspace extensions.
+Check an editor command or formatter status separately from terminal tool discovery.
+As the non-root development user, write a marker, read it on the host and remove it.
+Close the window and retire only the owned container. Record untested profiles separately:
+this does not demonstrate nested engine access, credential forwarding or sibling mounts.
+
+## Foreign-Architecture Checks
 
 Inspect existing emulation before installing or registering anything. A failing machine-shell
 `binfmt_misc` listing does not prove rootless container execution fails; probe the actual namespace.
