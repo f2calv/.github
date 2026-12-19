@@ -62,7 +62,7 @@ If rebuilding is declined or unavailable, report runtime validation as outstandi
 
 ## 3. Initialize Deliberately
 
-Run from the target repository root inside the development environment. For a fresh, empty
+Run from the target repository root in the chosen environment. For a fresh, empty
 target, this example selects Bash. Substitute the agreed `--script` value before initialization:
 
 ```text
