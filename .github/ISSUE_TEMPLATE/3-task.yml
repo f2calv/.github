@@ -1,0 +1,65 @@
+name: Engineering task
+description: Deliver one verifiable maintenance, tooling or infrastructure change
+title: "[Task]: "
+type: Task
+body:
+  - type: markdown
+    attributes:
+      value: Search existing work first. Describe one deliverable, not an implementation plan. Omit sensitive information.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What is missing or costing time, and who is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: What will a maintainer be able to do afterwards?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Bound the change to specific deliverables and affected environments.
+    validations:
+      required: true
+  - type: textarea
+    id: exclusions
+    attributes:
+      label: Out of scope
+      description: Name work explicitly excluded or deferred.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable pass conditions, not steps to implement them.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: Describe the checks and expected evidence. Separate proposed checks from results.
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Identify actual blockers and distinguish downstream consumers.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and references
+      description: Link relevant decisions, alternatives and prior work.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checks
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed credentials, personal data and private-system details.
+          required: true

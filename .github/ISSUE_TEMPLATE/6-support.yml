@@ -1,22 +1,23 @@
 name: Support request
 description: Ask for help using the project
 title: "[Support]: "
+labels: [question]
 body:
   - type: markdown
     attributes:
-      value: Search the documentation and existing issues before asking for help.
+      value: Search documentation and existing issues first. This is a request for help, not a request to run automation.
   - type: textarea
     id: question
     attributes:
-      label: What do you need help with?
+      label: Question
       description: Describe the goal, current behavior and where you are blocked.
     validations:
       required: true
   - type: textarea
     id: attempted
     attributes:
-      label: What have you tried?
-      description: Include relevant commands, configuration and troubleshooting already completed.
+      label: Troubleshooting attempted
+      description: Describe attempts and results. Remove secrets and identifying details from examples.
     validations:
       required: true
   - type: input

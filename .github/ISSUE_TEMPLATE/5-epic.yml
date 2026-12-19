@@ -1,0 +1,63 @@
+name: Epic
+description: Coordinate a larger outcome across independently deliverable issues
+title: "[Epic]: "
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: Search existing initiatives first. Keep implementation details in child issues. Omit sensitive information.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: Who is affected and why does this need several changes?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: What will be possible when the initiative succeeds?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Identify the capabilities covered by this initiative.
+    validations:
+      required: true
+  - type: textarea
+    id: exclusions
+    attributes:
+      label: Out of scope
+      description: Identify adjacent initiatives or later work.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How will the combined outcome be demonstrated?
+  - type: textarea
+    id: children
+    attributes:
+      label: Child issues
+      description: Suggest independent slices. Link actual sub-issues during triage rather than duplicating progress here.
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Identify prerequisites shared by the child issues.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and references
+      description: Link existing decisions and relevant background.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checks
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed credentials, personal data and private-system details.
+          required: true

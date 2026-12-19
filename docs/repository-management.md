@@ -51,7 +51,9 @@ authenticated GitHub account.
 GitHub uses this public account-level repository's defaults for owned public **and** private
 repositories that do not supply their own corresponding files:
 
-- [Issue forms](../.github/ISSUE_TEMPLATE/) for bugs, feature requests and support.
+- [Issue forms](../.github/ISSUE_TEMPLATE/) for bugs, features, tasks, spikes, epics and support.
+  The [issue contract](../.github/skills/github-issues-and-pull-requests/references/issue-contract.md)
+  explains how maintainers triage, choose a delivery route and verify outcomes.
 - [Pull request template](../.github/pull_request_template.md) for scope, issue links and validation.
 - [Contribution guidance](../CONTRIBUTING.md) and [support guidance](../SUPPORT.md).
 

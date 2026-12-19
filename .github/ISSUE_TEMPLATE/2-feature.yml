@@ -1,35 +1,62 @@
 name: Feature request
 description: Propose an improvement or new capability
 title: "[Feature]: "
+type: Feature
+labels: [enhancement]
 body:
   - type: markdown
     attributes:
-      value: Search open and closed issues before submitting a new proposal.
+      value: Search existing issues first. A problem and desired outcome are enough to start. Omit sensitive information.
   - type: textarea
     id: problem
     attributes:
-      label: What problem should this solve?
+      label: Problem statement
       description: Describe the user need, limitation or opportunity.
     validations:
       required: true
   - type: textarea
     id: outcome
     attributes:
-      label: What outcome do you want?
+      label: Desired outcome
       description: Describe the desired behavior without prescribing unnecessary implementation detail.
     validations:
       required: true
   - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is the smallest useful change?
+  - type: textarea
+    id: exclusions
+    attributes:
+      label: Out of scope
+      description: What should remain unchanged or be handled separately?
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable outcomes, including important edge cases.
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: How could a reviewer demonstrate those outcomes?
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Identify prerequisites, not just related work.
+  - type: textarea
     id: alternatives
     attributes:
-      label: What alternatives have you considered?
+      label: Alternatives considered
       description: Include current workarounds or other approaches when relevant.
     validations:
       required: false
   - type: textarea
     id: context
     attributes:
-      label: Additional context
+      label: Context and references
       description: Add examples, constraints or links that help explain the proposal.
     validations:
       required: false
@@ -40,5 +67,5 @@ body:
       options:
         - label: I searched existing issues and did not find a duplicate.
           required: true
-        - label: I have not opened a pull request before discussing this proposal.
+        - label: I removed credentials, personal data and private-system details.
           required: true

@@ -20,11 +20,14 @@ BeforeAll {
 }
 
 Describe 'Completed submission examples' -Tag 'Unit' {
-    It 'uses the bug form prefix, field ordering and honest unchecked submission checks' {
-        $formJson = & yq -o=json '.' (Join-Path $repositoryRoot '.github/ISSUE_TEMPLATE/1-bug.yml')
+    It 'matches <Form> prefix, ordered headings and unchecked submission checks' -ForEach @(
+        @{ Form = '1-bug.yml'; DraftFile = 'bug-report.md' }
+        @{ Form = '3-task.yml'; DraftFile = 'task.md' }
+    ) {
+        $formJson = & yq -o=json '.' (Join-Path $repositoryRoot ".github/ISSUE_TEMPLATE/$Form")
         $LASTEXITCODE | Should -Be 0
         $form = ($formJson -join "`n") | ConvertFrom-Json
-        $draft = Get-Content -LiteralPath (Join-Path $skillsRoot 'github-issues-and-pull-requests/examples/bug-report.md') -Raw
+        $draft = Get-Content -LiteralPath (Join-Path $skillsRoot "github-issues-and-pull-requests/examples/$DraftFile") -Raw
         $draft.StartsWith("# $($form.title)") | Should -BeTrue
         $headings = @([regex]::Matches($draft, '(?m)^### (.+)\r?$') | ForEach-Object { $_.Groups[1].Value.TrimEnd("`r") })
         $labels = @($form.body | Where-Object type -ne 'markdown' | ForEach-Object { $_.attributes.label })
@@ -33,6 +36,28 @@ Describe 'Completed submission examples' -Tag 'Unit' {
             $draft | Should -Match ([regex]::Escape("- [ ] $($option.label)"))
         }
         $draft | Should -Not -Match '\[x\]'
+    }
+
+    It 'keeps issue headings unambiguous and shared field IDs consistent across forms' {
+        $headingsById = @{}
+        $forms = @(Get-ChildItem -LiteralPath (Join-Path $repositoryRoot '.github/ISSUE_TEMPLATE') -Filter '*-*.yml')
+        $forms.Count | Should -Be 6
+        foreach ($file in $forms) {
+            $json = & yq -o=json '.' $file.FullName
+            $LASTEXITCODE | Should -Be 0
+            $form = ($json -join "`n") | ConvertFrom-Json
+            $fields = @($form.body | Where-Object type -ne 'markdown')
+            @($fields | Group-Object id | Where-Object Count -gt 1) | Should -BeNullOrEmpty
+            @($fields | Group-Object { $_.attributes.label } | Where-Object Count -gt 1) | Should -BeNullOrEmpty
+            foreach ($field in $fields) {
+                $field.id | Should -Not -BeNullOrEmpty
+                $field.attributes.label | Should -Not -BeNullOrEmpty
+                if ($headingsById.ContainsKey($field.id)) {
+                    $field.attributes.label | Should -BeExactly $headingsById[$field.id] -Because "$file uses $($field.id)"
+                }
+                $headingsById[$field.id] = $field.attributes.label
+            }
+        }
     }
 
     It 'retains the PR template headings and checklist statements without inventing a related issue' {
