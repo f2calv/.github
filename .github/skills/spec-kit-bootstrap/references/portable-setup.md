@@ -19,8 +19,24 @@ Git and an isolated package installer. It does not require a host engine socket 
 }
 ```
 
-For an existing development image, reuse its installer and preserve its SDKs instead of
-replacing it. Use an alternate profile when the normal environment requires unrelated
+For an existing SDK image, reuse its installer. If it needs Python and the distribution
+provides a supported version, add this entry under `features` **instead of** the creation
+hook. Setting `toolsToInstall` replaces the Feature's default Python development tools.
+
+```json
+{
+  "ghcr.io/devcontainers/features/python:1": {
+    "version": "os-provided",
+    "toolsToInstall": "specify-cli==1.5.1"
+  }
+}
+```
+
+Check `pipx list` and `specify version` as the development user. If pipx cannot create
+its manual directory under a root-owned home subdirectory, set `PIPX_MAN_DIR` to a
+writable directory under the user's data path.
+
+Use an alternate profile when the normal environment requires unrelated
 credentials or host mounts. On Windows, start the intended
 [Podman machine](https://podman.io/docs/installation)
 and verify the rootless connection first. With multiple profiles, pass the configuration
@@ -41,6 +57,10 @@ Choose one command per clean environment. Do not reuse a container from the othe
 Verify the engine actually selected, non-root workspace access and lifecycle output. A Docker
 run does not demonstrate Podman compatibility. Avoid initializing into a bind mount as root:
 private file modes can make the generated workflow registry unreadable to the editor user.
+If a Podman Feature build fails to create apt temporary files, check `/tmp` permissions
+in the preceding layer. If the default builder changed `1777` to `0755`, retry with
+`--buildkit never` on the Dev Containers CLI. Verify the resulting mode and tool versions;
+do not disable package signature checks.
 
 ## Native Linux or WSL
 
