@@ -46,8 +46,8 @@ If rebuilding is declined or unavailable, report runtime validation as outstandi
 
 ## 3. Initialize Deliberately
 
-Run from the target repository root inside the container. For a fresh, empty target, the current
-Copilot/Linux setup is:
+Run from the target repository root in the chosen environment. For a fresh, empty target, the
+current Copilot/Linux setup is:
 
 ```text
 specify init --here --integration copilot --script sh --non-interactive
