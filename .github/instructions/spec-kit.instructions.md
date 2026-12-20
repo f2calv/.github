@@ -1,0 +1,24 @@
+---
+description: 'Spec Kit Markdown commit checkpoints for reviewed feature artifacts before advancing to the next phase.'
+applyTo: '**/specs/**/*.md, **/.specify/memory/constitution.md'
+---
+
+# Spec Kit artifact commits
+
+For Spec Kit work, checkpoint reviewed Markdown on the feature branch before advancing.
+If changes are pending, offer one local commit per group below and wait for the decision,
+unless already authorized or auto-commit is enabled. Follow the [shared commit rules](workflow.instructions.md#commits-and-pushes).
+If declined, leave the changes intact. A phase command alone never authorizes a commit or push.
+
+- **Specify and clarify:** group the agreed specification and built-in quality checklist,
+  not individual answers or interim drafts.
+- **Plan:** group the plan, research, data model, contracts and quickstart.
+- **Checklist review:** group custom checklists with resulting refinements. Preserve reviewer
+  decisions; committing a checklist does not signify approval.
+- **Tasks and analyze:** group the task breakdown and consistency corrections before coding.
+- **Implement:** commit task progress with the corresponding code and tests in the same
+  repository. Keep cross-repository checkpoints separate.
+- **Converge:** commit any remaining reconciliation with the delivered behaviour and evidence.
+
+Skip unchanged or omitted stages. If several stages already accumulated, offer one accurate
+baseline rather than reconstructing history. Checkpoint a reviewed constitution change separately.
