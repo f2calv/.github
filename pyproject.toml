@@ -20,6 +20,8 @@ package = false
 line-length = 140
 target-version = "py311"
 include = [
+  ".github/skills/spec-kit-bootstrap/templates/reviewed-sdd/checkpoint.py",
+  ".github/skills/spec-kit-bootstrap/scripts/tests/python/*.py",
   "src/skill-library-extension/scripts/python/*.py",
   ".github/skills/skill-library/scripts/tests/python/*.py",
 ]
@@ -43,15 +45,19 @@ ignore = [
   "PLR2004", # expected counts in assertions are the specification, not magic numbers
   "S101",    # pytest uses plain assert
 ]
+".github/skills/spec-kit-bootstrap/templates/reviewed-sdd/checkpoint.py" = ["INP001"]
+".github/skills/spec-kit-bootstrap/scripts/tests/python/*.py" = ["D103", "INP001", "S101"]
 
 [tool.mypy]
 python_version = "3.11"
 strict = true
 files = [
+  ".github/skills/spec-kit-bootstrap/templates/reviewed-sdd/checkpoint.py",
+  ".github/skills/spec-kit-bootstrap/scripts/tests/python/test_checkpoint.py",
   "src/skill-library-extension/scripts/python/skill_library.py",
   ".github/skills/skill-library/scripts/tests/python/test_skill_library.py",
 ]
 
 [tool.pytest.ini_options]
-testpaths = [".github/skills/skill-library/scripts/tests/python"]
+testpaths = [".github/skills/skill-library/scripts/tests/python", ".github/skills/spec-kit-bootstrap/scripts/tests/python"]
 addopts = "-ra --strict-markers"

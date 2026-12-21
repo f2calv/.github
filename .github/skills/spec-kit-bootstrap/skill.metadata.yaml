@@ -2,9 +2,12 @@
 version: 2.0.0
 facets: [spec-kit]
 related:
+  - id: github-issues-and-pull-requests
+    reason: Select the delivery profile before opting into planning checkpoints.
   - id: containers-devcontainer
     reason: Linked from SKILL.md.
   - id: skill-library
     reason: PowerShell runtime preflight and installation guidance bundled with this skill.
 externalFiles:
+  - .github/instructions/spec-kit.instructions.md
   - .github/skills/skill-library/references/powershell-runtime.md

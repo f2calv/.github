@@ -83,6 +83,9 @@ not a second Spec Kit tutorial.
 
 ## References
 
+After bootstrap, a maintainer can opt into the [reviewed checkpoint workflow](references/checkpoints.md).
+Do not install it by default or replace upstream workflows.
+
 * [Official Spec Kit repository](https://github.com/github/spec-kit)
 * [Installation and version pinning](https://github.github.io/spec-kit/installation.html)
 * [Existing-project adoption](https://github.github.io/spec-kit/guides/existing-projects.html)

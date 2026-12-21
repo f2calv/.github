@@ -30,7 +30,7 @@ services:
       - bash
       - -ec
       - |
-        apt-get update -qq > /dev/null && apt-get install -y -qq --no-install-recommends jq > /dev/null
+        apt-get update -qq > /dev/null && apt-get install -y -qq --no-install-recommends git jq > /dev/null
         uv sync --group test --locked
         uv run --no-sync ruff format --check
         uv run --no-sync ruff check

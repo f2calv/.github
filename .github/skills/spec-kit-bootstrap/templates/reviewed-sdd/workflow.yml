@@ -1,0 +1,83 @@
+schema_version: "1.0"
+workflow:
+  id: reviewed-sdd
+  name: Reviewed Spec Kit checkpoints
+  version: "1.0.0"
+  description: Continue an agreed specification through planning and task review with local Git checkpoints.
+requires:
+  speckit_version: ">=1.5.1"
+inputs:
+  feature:
+    type: string
+    required: true
+    prompt: Selected feature directory relative to the repository root
+  branch:
+    type: string
+    required: true
+    prompt: Approved feature branch
+  profile:
+    type: string
+    enum: [lite, full]
+    default: full
+  integration:
+    type: string
+    default: auto
+steps:
+  - id: review-spec
+    type: gate
+    message: Review and stage only the agreed specification and quality checklist. Confirm shared skills, privacy, formatting and permission for this local commit.
+    options: [approve, reject]
+    on_reject: abort
+  - id: commit-spec
+    type: shell
+    strict: true
+    env:
+      REVIEW_FEATURE: "{{ inputs.feature }}"
+      REVIEW_BRANCH: "{{ inputs.branch }}"
+    run: >-
+      python -c "import os,runpy; runpy.run_path(os.path.join(os.environ['SPECKIT_WORKFLOW_DIR'],'checkpoint.py'),run_name='__main__')" spec
+  - id: plan
+    command: speckit.plan
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "Use applicable shared skills for the selected feature. Profile: {{ inputs.profile }}. Keep Lite concise. Do not commit or push."
+  - id: review-plan
+    type: gate
+    message: Resolve design and checklist findings. Review and stage only approved design artifacts. Confirm privacy, formatting and permission for this local commit.
+    options: [approve, reject]
+    on_reject: abort
+  - id: commit-plan
+    type: shell
+    strict: true
+    env:
+      REVIEW_FEATURE: "{{ inputs.feature }}"
+      REVIEW_BRANCH: "{{ inputs.branch }}"
+    run: >-
+      python -c "import os,runpy; runpy.run_path(os.path.join(os.environ['SPECKIT_WORKFLOW_DIR'],'checkpoint.py'),run_name='__main__')" plan
+  - id: tasks
+    command: speckit.tasks
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "Use applicable shared skills. Profile: {{ inputs.profile }}. Do not commit or push."
+  - id: full-review
+    type: if
+    condition: "{{ inputs.profile == 'full' }}"
+    then:
+      - id: analyze
+        command: speckit.analyze
+        integration: "{{ inputs.integration }}"
+        input:
+          args: "Use applicable shared skills. Report blockers without changing files."
+  - id: review-tasks
+    type: gate
+    message: Resolve blockers and review task coverage. Stage only reviewed tasks and consistency fixes. Confirm privacy, formatting and permission for this local commit. Stop before coding.
+    options: [approve, reject]
+    on_reject: abort
+  - id: commit-tasks
+    type: shell
+    strict: true
+    env:
+      REVIEW_FEATURE: "{{ inputs.feature }}"
+      REVIEW_BRANCH: "{{ inputs.branch }}"
+    run: >-
+      python -c "import os,runpy; runpy.run_path(os.path.join(os.environ['SPECKIT_WORKFLOW_DIR'],'checkpoint.py'),run_name='__main__')" tasks
