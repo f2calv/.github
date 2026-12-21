@@ -32,6 +32,18 @@ Invoke `/spec-kit-guide`, optionally naming a feature or asking which stages can
 
 ## Choose The Next Action
 
+Use the [delivery profiles](../github-issues-and-pull-requests/references/issue-contract.md#choose-the-route)
+even outside IssueOps. Spec Kit coordinates the work; it does not replace shared engineering skills.
+Before recommending a phase, check the [reviewed checkpoint](../../instructions/spec-kit.instructions.md)
+for the preceding phase. Group routine next actions within granted permissions, not unresolved decisions.
+
+During acceptance, distinguish a failed requirement from a new idea. Fix blockers, but route
+independent improvements to the backlog instead of silently expanding the feature. Record
+passes, failures, waivers and transfers separately, including evidence limitations and who
+accepted them. Agree which platforms are release targets and which are debugging aids.
+Where local references permit, validate development builds before publishing dependencies.
+Check resolved references again for release; development success does not prove package availability.
+
 Use the [evidence-to-action table](references/next-action-routing.md), adapting syntax only to the installed command definitions. Offer at most two alternatives with prerequisites and lost assurance. Skip only optional reviews, never required artifacts, blockers, acceptance evidence or approval gates; a manual action may be the true next step.
 
 ## Progress Flow

@@ -36,7 +36,7 @@ gate rejects a stale or missing row.
 | [Script tests](../.github/skills/scripting-tests/SKILL.md) | `1.1.1` | Pester, pytest and bats-core suites for PowerShell, Python and Bash scripts, fakes on PATH and cross-language parity |
 | [Dev Containers](../.github/skills/containers-devcontainer/SKILL.md) | `2.0.0` | Development images, Features, lifecycle commands and editor integration |
 | [Spec Kit bootstrap](../.github/skills/spec-kit-bootstrap/SKILL.md) | `2.0.0` | Spec-driven development setup for new or existing repositories, with a Specify-ready Dev Container |
-| [Spec Kit session tutor](../.github/skills/spec-kit-guide/SKILL.md) | `1.0.2` | Where you are in a feature, the last observed command, recommended next actions and optional-stage shortcuts |
+| [Spec Kit session tutor](../.github/skills/spec-kit-guide/SKILL.md) | `1.1.0` | Where you are in a feature, the last observed command, recommended next actions and optional-stage shortcuts |
 | [Skill library](../.github/skills/skill-library/SKILL.md) | `2.0.0` | Skill sidecars, version bumps, Spec Kit extension releases, `/speckit-skill-library` installation and context-budget authoring |
 | [Skill library vendoring](../.github/skills/skill-library-vendoring/SKILL.md) | `2.0.0` | Adopting and upgrading the skill-library framework in another repository from release tags, with a lock and a clean hard cut |
 
