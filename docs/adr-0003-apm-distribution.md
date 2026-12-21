@@ -128,7 +128,7 @@ Treat APM as an additional consumer of the existing releases, not a replacement 
    x-skill-library:
      facets: [documentation, architecture]
      related:
-       - id: github-issues-and-pull-requests
+       - id: github-issues
          reason: Publish or track an ADR as a GitHub issue.
    ```
 

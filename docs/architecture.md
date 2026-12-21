@@ -28,7 +28,7 @@ packaged inside the skill's extension. **Facets** are search tags. The
 graph LR
     adr([docs-adr])
     privacy([repository-privacy])
-    issues([github-issues-and-pull-requests])
+    issues([github-issues])
     md[markdown.instructions.md]
     mermaid[markdown.mermaid.instructions.md]
 
@@ -187,7 +187,7 @@ sequenceDiagram
     Chat->>Cmd: run install docs-adr
     Cmd->>Catalog: fetch catalog.json
     Cmd->>Cmd: resolve required closure<br/>exact sidecar and catalog versions
-    Cmd->>User: offer related github-issues-and-pull-requests
+    Cmd->>User: offer related github-issues
     User->>Cmd: accept or decline
     loop each skill in dependency order
         Cmd->>Specify: specify extension add (skill id)

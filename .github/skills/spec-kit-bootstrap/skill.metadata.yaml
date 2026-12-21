@@ -2,7 +2,7 @@
 version: 2.0.0
 facets: [spec-kit]
 related:
-  - id: github-issues-and-pull-requests
+  - id: github-issues
     reason: Select the delivery profile before opting into planning checkpoints.
   - id: containers-devcontainer
     reason: Linked from SKILL.md.

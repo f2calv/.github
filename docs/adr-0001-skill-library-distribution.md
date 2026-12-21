@@ -209,7 +209,7 @@ route above). Then:
 1. Confirm the catalog resolves: `https://f2calv.github.io/.github/catalog.json`.
 2. In a fresh demo repository, follow [Versioned Skills for Spec Kit](spec-kit.md).
 3. Run `/speckit-skill-library install docs-adr` in Copilot Chat: expect `repository-privacy` as
-   required and an offer of `github-issues-and-pull-requests`. Then `load docs-adr`, ask a question
+   required and an offer of `github-issues`. Then `load docs-adr`, ask a question
    using it, and tick the Windows box.
 
 **Known gaps.** The repository's Pester fixtures use `chmod` and shebang fake commands, so run the

@@ -15,7 +15,7 @@ required:
   - id: repository-privacy
     version: 1.0.0
 related:
-  - id: github-issues-and-pull-requests
+  - id: github-issues
     reason: Publish or track an ADR as a GitHub issue.
 externalFiles:
   - .github/instructions/markdown.instructions.md

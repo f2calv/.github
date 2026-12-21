@@ -105,7 +105,7 @@ In Copilot Chat:
 ```
 
 **Expected.** `install` plans `repository-privacy` before `docs-adr`, offers
-`github-issues-and-pull-requests` with its reason and installs only what you accept. It reports the
+`github-issues` with its reason and installs only what you accept. It reports the
 guidance copied into `.github/`: show `.github/skills/docs-adr/` and the per-file SHA-256 records in
 `.specify/extensions/.skill-library.json`. `load` lists `SKILL.md` first. Finish by asking a
 question that uses the loaded skill, then start a new chat and ask an ADR question without `load`

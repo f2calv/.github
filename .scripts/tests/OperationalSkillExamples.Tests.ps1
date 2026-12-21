@@ -27,7 +27,7 @@ Describe 'Completed submission examples' -Tag 'Unit' {
         $formJson = & yq -o=json '.' (Join-Path $repositoryRoot ".github/ISSUE_TEMPLATE/$Form")
         $LASTEXITCODE | Should -Be 0
         $form = ($formJson -join "`n") | ConvertFrom-Json
-        $draft = Get-Content -LiteralPath (Join-Path $skillsRoot "github-issues-and-pull-requests/examples/$DraftFile") -Raw
+        $draft = Get-Content -LiteralPath (Join-Path $skillsRoot "github-issues/examples/$DraftFile") -Raw
         $draft.StartsWith("# $($form.title)") | Should -BeTrue
         $headings = @([regex]::Matches($draft, '(?m)^### (.+)\r?$') | ForEach-Object { $_.Groups[1].Value.TrimEnd("`r") })
         $labels = @($form.body | Where-Object type -ne 'markdown' | ForEach-Object { $_.attributes.label })
@@ -62,7 +62,7 @@ Describe 'Completed submission examples' -Tag 'Unit' {
 
     It 'retains the PR template headings and checklist statements without inventing a related issue' {
         $template = Get-Content -LiteralPath (Join-Path $repositoryRoot '.github/pull_request_template.md') -Raw
-        $draft = Get-Content -LiteralPath (Join-Path $skillsRoot 'github-issues-and-pull-requests/examples/pull-request.md') -Raw
+        $draft = Get-Content -LiteralPath (Join-Path $skillsRoot 'github-pull-requests/examples/pull-request.md') -Raw
         $pattern = '(?m)^## (.+)\r?$'
         @([regex]::Matches($draft, $pattern) | ForEach-Object { $_.Groups[1].Value.TrimEnd("`r") }) |
             Should -Be @([regex]::Matches($template, $pattern) | ForEach-Object { $_.Groups[1].Value.TrimEnd("`r") })

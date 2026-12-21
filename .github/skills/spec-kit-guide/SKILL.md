@@ -32,7 +32,7 @@ Invoke `/spec-kit-guide`, optionally naming a feature or asking which stages can
 
 ## Choose The Next Action
 
-Use the [delivery profiles](../github-issues-and-pull-requests/references/issue-contract.md#choose-the-route)
+Use the [delivery profiles](../github-issues/references/issue-contract.md#choose-the-route)
 even outside IssueOps. Spec Kit coordinates the work; it does not replace shared engineering skills.
 Before recommending a phase, check the [reviewed checkpoint](../../instructions/spec-kit.instructions.md)
 for the preceding phase. Group routine next actions within granted permissions, not unresolved decisions.

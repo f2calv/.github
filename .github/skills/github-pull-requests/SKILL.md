@@ -1,12 +1,12 @@
 ---
-name: github-issues-and-pull-requests
-description: 'Audit, tidy and categorize GitHub backlogs, validate issue forms, preview approved migrations and report coverage. Use when creating or updating issues, reviewing or merging pull requests, writing PR descriptions from the full diff, folding Dependabot updates or checking code scanning and SonarQube gates.'
-argument-hint: 'mode={issue|pr-create|pr-update|pr-merge} [repository=owner/name]'
+name: github-pull-requests
+description: 'Use when creating, updating, reviewing or merging GitHub pull requests, writing PR descriptions from the full branch diff, folding Dependabot updates or checking code scanning and SonarQube gates.'
+argument-hint: 'mode={create|update|review|merge} [repository=owner/name]'
 ---
 
-# GitHub Issues and Pull Requests
+# GitHub Pull Requests
 
-Run the issue and pull-request lifecycle consistently. The always-on GitHub instructions own branch
+The always-on GitHub instructions own branch
 naming, the local-review default, cross-visibility linking and release tags; the workflow
 instructions own commit, push and merge-method switches. This skill does not grant extra Git or
 GitHub permission.
@@ -18,38 +18,15 @@ GitHub permission.
 - For a public repository, apply the `repository-privacy` skill before publishing any title, body,
   label, comment or review.
 
-## Issues
-
-For backlog reviews start with the [compact audit and migration workflow](references/backlog-audit.md)
-before reading individual bodies. Follow the [PowerShell preflight](../skill-library/references/powershell-runtime.md)
-before running scripts.
-
-1. Follow the [issue contract](./references/issue-contract.md) for intake, triage, delivery
-   route, readiness and completion. A submitted form does not authorize agent execution.
-2. Use the [templates](#templates) and verify the published result, not just the request.
-
 ## Templates
 
-See the [completed submission guide](./examples/completed-submissions.md),
-[bug draft](./examples/bug-report.md), [task draft](./examples/task.md) and
-[PR draft](./examples/pull-request.md) for form-aligned
-examples with explicit evidence and unchecked publication gates. They are not real submissions.
+Resolve the local Markdown template first, otherwise use the public account-level `.github`
+template. Fill it explicitly for CLI and API submissions. Keep every `##` section in order
+and tick only true checklist items. Put validation, compatibility notes and Dependabot
+folding under the template's sections rather than adding parallel headings.
 
-- Keep generic issue forms and the pull request template in the public account-level `.github`
-  repository so repositories inherit one contribution workflow.
-- Use YAML issue forms for intake. Pull request templates
-  remain Markdown because GitHub does not support YAML pull request forms.
-- A repository-local `ISSUE_TEMPLATE` configuration suppresses inherited templates. Keep local
-  templates only for repository-specific fields; never copy the central templates.
-- Creating an issue or pull request through `gh` or the API bypasses the web forms, so fill the
-  template yourself. Resolve the effective template, a repository-local one first and then the
-  account-level `.github` one.
-  - Issues: use the matching form's `title` prefix and write one `###` section per field `label`, in
-    form order. Leave an optional field out only when it has nothing to say; answer submission
-    checks truthfully, and skip the issue rather than tick a false one.
-  - Pull requests: keep every `##` section of `pull_request_template.md` in order and tick only the
-    checklist items that are true. Put validation, compatibility notes and Dependabot folding under
-    the template's sections rather than adding parallel headings.
+See the [submission guide](examples/completed-submission.md) and synthetic
+[PR draft](examples/pull-request.md) for evidence and unchecked publication gates.
 
 ## Create a Pull Request
 
@@ -122,7 +99,5 @@ current head, folded or closed Dependabot pull requests, and any check still pen
 
 - `gh` and GitHub API commands, including which refs code scanning and checks report against.
 - Ruleset behaviours that block merges, such as required review threads and up-to-date branches.
-- Issue types, labels and description conventions.
-- Form inheritance, Markdown rendering, issue pagination, review signals and guarded updates.
-- Keep example headings and checklist wording aligned with the effective forms; never promote
+- Keep example headings and checklist wording aligned with the effective PR template; never promote
   synthetic evidence or unchecked submission requirements into claims about a real issue or PR.

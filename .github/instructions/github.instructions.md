@@ -5,7 +5,7 @@ applyTo: '**'
 
 # GitHub
 
-The `github-issues-and-pull-requests` skill owns issue and pull-request procedures; the
+Use `github-issues` for issues and `github-pull-requests` for pull requests. The
 `github-repository-baseline` skill owns repository settings, required checks and SonarQube setup.
 
 ## Branch Naming

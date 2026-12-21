@@ -66,7 +66,7 @@ user explicitly asks for parallel sessions.
     already the correct release branch.
   - Fold in-scope Dependabot updates into the repository's release pull request, including major
     updates, subject to the agreed arrival cutoff. Close only updates confirmed incorporated using
-    the [Dependabot refresh procedure](../../github-issues-and-pull-requests/SKILL.md#create-a-pull-request).
+    the [Dependabot refresh procedure](../../github-pull-requests/SKILL.md#create-a-pull-request).
     GitHub Actions majors are usually safe; NuGet and other runtime majors still need the normal
     validation. Keep only documented holds, and any
     major update that fails validation, out of the release. Never close, merge, fold in or modify a

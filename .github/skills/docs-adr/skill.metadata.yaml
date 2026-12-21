@@ -7,7 +7,7 @@ required:
 related:
   - id: docs-architecture-diagrams
     reason: Draw current and proposed architecture views for a decision record.
-  - id: github-issues-and-pull-requests
+  - id: github-issues
     reason: Publish or track an ADR as a GitHub issue.
 externalFiles:
   - .github/instructions/markdown.instructions.md

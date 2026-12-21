@@ -1,6 +1,9 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.1.0
+version: 1.0.0
 facets: [github]
+related:
+  - id: skill-library
+    reason: PowerShell runtime preflight for audit and migration scripts.
 externalFiles:
   - .github/skills/skill-library/references/powershell-runtime.md
   - .github/ISSUE_TEMPLATE/1-bug.yml
@@ -9,8 +12,3 @@ externalFiles:
   - .github/ISSUE_TEMPLATE/4-spike.yml
   - .github/ISSUE_TEMPLATE/5-epic.yml
   - .github/ISSUE_TEMPLATE/6-support.yml
-  - .github/instructions/github.instructions.md
-  - .github/pull_request_template.md
-related:
-  - id: skill-library
-    reason: PowerShell runtime preflight and installation guidance bundled with this skill.

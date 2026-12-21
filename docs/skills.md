@@ -17,7 +17,8 @@ gate rejects a stale or missing row.
 | [Document conversion](../.github/skills/document-conversion/SKILL.md) | `1.0.0` | Local Markdown-to-PDF rendering, embedded-text extraction to Markdown drafts and PDF page previews |
 | [Repository baseline](../.github/skills/github-repository-baseline/SKILL.md) | `2.0.0` | Auditing and reconciling GitHub settings, default-branch rules and analysis requirements |
 | [Repository privacy](../.github/skills/repository-privacy/SKILL.md) | `2.0.0` | Checking public changes for personal data, credentials and private-system details; stripping agent attribution before a push |
-| [Issues and pull requests](../.github/skills/github-issues-and-pull-requests/SKILL.md) | `1.1.0` | Issue quality, pull request descriptions, review findings and merge readiness |
+| [Issues](../.github/skills/github-issues/SKILL.md) | `1.0.0` | Issue forms, triage, backlog audits, migration and delivery readiness |
+| [Pull requests](../.github/skills/github-pull-requests/SKILL.md) | `1.0.0` | Branch-wide descriptions, Dependabot folding, review findings and merge gates |
 | [Archive repository](../.github/skills/github-repository-archive/SKILL.md) | `1.0.2` | Explicitly requested retirement, archiving and optional local cleanup |
 | [Summarize for PR](../.github/skills/repository-pr-summary/SKILL.md) | `1.0.1` | An explicitly requested temporary branch-change summary for review |
 | [Dependabot management](../.github/skills/github-dependabot/SKILL.md) | `1.0.2` | Coverage, grouping and troubleshooting across dependency ecosystems |

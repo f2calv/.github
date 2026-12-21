@@ -2,7 +2,7 @@
 
 This optional local [workflow](../templates/reviewed-sdd/workflow.yml) starts after specification
 and any necessary clarification. It ends before implementation. Direct work needs no workflow.
-Use the [delivery profiles](../../github-issues-and-pull-requests/references/issue-contract.md#choose-the-route)
+Use the [delivery profiles](../../github-issues/references/issue-contract.md#choose-the-route)
 and [checkpoint policy](../../../instructions/spec-kit.instructions.md). Keep the upstream workflow intact.
 
 Use an initialized project, Spec Kit 1.5.1, Git with an up-to-date `origin/HEAD`, and Python
