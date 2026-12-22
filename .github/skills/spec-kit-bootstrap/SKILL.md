@@ -53,7 +53,8 @@ Follow the [initialization and preservation procedure](references/container-and-
 ## 4. Verify and Hand Off
 
 1. Inspect generated files for unresolved placeholders, conflicting instructions, and accidental
-   secrets. Check local links and `git diff --check`; use the repository's existing lint workflow.
+   secrets. Verify [workflow tracking](references/container-and-initialization.md#workflow-tracking),
+   local links and `git diff --check`; use the repository's existing lint workflow.
 2. Open the target in the intended development environment and Copilot harness, reload customization
    discovery if necessary, and verify that the generated Spec Kit commands are available. File
    existence alone does not prove discovery.

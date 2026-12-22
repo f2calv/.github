@@ -84,3 +84,20 @@ Review the generated diff: expect `.specify/` and integration-specific skills or
 application rewrites. Preserve the central-instructions pointer and repository-specific guidance;
 do not copy central skills into the target or let generated context replace existing instructions.
 Keep Spec Kit's required artifact layout rather than moving its files into `docs/`.
+
+### Workflow tracking
+
+After initialization or upgrade, keep workflow definitions, `workflow-registry.json` and
+reviewed feature artifacts in Git. Add `workflows/runs/` to `.specify/.gitignore` if missing.
+Never ignore the whole workflows directory. Preserve local run snapshots, inputs, logs and
+state for inspection and resume. If run files are already tracked, report them for review
+rather than automatically untracking them.
+
+Verify with `git check-ignore -v --no-index` that `.specify/workflows/runs/example/state.json`
+is ignored but `.specify/workflows/speckit/workflow.yml` and the registry are not.
+Check actual tracking separately with `git ls-files`.
+
+TODO: Defer cross-job state transfer until IssueOps needs to resume a run on another runner.
+Use explicit short-lived artifacts rather than Git commits. Review contents for sensitive
+data and verify trusted provenance, repository, revision and workflow before restoring
+run state, feature selection and any pending deliverables.
