@@ -14,7 +14,7 @@ FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS build
 #
 # Python owns pre-commit; Node and Git support hook environments.
 # ------------------------------------------------------------------------------
-FROM python:3.12-slim AS final
+FROM python:3.15-slim AS final
 WORKDIR /src
 COPY --from=build /usr/local/ /usr/local/
 ARG PRE_COMMIT_VERSION=4.6.2

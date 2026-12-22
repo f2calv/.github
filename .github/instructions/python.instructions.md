@@ -102,7 +102,9 @@ applyTo: '**/*.py,**/pyproject.toml,**/uv.lock,**/.python-version,**/requirement
 
 - **Prefer the standard library.** Every dependency is install time, image size and supply-chain surface; add one only when it removes meaningful complexity.
 - **`pyproject.toml` is the single manifest.** Declare runtime dependencies under `[project]` and tooling under `[dependency-groups]` so development-only tools stay out of the production image.
-- **Pin the interpreter** in `.python-version` and in `requires-python`, and target the same version in the linter and type checker so all three agree.
+- **Pin the latest stable CPython minor** (currently 3.15) in `.python-version`. Align
+  `requires-python`, lockfiles, Ruff, mypy, CI, tooling images, Dev Containers and WSL user
+  commands in one change. Verify tool support before advancing; never replace OS Python.
 - **Scope uv's interpreter and cache before invocation.** Even `uv lock` can download managed Python
   selected by `.python-version`. Use owned process-local `UV_PYTHON_INSTALL_DIR` and `UV_CACHE_DIR`;
   when downloads are not approved, set `UV_PYTHON_DOWNLOADS=never`. Preserve the repository's selected

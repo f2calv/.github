@@ -3,7 +3,7 @@
 name = "skill-library-tooling"
 version = "0.0.0"
 description = "Lint, type-check and test tooling for the Python variant of the skill library helper."
-requires-python = ">=3.11"
+requires-python = ">=3.15"
 dependencies = []
 
 [dependency-groups]
@@ -18,7 +18,7 @@ package = false
 
 [tool.ruff]
 line-length = 140
-target-version = "py311"
+target-version = "py315"
 include = [
   ".github/skills/spec-kit-bootstrap/templates/reviewed-sdd/checkpoint.py",
   ".github/skills/spec-kit-bootstrap/scripts/tests/python/*.py",
@@ -49,7 +49,7 @@ ignore = [
 ".github/skills/spec-kit-bootstrap/scripts/tests/python/*.py" = ["D103", "INP001", "S101"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.15"
 strict = true
 files = [
   ".github/skills/spec-kit-bootstrap/templates/reviewed-sdd/checkpoint.py",

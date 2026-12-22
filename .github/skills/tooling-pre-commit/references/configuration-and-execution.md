@@ -146,7 +146,7 @@ files. A `no files to check` result does not validate the requested files; corre
 and rerun.
 
 The script prefers an existing `pre-commit` executable or installed Python module. When neither is
-available it builds and launches `pre-commit-runner:4.6.2`, containing Python 3.12, Node 22, Git,
+available it builds and launches `pre-commit-runner:4.6.2`, containing Python 3.15, Node 22, Git,
 and pre-commit 4.6.2. A named cache volume preserves hook environments between runs.
 For native execution, verify both the pinned pre-commit version and the configured hooks' runtime
 requirements: `zizmor-pre-commit` v1.33.1 requires Python 3.11+, so Ubuntu 22.04's default Python 3.10

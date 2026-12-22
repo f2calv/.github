@@ -2,12 +2,12 @@
 
 Start with an official Python image for scripts and tooling. Match the Python
 minor version to the project's manifest, lock file and CI; the image below
-is a Python 3.12 example, not a fleet-wide pin.
+uses Python 3.15.
 
 ```jsonc
 {
   "name": "Python tooling",
-  "image": "mcr.microsoft.com/devcontainers/python:3-3.12-bookworm",
+  "image": "mcr.microsoft.com/devcontainers/python:3-3.15-trixie",
   "remoteUser": "vscode",
   "customizations": {
     "vscode": {
@@ -37,7 +37,7 @@ layout libraries and fonts. Replace `image` with `"build": {"dockerfile": "Docke
 and put this Dockerfile beside `devcontainer.json`:
 
 ```dockerfile
-FROM mcr.microsoft.com/devcontainers/python:3-3.12-bookworm
+FROM mcr.microsoft.com/devcontainers/python:3-3.15-trixie
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \

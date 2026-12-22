@@ -11,7 +11,7 @@ name: skill-library-tests
 
 services:
   python-tests:
-    image: ghcr.io/astral-sh/uv:python3.11-bookworm-slim
+    image: ghcr.io/astral-sh/uv:python3.15-trixie-slim
     profiles: [test]
     restart: "no"
     working_dir: /repo

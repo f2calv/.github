@@ -5,7 +5,7 @@
   "image": "mcr.microsoft.com/devcontainers/base:trixie",
   "features": {
     "ghcr.io/devcontainers/features/python:1": {
-      "version": "os-provided",
+      "version": "3.15",
       "toolsToInstall": "uv==0.13.4"
     },
     "ghcr.io/devcontainers-extra/features/pre-commit:2": {},

@@ -1,7 +1,7 @@
 # Portable Spec Kit setup
 
 These are alternative installation owners, not consecutive steps. The examples use Specify
-1.5.1 and Python 3.12. Verify the project pin and its `init --help` before adopting them.
+1.5.1 and Python 3.15. Verify the project pin and its `init --help` before adopting them.
 The [helper choice](container-and-initialization.md#choose-a-helper-runtime) is independent
 of both the editor host and the installer.
 
@@ -13,20 +13,20 @@ Git and an isolated package installer. It does not require a host engine socket 
 ```json
 {
   "name": "Spec Kit",
-  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "image": "mcr.microsoft.com/devcontainers/python:3-3.15-trixie",
   "remoteUser": "vscode",
   "postCreateCommand": ["pipx", "install", "specify-cli==1.5.1"]
 }
 ```
 
-For an existing SDK image, reuse its installer. If it needs Python and the distribution
-provides a supported version, add this entry under `features` **instead of** the creation
+For an existing SDK image, reuse its installer. If it needs Python,
+add this entry under `features` **instead of** the creation
 hook. Setting `toolsToInstall` replaces the Feature's default Python development tools.
 
 ```json
 {
   "ghcr.io/devcontainers/features/python:1": {
-    "version": "os-provided",
+    "version": "3.15",
     "toolsToInstall": "specify-cli==1.5.1"
   }
 }
@@ -69,7 +69,7 @@ the development user. Obtain approval for tool downloads, including managed Pyth
 Use a Linux filesystem for new work where practical; do not move an existing checkout silently.
 
 ```bash
-uv tool install --python 3.12 'specify-cli==1.5.1'
+uv tool install --python 3.15 'specify-cli==1.5.1'
 export PATH="$(uv tool dir --bin):$PATH"
 command -v specify
 specify version

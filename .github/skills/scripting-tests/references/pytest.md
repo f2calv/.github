@@ -45,7 +45,7 @@ Without a suitable interpreter on the host, run the same commands in a disposabl
 installing the pinned uv first and keeping the virtual environment outside the mount:
 
 ```bash
-docker run --rm -v "$PWD:/repo" -w /repo -e UV_PROJECT_ENVIRONMENT=/tmp/venv python:3.11-slim \
+docker run --rm -v "$PWD:/repo" -w /repo -e UV_PROJECT_ENVIRONMENT=/tmp/venv python:3.15-slim \
   bash -c 'pip install --quiet uv==<pinned> && uv sync --group test --locked && uv run --no-sync pytest'
 ```
 
