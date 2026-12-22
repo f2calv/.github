@@ -77,6 +77,10 @@ $approved = Read-Host 'Previously approved preview digest'
 ./Test-GitHubIssues.ps1 -Repository owner/example -IssueNumber 12,15 -FailOnError
 ```
 
+In a noninteractive shell, supply the independently approved digest instead of using
+`Read-Host`. After `-WhatIf`, add `-Confirm:$false` to the approved apply command to avoid
+an interactive prompt per issue. This never replaces digest approval.
+
 Only title, body and a supported form type can change. No labels, state, parents, milestones,
 assignments or comments are written. Existing repository automation may react to edits; check
 that before applying. The full batch must validate first. Each confirmed edit is re-read
