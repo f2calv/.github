@@ -59,7 +59,7 @@ services:
   pester-tests:
     #No stable PowerShell 7.6 image tag is available; install its stable package in this test service.
     #Ubuntu publishes no major-only tag; retain the supported LTS release.
-    image: ubuntu:24.04
+    image: ubuntu:26.04
     profiles: [test]
     restart: "no"
     working_dir: /repo
