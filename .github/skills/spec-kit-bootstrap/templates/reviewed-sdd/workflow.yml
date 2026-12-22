@@ -22,9 +22,19 @@ inputs:
   integration:
     type: string
     default: auto
+  spec_verdict:
+    type: string
+    default: ""
+  plan_verdict:
+    type: string
+    default: ""
+  tasks_verdict:
+    type: string
+    default: ""
 steps:
   - id: review-spec
     type: gate
+    verdict_input: spec_verdict
     message: Review and stage only the agreed specification and quality checklist. Confirm shared skills, privacy, formatting and permission for this local commit.
     options: [approve, reject]
     on_reject: abort
@@ -43,6 +53,7 @@ steps:
       args: "Use applicable shared skills for the selected feature. Profile: {{ inputs.profile }}. Keep Lite concise. Do not commit or push."
   - id: review-plan
     type: gate
+    verdict_input: plan_verdict
     message: Resolve design and checklist findings. Review and stage only approved design artifacts. Confirm privacy, formatting and permission for this local commit.
     options: [approve, reject]
     on_reject: abort
@@ -70,6 +81,7 @@ steps:
           args: "Use applicable shared skills. Report blockers without changing files."
   - id: review-tasks
     type: gate
+    verdict_input: tasks_verdict
     message: Resolve blockers and review task coverage. Stage only reviewed tasks and consistency fixes. Confirm privacy, formatting and permission for this local commit. Stop before coding.
     options: [approve, reject]
     on_reject: abort

@@ -12,7 +12,8 @@ If declined, leave the changes intact. A phase command alone never authorizes a 
 
 - **Specify and clarify:** group the agreed specification and built-in quality checklist,
   not individual answers or interim drafts.
-- **Plan:** group the plan, research, data model, contracts and quickstart.
+- **Plan:** group the plan, research, data model, contracts and quickstart. Reviewed
+  `contracts/*.openapi.yaml` files may accompany Markdown here and in task corrections.
 - **Checklist review:** group custom checklists with resulting refinements. Preserve reviewer
   decisions; committing a checklist does not signify approval.
 - **Tasks and analyze:** group the task breakdown and consistency corrections before coding.

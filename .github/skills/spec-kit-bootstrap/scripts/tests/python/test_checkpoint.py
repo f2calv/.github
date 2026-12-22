@@ -52,6 +52,45 @@ def test_commits_each_review_once(repo: Path) -> None:
         assert git(repo, "rev-parse", "HEAD") == head
 
 
+@pytest.mark.parametrize("phase", ["plan", "tasks"])
+def test_commits_reviewed_openapi_with_design(repo: Path, phase: str) -> None:
+    contract = f"{FEATURE}/contracts/example.openapi.yaml"
+    (repo / contract).parent.mkdir()
+    (repo / contract).write_text("openapi: 3.1.0\n", encoding="utf-8")
+    (repo / FEATURE / f"{phase}.md").write_text("Reviewed\n", encoding="utf-8")
+    git(repo, "add", FEATURE)
+
+    result = checkpoint(repo, phase)
+
+    assert result.returncode == 0, result.stderr
+    assert contract in git(repo, "ls-tree", "-r", "--name-only", "HEAD").splitlines()
+
+
+@pytest.mark.parametrize(
+    ("phase", "path"),
+    [
+        ("spec", "contracts/example.openapi.yaml"),
+        ("plan", "contracts/example.yaml"),
+        ("tasks", "contracts/nested/example.openapi.yaml"),
+        ("plan", "example.openapi.yaml"),
+    ],
+)
+def test_rejects_yaml_outside_reviewed_contract_scope(repo: Path, phase: str, path: str) -> None:
+    target = repo / FEATURE / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text("openapi: 3.1.0\n", encoding="utf-8")
+    (repo / FEATURE / f"{phase}.md").write_text("Reviewed\n", encoding="utf-8")
+    git(repo, "add", FEATURE)
+    before = git(repo, "write-tree")
+
+    result = checkpoint(repo, phase)
+
+    assert result.returncode == 1
+    assert "Unrelated staged change" in result.stderr
+    assert git(repo, "write-tree") == before
+    assert git(repo, "rev-list", "--all") == ""
+
+
 @pytest.mark.parametrize("case", ["other", "selection", "branch", "default", "unstaged", "missing"])
 def test_refusal_preserves_index(repo: Path, monkeypatch: pytest.MonkeyPatch, case: str) -> None:
     if case == "other":

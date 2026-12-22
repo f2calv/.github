@@ -52,7 +52,8 @@ def main() -> None:
     for name in filter(None, paths):
         relative = name.removeprefix(feature + "/")
         nested = relative.startswith("checklists/") or (phase != "spec" and relative.startswith("contracts/"))
-        if relative == name or not (relative in allowed or (nested and name.endswith(".md"))):
+        openapi = phase in {"plan", "tasks"} and re.fullmatch(r"contracts/[^/]+\.openapi\.yaml", relative)
+        if relative == name or not (relative in allowed or (nested and name.endswith(".md")) or openapi):
             sys.exit("Unrelated staged change. Review the index before retrying.")
         if not Path(name).is_file() or Path(name).is_symlink():
             sys.exit("Only regular planning documents may be committed.")
