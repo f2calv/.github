@@ -76,6 +76,34 @@ only for material decisions. Resume from verified artifacts and run state, not a
 For comparisons, separate planning, acceptance and release. Record operator interventions,
 rework, elapsed time and available usage; distinguish idle time and missing measurements.
 
+## Implementation checkpoints
+
+For SDD Lite and Full, reconcile affected issues and sub-issues after each validated
+implementation phase commit, not after every task or only at the end. With publication
+authority, re-read the issue, compare each acceptance criterion with committed evidence
+and update only proven boxes in the acceptance section. Preserve submission checks and
+unrelated edits. Leave partial, skipped or unverified items unchecked; correct stale claims.
+Without authority, report proposed changes locally. Verify published changes by readback.
+
+Update the same trusted status comment with per-criterion evidence and any prerequisites
+satisfied locally. Identify unpushed revisions as local; replace them with links when available.
+Mark fully evidenced work ready for review, not delivered. Treat native blockers as prerequisites
+for starting implementation. At each checkpoint and convergence:
+
+1. Compare current blockers and previously cleared pairs with the approved delivery scope,
+   branch history and verification evidence. A checkbox, shared epic or commit alone is not proof.
+2. With relationship-edit authority, record each satisfied prerequisite and dependent issue
+   number, revision and checks in the trusted progress comment **before** removing that exact
+   blocker. Only clear verified same-delivery prerequisites available on the same branch.
+   Preserve unrelated, cross-delivery and unresolved blockers, parent links and board status.
+3. If a prerequisite regresses or its evidence no longer applies, restore the recorded blocker
+   and correct the evidence. Re-read relationships after each change, report remaining blockers
+   and reconcile partial updates before retrying. Never infer delivery or closure from readiness.
+
+Reconcile the full delivery at convergence, including parent criteria.
+Use closing references in the reviewed PR only for fully satisfied implementation issues;
+reference pending issues without closing them. Verify closure and remaining blockers after merge.
+
 ## Definition of Done
 
 For implementation, link evidence for each acceptance criterion, authorized checks and required

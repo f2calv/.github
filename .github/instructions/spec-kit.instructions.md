@@ -18,8 +18,9 @@ If declined, leave the changes intact. A phase command alone never authorizes a 
   decisions; committing a checklist does not signify approval.
 - **Tasks and analyze:** group the task breakdown and consistency corrections before coding.
 - **Implement:** commit task progress with the corresponding code and tests in the same
-  repository. Keep cross-repository checkpoints separate.
-- **Converge:** commit any remaining reconciliation with the delivered behaviour and evidence.
+  repository. Keep cross-repository checkpoints separate. After each validated phase commit,
+  follow the [issue reconciliation checkpoints](../skills/github-issues/references/issue-contract.md#implementation-checkpoints).
+- **Converge:** reconcile all affected issues and commit any remaining corrections to behaviour and evidence.
 
 Skip unchanged or omitted stages. If several stages already accumulated, offer one accurate
 baseline rather than reconstructing history. Checkpoint a reviewed constitution change separately.

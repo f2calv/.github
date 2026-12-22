@@ -43,4 +43,7 @@ with the run ID, recheck branch, selection, index and permissions, then use
 under an earlier approval. Re-review instead.
 
 After task review, hand off implementation, code-linked progress commits and convergence
-under separate authorization. No release, deployment or IssueOps trigger is part of this workflow.
+under separate authorization. Follow the [issue reconciliation checkpoints](../../github-issues/references/issue-contract.md#implementation-checkpoints)
+after each validated phase commit and at convergence, including clearing verified blockers
+and restoring regressed prerequisites. The planning workflow itself does not edit issues,
+dispatch IssueOps, release or deploy.
