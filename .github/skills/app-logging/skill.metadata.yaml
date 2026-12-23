@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
+version: 1.0.0
+facets: [observability]
+related:
+  - id: dotnet-apphost
+    reason: Register .NET logging, telemetry and request middleware in the correct order.
+  - id: dotnet-webapi
+    reason: Keep .NET request summaries and exception handling at the host boundary.
+  - id: dotnet-performance
+    reason: Tune measured .NET logging hot paths.
+externalFiles:
+  - .github/instructions/dotnet.configuration.instructions.md
+  - .github/instructions/dotnet.csharp.instructions.md
+  - .github/instructions/python.instructions.md
+  - .github/instructions/rust.instructions.md
+  - .github/instructions/workflow.instructions.md

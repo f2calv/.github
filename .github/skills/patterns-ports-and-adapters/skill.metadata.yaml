@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
-version: 1.0.7
-facets: [architecture, integration, hexagonal, dotnet]
+version: 1.1.0
+facets: [architecture, integration, hexagonal]
 related:
   - id: patterns-modular-monolith
     reason: Include module and runtime-role composition when applying integration boundaries in a modular monolith.
@@ -16,4 +16,6 @@ related:
     reason: Linked from SKILL.md.
 externalFiles:
   - .github/instructions/dotnet.csharp.instructions.md
+  - .github/instructions/python.instructions.md
+  - .github/instructions/rust.instructions.md
   - .github/instructions/workflow.instructions.md

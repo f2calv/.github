@@ -23,7 +23,7 @@ Minimal APIs instead; do not apply the controller conversion workflow or MVC-onl
 - [REST Client skill](../tooling-rest-client/SKILL.md) owns request-file layout and secret handling.
 - [gRPC skill](../dotnet-grpc/SKILL.md) owns RPC contracts, HTTP/2 transport and stream recovery;
   HTTP result and OpenAPI conventions here do not apply to gRPC services.
-- [Logging skill](../dotnet-logging/SKILL.md) owns request summaries, level policy and the
+- [Logging skill](../app-logging/SKILL.md) owns request summaries, level policy and the
   exception-event contract; controllers add no request or outcome logging.
 
 These repository-owned authorities take precedence over conflicting generic/plugin defaults.

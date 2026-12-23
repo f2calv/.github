@@ -1,8 +1,9 @@
 # A Document Lookup Port With Honest Substitution
 
 A synthetic application needs a bounded document lookup. One adapter calls HTTP; another is a fake
-used by application tests. This example illustrates an outbound port, not a universal storage
-framework or a compiled fixture.
+used by application tests. This .NET example illustrates an outbound port, not a universal storage
+framework or a compiled fixture. Apply the same contract cases using the
+[language mappings](../references/languages.md) in Python and Rust.
 
 ## Application-Owned Contract
 

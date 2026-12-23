@@ -1,6 +1,6 @@
 ---
 name: patterns-ports-and-adapters
-description: 'Design, implement, audit or troubleshoot ports-and-adapters and hexagonal architecture: application-owned contracts, dependency inversion, inbound/outbound adapters, provider substitution, anti-corruption mapping and shared contract tests. Use for external-system boundaries and replaceable integrations, not mandatory project splitting or one interface per class.'
+description: 'Design, implement, audit or troubleshoot ports-and-adapters and hexagonal architecture across .NET, Python and Rust: application-owned contracts, dependency inversion, provider substitution, anti-corruption mapping and shared contract tests. Use for real external-system boundaries, not mandatory project splitting or one interface per class.'
 argument-hint: '[design|apply|audit] [capability or adapter boundary]'
 ---
 
@@ -12,19 +12,17 @@ in its adapter. Use the boundary where it buys actual substitution, isolation or
 ## Scope and Resources
 
 - Load [boundary contracts](./references/boundary-contracts.md) for ownership and semantic design,
-  and the [provider substitution example](./examples/provider-substitution.md) for a concrete port,
-  dependency graph and shared behavioral tests.
-- [Modular monolith](../patterns-modular-monolith/SKILL.md) owns module/role composition and layered project
-  boundaries. This skill owns the behavior across an integration seam; it does not require a
-  monolith, multiple projects, physical tiers or a microservice deployment.
-- Use [DI](../dotnet-dependency-injection/SKILL.md) for provider selection,
-  [HTTP integrations](../dotnet-http-integrations/SKILL.md) for transport,
-  [EF Core](../dotnet-efcore/SKILL.md) and [Redis](../dotnet-redis/SKILL.md) for data semantics,
-   and [ADR authoring](../docs-adr/SKILL.md) when the requested decision needs a durable record.
-- Follow [C# instructions](../../instructions/dotnet.csharp.instructions.md) for interface and error
-  conventions. The official
-  [architecture guidance](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures)
-  explains inward dependencies and infrastructure independence; its project layout is not mandatory.
+  [language mappings](./references/languages.md) for .NET, Python or Rust, and the
+  [.NET provider substitution example](./examples/provider-substitution.md) for a concrete port
+  and shared behavioral cases. Apply the same cases across languages, not identical syntax.
+- This skill owns integration-seam behavior; it does not require a modular monolith, multiple
+  projects, physical tiers or a microservice deployment. Use
+  [ADR authoring](../docs-adr/SKILL.md) when the decision needs a durable record.
+- For .NET, [modular monolith](../patterns-modular-monolith/SKILL.md) owns module/role composition,
+  [DI](../dotnet-dependency-injection/SKILL.md) owns provider selection,
+  [HTTP integrations](../dotnet-http-integrations/SKILL.md) owns transport, and
+  [EF Core](../dotnet-efcore/SKILL.md) and [Redis](../dotnet-redis/SKILL.md) own data mechanics.
+  Select the equivalent existing authorities for other runtimes where available.
 
 ## Workflow
 
@@ -35,18 +33,18 @@ in its adapter. Use the boundary where it buys actual substitution, isolation or
    Do not turn every class into an interface or invent a generic plugin/repository framework.
 3. Name the application capability and its owner. Separate inbound adapters (HTTP/CLI/messages
    invoking use cases) from outbound ports (capabilities the use case needs). Inspect actual
-   compile-time references and public signatures, not architectural folder names.
+   imports, dependencies and public signatures, not architectural folder names.
 4. Define input/output, authority, validation, authorization context, cancellation, failure categories,
    idempotency and consistency before choosing adapter APIs. Ask about material behavioral tradeoffs.
-5. Reuse existing contracts/helpers when their semantics fit. Keep application DTOs independent of
-   SDK/EF/transport types; map provider models and recognized errors at the adapter boundary.
+5. Reuse existing contracts/helpers when their semantics fit. Keep application models independent
+   of SDK, ORM and transport types; map provider models and recognized errors at the boundary.
 6. Compare provider capabilities honestly using the reference. Reject unsupported operations
    explicitly or expose deliberate capabilities; do not emulate success or reduce every provider to
    an unusable lowest-common-denominator interface.
 7. Wire concrete adapters only at the composition root using existing selection/lifetime mechanisms.
    Keep domain/application code free of service-locator calls, SDK construction and provider switches.
 8. Update every affected consumer, mapper, configuration path, test fake and contract document.
-   Avoid unrelated restructuring; a narrow seam inside one assembly can be enough.
+   Avoid unrelated restructuring; a narrow seam inside one module or assembly can be enough.
 
 ## Validation and Reporting
 
@@ -70,4 +68,5 @@ when using this skill; the triggers below include newly learned topics, not only
   extend the provider example and shared cases when a new capability warrants reusable guidance.
 - Revisit contracts when provider capabilities, SDK errors or consistency guarantees change.
 - Keep fakes/shared tests aligned with real semantics, including absence, cancellation and conflicts.
-- Preserve the scope split: module layout in the modular-monolith owner, transport and persistence in their skills.
+- Recheck language mappings and test idioms when the supported runtimes or their type systems change.
+- Preserve the scope split: module layout, transport and persistence stay with their owning skills.

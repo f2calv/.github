@@ -5,6 +5,8 @@ applyTo: '**/*.rs,**/Cargo.toml,**/Cargo.lock'
 
 # Rust
 
+For provider boundaries and substitution, use the `patterns-ports-and-adapters` skill.
+
 ## Style (enforced by `rustfmt` and `clippy`)
 
 - **`cargo fmt` is authoritative.** Never hand-format Rust source; run `cargo fmt --all` before committing. CI fails on `cargo fmt --all --check`.
@@ -31,12 +33,13 @@ applyTo: '**/*.rs,**/Cargo.toml,**/Cargo.lock'
 
 ## Logging & Instrumentation
 
+- Use the `app-logging` skill for operational level policy, request summaries and pipeline audits.
 - **`tracing` is the logging framework**, not `log` or `println!`. It is the Rust analogue of Serilog in the sibling .NET repository.
-- **Structured fields, not interpolated strings.** Write `info!(user_id = %id, count = items.len(), "processed batch")` - never `info!("processed {} items for {}", items.len(), id)`. Fields are queryable in Loki/Elasticsearch; interpolated text is not.
+- **Structured fields, not interpolated strings.** Write `info!(count = items.len(), "processed batch")`, not `info!("processed {} items", items.len())`. Fields are queryable in Loki/Elasticsearch; interpolated text is not.
 - **Field names are `snake_case`** and match the sibling repositories' field names where the concept is shared (`git_repository`, `interval_seconds`, `process_architecture`).
 - **Sigils**: `%value` for `Display`, `?value` for `Debug`, bare for primitives. Do not `format!` a value just to log it.
 - **The message is a constant.** Keep the human-readable part of a `tracing` macro a static string so events group correctly; put every varying part in a field.
-- **`#[instrument]` on meaningful units of work** (request handlers, long-running tasks) - not on trivial getters, where the span overhead outweighs the value.
+- **`#[instrument]` on meaningful units of work** (request handlers, long-running tasks) - not on trivial getters, where the span overhead outweighs the value. It records arguments by default; skip sensitive values and review span fields before exporting.
 - **Subscriber setup lives in one place** (`telemetry.rs`) and is installed exactly once from `main`. Application code never touches `tracing_subscriber`.
 - **Verbosity via `RUST_LOG`**, parsed with `EnvFilter`, defaulting to `info`.
 

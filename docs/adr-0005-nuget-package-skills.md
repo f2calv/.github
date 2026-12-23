@@ -48,7 +48,7 @@ repository:
 | [dotnet-redis](../.github/skills/dotnet-redis/SKILL.md) | Cache-aside through `CasCap.Common.Caching` |
 | [dotnet-cron-scheduling](../.github/skills/dotnet-cron-scheduling/SKILL.md) | `CoalescingScheduleRunner` in `CasCap.Common.Services` |
 | [dotnet-exceptions](../.github/skills/dotnet-exceptions/SKILL.md) | The shared domain exception base, namespace `CasCap.Common.Exceptions`, in `CasCap.Common.Extensions` |
-| [dotnet-logging](../.github/skills/dotnet-logging/SKILL.md) | Request-logging and default helpers in `CasCap.Common.Hosting.AspNetCore` |
+| [app-logging](../.github/skills/app-logging/SKILL.md) | Request-logging and default helpers in `CasCap.Common.Hosting.AspNetCore` |
 
 Each of these mixes general .NET guidance with package-specific API detail.
 

@@ -7,7 +7,7 @@ applyTo: '**/*.cs'
 
 Scoped companions carry the rest: configuration types in `dotnet.configuration`, controllers and
 DTOs in `dotnet.webapi`, tests in `dotnet.testing`. Skills own deeper procedures: `dotnet-apphost`
-for bootstrapping, `dotnet-logging` for operational level policy, request summaries and level
+for bootstrapping, `app-logging` for operational level policy, request summaries and level
 configuration, `dotnet-exceptions` for exception types, `dotnet-background-pipelines` for queued
 work, `dotnet-performance` for measured hot paths and [dotnet-grpc](../skills/dotnet-grpc/SKILL.md)
 for RPC.

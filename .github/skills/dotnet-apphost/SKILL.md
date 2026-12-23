@@ -22,7 +22,7 @@ turning intentional differences into one hidden framework.
   [MCP](../dotnet-mcp/SKILL.md), [CLI](../dotnet-cli/SKILL.md) and
   [background pipelines](../dotnet-background-pipelines/SKILL.md) for protocol and worker details.
   This skill owns their composition into the application host.
-- Use [logging](../dotnet-logging/SKILL.md) for level policy, layers and request summaries;
+- Use [logging](../app-logging/SKILL.md) for level policy, layers and request summaries;
   [EF Core](../dotnet-efcore/SKILL.md) for schema migration correctness and
   [Helm](../kubernetes-helm/SKILL.md) for the external migration Job contract.
 - Start with the [alignment matrix and file roles](./references/apphost-alignment.md).

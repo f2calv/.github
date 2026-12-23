@@ -2,22 +2,23 @@
 
 ## What the Port Belongs To
 
-The application owns the capability it needs. The adapter references that contract and translates
-to its provider. The composition root references both to wire them. A contract may live beside its
-application service or in an existing deliberate contracts assembly; do not create an assembly
-merely to move one interface.
+The application owns the capability it needs. The adapter depends on that contract and translates
+to its provider. The composition root wires both. A contract may live beside its application
+service or in an existing deliberate contract module; do not create a package or assembly merely
+to move one interface.
 
 An inbound adapter invokes an application use case; it should not contain the business decision.
 An outbound adapter implements a needed external capability; it should not decide unrelated
 application policy. Some validation is provider-specific, but domain rules must not disappear when
 the provider is replaced by a fake or another implementation.
 
-Use the [modular monolith boundary example](../../patterns-modular-monolith/examples/layered-module-boundaries.md)
-for project-reference checks. Here also inspect:
+Inspect the runtime's actual imports, dependencies and public types. For .NET project-reference
+checks, use the [modular monolith boundary example](../../patterns-modular-monolith/examples/layered-module-boundaries.md).
+Also inspect:
 
-- SDK/EF types or `IQueryable` leaking through return values, callbacks or exceptions.
+- SDK, ORM or deferred-query types leaking through return values, callbacks or exceptions.
 - Provider status strings reused as business state.
-- `IServiceProvider` or reflection moving selection back into application code.
+- Service locators or reflection moving selection back into application code.
 - Generic CRUD ports that hide transaction/concurrency semantics the use case actually requires.
 
 ## Design for Real Semantics
@@ -50,7 +51,7 @@ Use capability-specific contracts when only some providers support an operation 
 need it. Alternatively reject unsupported selection/operations explicitly at the boundary. Do not
 return empty output or pretend work completed because a provider lacks the feature.
 
-Composition-time provider selection belongs to DI. Per-request selection still needs an explicit
+Composition-time provider selection belongs to the composition root. Per-request selection needs an explicit
 trusted selection contract, isolated lifetime and authorization; never let an untrusted string
 select arbitrary endpoints, types or credentials.
 

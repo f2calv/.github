@@ -5,6 +5,8 @@ applyTo: '**/*.py,**/pyproject.toml,**/uv.lock,**/.python-version,**/requirement
 
 # Python
 
+For provider boundaries and substitution, use the `patterns-ports-and-adapters` skill.
+
 ## Style (enforced by `ruff` and `mypy`)
 
 - **`ruff format` is authoritative.** Never hand-format Python source; run `ruff format .` before committing. CI fails on `ruff format --check .`.
@@ -38,13 +40,15 @@ applyTo: '**/*.py,**/pyproject.toml,**/uv.lock,**/.python-version,**/requirement
 
 ## Logging
 
+- Use the `app-logging` skill for operational level policy, request summaries and pipeline audits.
 - **The standard library `logging` module is the logging framework.** Never use `print` for application diagnostics.
 - **One logger per module**: `logger = logging.getLogger(__name__)` at module scope. Application code never configures handlers.
 - **Structured fields, not interpolated strings.** Pass varying values through `extra=`, keeping the message itself a constant so events group correctly. Never build a message with an f-string or `%` formatting.
 - **Field names are `snake_case`** and match sibling repositories' names where the concept is shared (`git_repository`, `interval_seconds`, `process_architecture`).
 - **Field names must avoid the reserved `LogRecord` attributes** (`message`, `args`, `name`, `module`, `levelname` and friends). `logging` refuses to overwrite them, and the failure is a confusing runtime error rather than a type error.
 - **Handler setup lives in one place** (`telemetry.py`) and is installed exactly once from the entry point.
-- **Use `logger.exception(...)`** inside an `except` block so the traceback is captured; `logger.error(...)` discards it.
+- **Use `logger.exception(...)`** at the handling boundary inside an `except` block when a traceback
+  is needed. Do not log and rethrow an exception unchanged; let the handling boundary log it once.
 - **Verbosity via a `LOG_LEVEL` environment variable**, defaulting to `info`.
 - **Never log secrets or personal data**: tokens, authorisation headers, connection strings, signed URLs, full local paths and personally identifying values must never reach a sink.
 
