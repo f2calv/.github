@@ -18,6 +18,8 @@ first kind of hit is decisive; the second needs judgement.
 
 - **High-confidence hits are blocking.** This includes values seeded from local configuration and
   machine-specific user-profile paths detected without a seed.
+- Known generic container accounts are excluded only in YAML `mountPath` values; host paths and
+  other usernames remain detectable. Explicit private terms still take precedence.
 - **Heuristic hits need review.** A mandated placeholder such as a documentation IP address or an
   example phone number will match the shape while being entirely correct. Confirm it is a placeholder
   rather than silencing the rule.

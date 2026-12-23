@@ -362,10 +362,18 @@ function Invoke-PiiScan {
         function Get-Matches {
             param([string]$Content)
             $results = @()
+            $containerMount = [regex]::Match(
+                $Content,
+                '(?i)^\s*#?\s*(?:-\s*)?mountPath:\s*["'']?(?<path>/home/(?:argocd|ubuntu))(?:/|["''\s#]|$)'
+            )
             foreach ($name in $matchers.Keys) {
                 foreach ($m in $matchers[$name].Matches($Content)) {
                     $val = $m.Value
                     if (-not $explicitTerms.Contains($val) -and (Test-Allowlisted $val)) { continue }
+                    if ($name -eq 'UserPath' -and -not $explicitTerms.Contains($val) -and
+                        $containerMount.Success -and $m.Index -eq $containerMount.Groups['path'].Index) {
+                        continue
+                    }
                     $confidence = if ($name -like 'Seed:*') {
                         'seed'
                     }

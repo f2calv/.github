@@ -191,6 +191,36 @@ Describe 'Invoke-PiiScan' -Tag 'Unit' {
         @($Result.Findings).Count | Should -Be 0
     }
 
+    It 'Allows standard container accounts only in mountPath values' {
+        $RepositoryPath = Join-Path $TestDrive 'container-mount-paths'
+        Initialize-TestRepository -Path $RepositoryPath
+        $Content = @(
+            'mountPath: /home/ubuntu/data'
+            '# - mountPath: /home/argocd/plugins'
+            'hostPath: /home/ubuntu/data'
+            'mountPath: /home/sample-user/data'
+        ) -join "`n"
+        Add-TestTrackedFile -RepositoryPath $RepositoryPath -Content $Content
+
+        $Result = Invoke-PiiScan -RepoRoot $RepositoryPath -SeedFile @()
+
+        $Result.HighConfidenceHits | Should -Be 2
+        @($Result.Findings | ForEach-Object Value) | Should -Contain '/home/ubuntu'
+        @($Result.Findings | ForEach-Object Value) | Should -Contain '/home/sample-user'
+    }
+
+    It 'Blocks an explicitly private container mount path' {
+        $RepositoryPath = Join-Path $TestDrive 'private-container-mount'
+        Initialize-TestRepository -Path $RepositoryPath
+        Add-TestTrackedFile -RepositoryPath $RepositoryPath -Content 'mountPath: /home/ubuntu/data'
+
+        $Result = Invoke-PiiScan -RepoRoot $RepositoryPath -SeedFile @() -PrivateTerm @('/home/ubuntu')
+
+        $Result.HighConfidenceHits | Should -BeGreaterThan 0
+        @($Result.Findings | Where-Object Confidence -eq 'seed' | ForEach-Object Value) |
+            Should -Contain '/home/ubuntu'
+    }
+
     It 'Throws when git grep fails' {
         $RepositoryPath = Join-Path $TestDrive 'git-failure'
         Initialize-TestRepository -Path $RepositoryPath
