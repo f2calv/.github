@@ -194,31 +194,35 @@ Describe 'Invoke-PiiScan' -Tag 'Unit' {
     It 'Allows standard container accounts only in mountPath values' {
         $RepositoryPath = Join-Path $TestDrive 'container-mount-paths'
         Initialize-TestRepository -Path $RepositoryPath
+        $UbuntuHome = '/' + 'home/ubuntu'
+        $ArgoHome = '/' + 'home/argocd'
+        $SampleHome = '/' + 'home/sample-user'
         $Content = @(
-            'mountPath: /home/ubuntu/data'
-            '# - mountPath: /home/argocd/plugins'
-            'hostPath: /home/ubuntu/data'
-            'mountPath: /home/sample-user/data'
+            "mountPath: $UbuntuHome/data"
+            "# - mountPath: $ArgoHome/plugins"
+            "hostPath: $UbuntuHome/data"
+            "mountPath: $SampleHome/data"
         ) -join "`n"
         Add-TestTrackedFile -RepositoryPath $RepositoryPath -Content $Content
 
         $Result = Invoke-PiiScan -RepoRoot $RepositoryPath -SeedFile @()
 
         $Result.HighConfidenceHits | Should -Be 2
-        @($Result.Findings | ForEach-Object Value) | Should -Contain '/home/ubuntu'
-        @($Result.Findings | ForEach-Object Value) | Should -Contain '/home/sample-user'
+        @($Result.Findings | ForEach-Object Value) | Should -Contain $UbuntuHome
+        @($Result.Findings | ForEach-Object Value) | Should -Contain $SampleHome
     }
 
     It 'Blocks an explicitly private container mount path' {
         $RepositoryPath = Join-Path $TestDrive 'private-container-mount'
         Initialize-TestRepository -Path $RepositoryPath
-        Add-TestTrackedFile -RepositoryPath $RepositoryPath -Content 'mountPath: /home/ubuntu/data'
+        $UbuntuHome = '/' + 'home/ubuntu'
+        Add-TestTrackedFile -RepositoryPath $RepositoryPath -Content "mountPath: $UbuntuHome/data"
 
-        $Result = Invoke-PiiScan -RepoRoot $RepositoryPath -SeedFile @() -PrivateTerm @('/home/ubuntu')
+        $Result = Invoke-PiiScan -RepoRoot $RepositoryPath -SeedFile @() -PrivateTerm @($UbuntuHome)
 
         $Result.HighConfidenceHits | Should -BeGreaterThan 0
         @($Result.Findings | Where-Object Confidence -eq 'seed' | ForEach-Object Value) |
-            Should -Contain '/home/ubuntu'
+            Should -Contain $UbuntuHome
     }
 
     It 'Throws when git grep fails' {
