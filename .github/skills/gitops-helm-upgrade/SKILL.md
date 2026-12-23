@@ -57,7 +57,13 @@ For each chart:
    cannot be verified; do not guess a version or silently preserve a stale snapshot.
 5. Start with release notes and target values. Inspect templates, CRDs or old/new renderings when
    a migration, changed override or unresolved compatibility question requires that evidence;
-   avoid exhaustive chart extraction for an otherwise routine bump.
+   avoid exhaustive chart extraction for an otherwise routine bump. Check rendered arguments and
+   probes for conflicts with existing overrides, including duplicate flags.
+   Confirm the rendered image tag matches the chart's `appVersion`; a stale hardcoded default can
+   turn a chart bump into a no-op that the inventory still reports as current.
+6. Before deployment, check PVC access modes, scheduling and rollout strategy. A single-replica
+   ReadWriteOnce workload can deadlock if a surge pod lands on another node; plan serialized
+   replacement and obtain approval for the resulting downtime rather than forcing a volume detach.
 
 ## 3. Synchronize Desired State And Bootstrap Pins
 
@@ -92,6 +98,7 @@ For each chart:
    A syntactically valid version pin alone does not establish upgrade compatibility.
    Match the deployment renderer's Helm version, Kubernetes capabilities and actual values
    precedence; inspect service-level behavior as well as resource readiness when deployment is approved.
+   Run service checks from an authorized client: network policy may block a workload's own egress.
 3. Run `git diff --check`; check for stale versioned filenames and inconsistent pins. Git may
    display a heavily replaced snapshot as delete/add despite using `git mv`; inspect history and
    content rather than repeatedly moving the file to force a similarity heuristic.
