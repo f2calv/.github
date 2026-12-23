@@ -10,9 +10,8 @@ procedures live in skills.
 
 ## Execution
 
-- **Preflight required tools where commands run.** If missing or too old, offer installation with
-  explicit consent or report the step blocked; never silently install, bypass validation or
-  invent replacements.
+- **Preflight tools where commands run.** If missing or too old, offer installation with consent
+  or report blocked; never bypass validation or invent replacements.
 - **Never run tests without asking.** They may be integration tests that need credentials or
   services; offer a yes/no choice first.
 - **Read before writing**: consult the repository's notes and conventions for a subsystem first.
@@ -38,8 +37,9 @@ procedures live in skills.
   status?" Name only the enabled switches.
 - **Never commit on the default branch** unless the repository's own instructions allow it. Create a
   branch first as described in `github.instructions.md`.
-- **Re-check the branch** with `git branch --show-current` immediately before each commit, because
-  another session may share the checkout. Stage only your own paths when other work is pending.
+- **Immediately before each commit**, verify the branch and approved Git author and committer
+  privately where Git runs, including WSL; never assume host config or change identities without
+  consent. Stage only your paths when other work is pending.
 - **Small unrelated tweaks**, such as an instruction, skill or Markdown fix, may ride on the current
   feature branch in their own commit and be listed in the pull request description. Larger or
   riskier work gets its own branch.

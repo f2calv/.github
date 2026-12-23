@@ -79,6 +79,30 @@ specify init --help
 Ensure the editor inherits the same path. Check that WSL resolved Linux tools, not Windows
 shims. No change to the distribution's system Python or the Windows host is necessary.
 
+### Git identity for commits
+
+Before a WSL session makes commits, including automated checkpoints, set up and verify its
+[Git author and committer](../../../instructions/workflow.instructions.md#commits-and-pushes).
+WSL has its own Git configuration; a working Windows identity does not establish a WSL identity.
+Ask before changing Git settings and let the user choose the name and a verified or GitHub
+no-reply email. A commit records this email publicly in a public repository.
+
+Run in the intended WSL distribution as its development user. The following configures that
+user across repositories in this distribution; use `--local` inside the repository instead for
+a repository-only choice:
+
+```bash
+git config --global user.name "Example Contributor"
+git config --global user.email "contributor@example.com"
+git var GIT_AUTHOR_IDENT
+git var GIT_COMMITTER_IDENT
+```
+
+Replace both examples with the user's chosen values. The last two commands print the effective
+identity, including environment overrides: compare them privately with the approved identity,
+not in agent logs. Their success alone does not establish that the identity is correct. If either
+is missing or unexpected, stop before committing and resolve it with the user.
+
 ## Verify selection and discovery
 
 On an initialized project, check `specify integration status` and `specify workflow list`.

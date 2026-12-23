@@ -10,4 +10,5 @@ related:
     reason: PowerShell runtime preflight and installation guidance bundled with this skill.
 externalFiles:
   - .github/instructions/spec-kit.instructions.md
+  - .github/instructions/workflow.instructions.md
   - .github/skills/skill-library/references/powershell-runtime.md
