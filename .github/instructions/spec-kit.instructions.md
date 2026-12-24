@@ -1,9 +1,20 @@
 ---
-description: 'Spec Kit Markdown commit checkpoints for reviewed feature artifacts before advancing to the next phase.'
+description: 'Spec Kit rules: short specifications, the centrally owned constitution section, and commit checkpoints for reviewed feature artifacts.'
 applyTo: '**/specs/**/*.md, **/.specify/memory/constitution.md'
 ---
 
-# Spec Kit artifact commits
+# Spec Kit
+
+## Shared Governance
+
+- Aim for about 500 words in a new `spec.md` and never exceed 1,000. State each rule once, and split a
+  feature that needs more.
+- Never edit a constitution between `## Shared Principles` and `Everything below is specific to this
+  repository.` in a project. Change the central template, then synchronize every project through the
+  `spec-kit-bootstrap` skill's
+  [shared governance](../skills/spec-kit-bootstrap/references/shared-governance.md).
+
+## Artifact Commits
 
 For Spec Kit work, checkpoint reviewed Markdown on the feature branch before advancing.
 If changes are pending, offer one local commit per group below and wait for the decision,

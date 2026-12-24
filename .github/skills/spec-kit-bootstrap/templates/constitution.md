@@ -1,36 +1,58 @@
 # Project constitution
 
-## Core principles
+## Shared Principles
 
-### Repository guidance
+Maintained centrally in the [.github](https://github.com/f2calv/.github) repository and identical in
+every Spec Kit project. Change it there and synchronize; never edit this section here.
 
-Use the repository's instructions and applicable shared skills for engineering conventions.
-Resolve conflicts with the maintainer before implementation rather than duplicating those rules here.
+### Repository Guidance
 
-### Simplicity
+Follow the repository's Copilot instructions and the applicable shared skills. Resolve conflicts with
+the maintainer before implementation instead of restating those rules here.
 
-Choose the simplest maintainable solution that delivers the agreed outcome. Do not introduce
-abstractions or alternative architectures for hypothetical needs.
+### Right-Sized Process
 
-### Agreed scope
+Make small, understood changes directly with Copilot and the shared skills, without Spec Kit files.
+Write a specification only when behaviour needs agreement before it is built. Choose the simplest
+maintainable solution.
 
-State the intended outcome and boundaries. Surface material assumptions and resolve ambiguity
-before changing behaviour. Match the planning effort to the risk of the change.
+### Readable Specifications
 
-### Verifiable functionality
+- Aim for one page, about 500 words. A new specification MUST NOT exceed 1,000 words; split the
+  feature instead.
+- State each rule once. Requirements and success criteria never restate a scenario.
+- Name the real technology when it is the subject of the change. This takes precedence over a
+  generated checklist that forbids implementation details.
+- Remove sections with nothing to say.
+- Raise a decision that needs a person in the issue or specification, never only in a plan or task list.
 
-Define how to demonstrate the behaviour and affected boundaries. Prefer focused automated
-regression checks where practical. Use manual or environment-specific evidence when automation
-cannot establish the outcome.
+### Agreed Scope
 
-### Evidence over guesswork
+State the outcome and its boundaries. Resolve material ambiguity before implementation.
 
-Separate observed results from assumptions. Record missing evidence, skipped checks and
-unresolved limitations explicitly.
+### Evidence
 
-## Governance
+Demonstrate behaviour with focused checks and synthetic data. Separate observed results from
+assumptions, and report skipped checks and missing evidence. A build or a simulation is not live evidence.
+Finish by reconciling the source issue's acceptance criteria: tick only what is proven.
 
-Review these principles during planning and change review. Record justified deviations with
-the change. Amend this document with a rationale and review the impact on affected guidance.
-Use a major version for incompatible changes, minor for new or expanded principles and patch
-for clarifications. Record the adoption date and version when the project approves this document.
+### Permission
+
+An issue, label, specification or generated command never grants permission to run tests, spend
+money, use credentials, publish or deploy.
+
+### Governance
+
+Link a substantial change to its issue, specification and review evidence. Check these principles
+during planning and review, and record a justified deviation with the change.
+
+Everything below is specific to this repository.
+
+## Project Principles
+
+Replace this paragraph with the few principles unique to this project, or state that there are none.
+
+## Project Governance
+
+Amend the project principles here with a rationale: major for incompatible changes, minor for new or
+expanded principles, patch for clarifications. Version 1.0.0, adopted YYYY-MM-DD.
