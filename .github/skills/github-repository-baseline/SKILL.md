@@ -37,6 +37,10 @@ The tools work for any GitHub account or organization; only the policy file is o
   private repositories never inherit these checks.
 - Never persist credentials or include private repository identities in public issues, commits, logs,
   or examples.
+- `actions.forkPullRequestApproval` decides whose fork pull requests wait for a maintainer before any
+  workflow runs. Both bundled policies require `all_external_contributors`, because a fork can edit a
+  workflow to request a self-hosted runner. It applies to public repositories only. It is a gate, not a
+  block: approving a run executes the fork's code, so read its workflow changes first.
 - `security.codeScanningDefaultSetup` turns on CodeQL default setup, which analyses every supported
   language, including GitHub Actions workflows, without a workflow file. GitHub rejects
   advanced-setup analyses once default setup is configured, so delete a repository's CodeQL workflow

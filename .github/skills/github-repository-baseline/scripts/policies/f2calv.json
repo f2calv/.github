@@ -4,7 +4,8 @@
   },
   "actions": {
     "defaultWorkflowPermissions": "read",
-    "canApprovePullRequestReviews": false
+    "canApprovePullRequestReviews": false,
+    "forkPullRequestApproval": "all_external_contributors"
   },
   "security": {
     "dependabotAlerts": true,
@@ -17,6 +18,7 @@
     "requiredStatusChecks": ["SonarCloud Code Analysis"],
     "sonarCloudGateExclusions": [
       "f2calv/doorbird-rs",
+      "f2calv/MakerSpace1",
       "f2calv/playground-gitversion"
     ]
   },
@@ -135,7 +137,7 @@
                 "context": "build / app-build-dotnet"
               },
               {
-                "context": "container-image-result"
+                "context": "image / container-image-result"
               }
             ]
           }

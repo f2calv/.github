@@ -4,7 +4,8 @@
   },
   "actions": {
     "defaultWorkflowPermissions": "read",
-    "canApprovePullRequestReviews": false
+    "canApprovePullRequestReviews": false,
+    "forkPullRequestApproval": "all_external_contributors"
   },
   "security": {
     "dependabotAlerts": true,

@@ -829,6 +829,62 @@ function Resolve-DefaultBranchRuleset {
     [pscustomobject]@{ Status = 'Changed'; Detail = $DriftDetail }
 }
 
+function Resolve-ForkPullRequestApproval {
+    <#
+    .SYNOPSIS
+        Audits or reconciles which fork contributors need approval before their workflows run.
+    .DESCRIPTION
+        A fork can edit a workflow to request a self-hosted runner, so its code must not run before a
+        maintainer approves it. GitHub supports this setting on public repositories only.
+    .PARAMETER RepositoryPath
+        GitHub REST API repository path.
+    .PARAMETER ApprovalPolicy
+        Desired GitHub approval policy.
+    .PARAMETER Apply
+        Reconciles drift when specified.
+    #>
+    [CmdletBinding(SupportsShouldProcess = $true)]
+    [OutputType([pscustomobject])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [string]$RepositoryPath,
+
+        [Parameter(Mandatory = $true)]
+        [ValidateSet('first_time_contributors_new_to_github', 'first_time_contributors', 'all_external_contributors')]
+        [string]$ApprovalPolicy,
+
+        [Parameter(Mandatory = $false)]
+        [switch]$Apply
+    )
+
+    $ApprovalPath = "$RepositoryPath/actions/permissions/fork-pr-contributor-approval"
+    $Response = Invoke-GhCommand -Arguments @('api', $ApprovalPath)
+    if ($Response.ExitCode -ne 0) {
+        return [pscustomobject]@{
+            Status = Get-FailureStatus $Response.Error
+            Detail = $Response.Error
+        }
+    }
+
+    $Current = (ConvertFrom-GhResponse -Response $Response).approval_policy
+    if ($Current -eq $ApprovalPolicy) {
+        return [pscustomobject]@{ Status = 'Compliant'; Detail = '' }
+    }
+    if (-not $Apply) {
+        return [pscustomobject]@{ Status = 'Drift'; Detail = "Fork approval policy is '$Current'." }
+    }
+    if (-not $PSCmdlet.ShouldProcess($RepositoryPath, "Require fork workflow approval for '$ApprovalPolicy'")) {
+        return [pscustomobject]@{ Status = 'WhatIf'; Detail = '' }
+    }
+
+    $Mutation = Invoke-GhMutation -Method PUT -Path $ApprovalPath -Body @{ approval_policy = $ApprovalPolicy }
+    [pscustomobject]@{
+        Status = $(if ($Mutation.ExitCode -eq 0) { 'Changed' } else { Get-FailureStatus $Mutation.Error })
+        Detail = $Mutation.Error
+    }
+}
+
 function Resolve-CodeScanningDefaultSetup {
     <#
     .SYNOPSIS
@@ -999,6 +1055,19 @@ if ($MyInvocation.InvocationName -ne '.') {
             else {
                 Add-BaselineResult -Results $Results -RepositoryName $FullName `
                     -Setting 'actions_permissions' -Status 'WhatIf'
+            }
+
+            if ($Detail.visibility -eq 'public' -and
+                $Policy.actions.PSObject.Properties.Name -contains 'forkPullRequestApproval') {
+                $ForkApprovalResult = Resolve-ForkPullRequestApproval `
+                    -RepositoryPath $RepositoryPath `
+                    -ApprovalPolicy $Policy.actions.forkPullRequestApproval `
+                    -Apply:($Mode -eq 'Apply') `
+                    -WhatIf:$WhatIfPreference
+                Add-BaselineResult -Results $Results -RepositoryName $FullName `
+                    -Setting 'fork_pull_request_approval' `
+                    -Status $ForkApprovalResult.Status `
+                    -Detail $ForkApprovalResult.Detail
             }
 
             $AlertsPath = "$RepositoryPath/vulnerability-alerts"

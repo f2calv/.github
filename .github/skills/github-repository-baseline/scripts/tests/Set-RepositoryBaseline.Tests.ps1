@@ -144,6 +144,10 @@ Describe 'Get-DesiredRuleset' -Tag 'Unit' {
             Expected   = @('lint / lint', 'release (workload) / versioning / gha-release-versioning', 'integration', 'release (workload) / package / helm-chart-package')
         }
         @{
+            Repository = 'f2calv/MakerSpace1'
+            Expected   = @()
+        }
+        @{
             Repository = 'f2calv/playground-gitversion'
             Expected   = @()
         }
@@ -153,7 +157,7 @@ Describe 'Get-DesiredRuleset' -Tag 'Unit' {
                 'lint / lint',
                 'versioning / gha-release-versioning',
                 'build / app-build-dotnet',
-                'container-image-result'
+                'image / container-image-result'
             )
         }
         @{
@@ -163,7 +167,7 @@ Describe 'Get-DesiredRuleset' -Tag 'Unit' {
     ) {
         param($Repository, $Expected)
 
-        if ($Repository -notin @('f2calv/doorbird-rs', 'f2calv/playground-gitversion')) {
+        if ($Repository -notin @('f2calv/doorbird-rs', 'f2calv/MakerSpace1', 'f2calv/playground-gitversion')) {
             $Expected += 'SonarCloud Code Analysis'
         }
         $Ruleset = Get-DesiredRuleset `
@@ -699,6 +703,46 @@ Describe 'Resolve-DefaultBranchRuleset' -Tag 'Unit' {
         Should -Invoke Invoke-GhMutation -Times 0 -Exactly -ParameterFilter {
             $Method -eq 'DELETE' -and $Path -eq 'repos/f2calv/example/rulesets/10'
         }
+    }
+}
+
+Describe 'Resolve-ForkPullRequestApproval' -Tag 'Unit' {
+    BeforeAll {
+        $script:ApprovalPath = 'repos/owner/example/actions/permissions/fork-pr-contributor-approval'
+        $script:Desired = @{ RepositoryPath = 'repos/owner/example'; ApprovalPolicy = 'all_external_contributors' }
+    }
+
+    It 'Reports <Status> without mutating when the policy is <Current> and options are <Name>' -ForEach @(
+        @{ Name = 'Apply'; Options = @{ Apply = $true }; Current = 'all_external_contributors'; Status = 'Compliant' }
+        @{ Name = 'Audit'; Options = @{}; Current = 'first_time_contributors'; Status = 'Drift' }
+        @{ Name = 'WhatIf'; Options = @{ Apply = $true; WhatIf = $true }; Current = 'first_time_contributors'; Status = 'WhatIf' }
+    ) {
+        Mock Invoke-GhCommand { ConvertTo-TestGhResponse -Output "{`"approval_policy`":`"$Current`"}" }
+        Mock Invoke-GhMutation { throw 'This state must not mutate GitHub.' }
+
+        (Resolve-ForkPullRequestApproval @Desired @Options).Status | Should -Be $Status
+
+        Should -Invoke Invoke-GhMutation -Times 0 -Exactly
+    }
+
+    It 'Requires approval for every external contributor when applying drift' {
+        Mock Invoke-GhCommand { ConvertTo-TestGhResponse -Output '{"approval_policy":"first_time_contributors"}' }
+        Mock Invoke-GhMutation { ConvertTo-TestGhResponse }
+
+        (Resolve-ForkPullRequestApproval @Desired -Apply).Status | Should -Be 'Changed'
+
+        Should -Invoke Invoke-GhMutation -Times 1 -Exactly -ParameterFilter {
+            $Method -eq 'PUT' -and $Path -eq $script:ApprovalPath -and $Body.approval_policy -eq 'all_external_contributors'
+        }
+    }
+
+    It 'Reports a failed read without mutating' {
+        Mock Invoke-GhCommand { ConvertTo-TestGhResponse -ExitCode 1 -Error 'Forbidden (HTTP 403)' }
+        Mock Invoke-GhMutation { throw 'Failed reads must not mutate GitHub.' }
+
+        (Resolve-ForkPullRequestApproval @Desired -Apply).Status | Should -Be 'Failed'
+
+        Should -Invoke Invoke-GhMutation -Times 0 -Exactly
     }
 }
 
