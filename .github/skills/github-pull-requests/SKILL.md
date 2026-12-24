@@ -43,6 +43,8 @@ See the [submission guide](examples/completed-submission.md) and synthetic
    mention small unrelated tweaks carried on the branch.
 3. Link an existing relevant issue with the same visibility. Never create an issue solely to satisfy
    a pull-request template; write "None" and the reason under Related Issue instead.
+   Use a closing keyword only when every [acceptance criterion](../github-issues/references/issue-contract.md#acceptance-criteria)
+   is proven; otherwise reference the issue and list what is missing.
 4. Apply every accurate label from the repository's available labels and assign the authenticated
    user.
 5. Verify the base branch, head branch, labels and assignee after creation.

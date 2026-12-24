@@ -16,7 +16,9 @@ before publishing public content. The shared GitHub and workflow instructions go
    before running scripts.
 2. Follow the [issue contract](references/issue-contract.md) for intake, triage, delivery
    route, readiness and completion. A submitted form does not authorize agent execution.
-3. Use the [templates](#templates) and verify the published result, not just the request.
+3. When work from an issue is finished, [reconcile its acceptance criteria](references/issue-contract.md#acceptance-criteria):
+   tick what is proven, report what is missing, and ask about criteria that no longer fit.
+4. Use the [templates](#templates) and verify the published result, not just the request.
    Report the URL, type, labels, assignee, changed relationships and remaining decisions.
 
 ## Templates

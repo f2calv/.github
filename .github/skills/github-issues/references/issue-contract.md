@@ -43,6 +43,8 @@ Before handing a change to a developer or agent, establish:
 Every delivery profile uses the applicable shared instructions and skills for design,
 implementation, testing and delivery. Verify they are available to the executing agent.
 Profiles change planning depth, never engineering standards, required checks or permissions.
+When the maintainer asked for a Spec Kit workflow, recommend a lighter route if it fits better, but
+get an explicit yes to that switch before implementing. Agreement with an analysis is not a route choice.
 
 - **Direct:** small, understood, low-risk change. State the expected result and verify it
   directly. An installed Spec Kit does not mandate a specification or IssueOps run.
@@ -103,6 +105,22 @@ for starting implementation. At each checkpoint and convergence:
 Reconcile the full delivery at convergence, including parent criteria.
 Use closing references in the reviewed PR only for fully satisfied implementation issues;
 reference pending issues without closing them. Verify closure and remaining blockers after merge.
+
+## Acceptance criteria
+
+Work that came from an issue is not finished until its criteria are reconciled. This applies to every
+route, including a direct fix. With permission to edit the issue:
+
+1. Re-read the current issue and compare each criterion with evidence that exists now.
+2. Tick a criterion only when all of it is proven, and link the evidence. Never tick one because the
+   related code was written. Work committed on a feature branch counts: do not wait for a merge or
+   release unless the criterion itself asks for one.
+3. Leave the rest unticked and say what is missing and who can provide it.
+4. If a criterion is wrong, outdated, duplicated or unattainable, ask the maintainer whether to refine
+   or drop it, and propose the wording. Never tick, reword or delete it on your own.
+5. Record a dropped criterion as struck-through text without a checkbox, so progress counts stay true:
+   `- ~~Original text~~ Dropped: <reason>`. Reword a refined one in place and note the change in a comment.
+6. Close the issue only when every remaining criterion is ticked and the work is merged.
 
 ## Definition of Done
 
