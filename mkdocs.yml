@@ -44,5 +44,6 @@ validation:
 nav:
   - Home: README.md
   - Skills: docs/skills.md
+  - Spec-Driven Development: docs/spec-driven-development.md
   - Distribution: docs/adr-0001-skill-library-distribution.md
   - Contributing: CONTRIBUTING.md

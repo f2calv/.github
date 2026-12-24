@@ -4,7 +4,8 @@ Spec Kit users can install selected skills at exact versions instead of consumin
 repository. Each skill is published as a Spec Kit extension in a GitHub Release named
 `<skill>/X.Y.Z`, and one catalog on [GitHub Pages](https://f2calv.github.io/.github/) lists every
 published version. Native Copilot consumption, described in the [README](../README.md), remains the
-default and needs none of this.
+default and needs none of this. For when and how to write specifications, see
+[Spec-Driven Development](spec-driven-development.md).
 
 ## Prerequisites
 
