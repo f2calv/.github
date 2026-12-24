@@ -52,8 +52,9 @@ Change the `-Image` version. The script accepts only an exact version or digest,
 
 ## Remove
 
-Press Ctrl+C. The script stops the container and deletes the registration. If the PC lost power, delete
-a leftover registration by ID:
+Press Ctrl+C. The script gives the runner up to 30 seconds to cancel its job, then removes the container
+and the registration. If the PC lost power, GitHub fails the job after a while; delete a leftover
+registration by ID:
 
 ```powershell
 gh api --method DELETE repos/example-owner/example-app/actions/runners/<id>

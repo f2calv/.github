@@ -21,7 +21,8 @@ Describe 'Start-DockerRunner' -Tag 'Unit' {
         } -ParameterFilter { $args -contains 'POST' }
         Mock gh { $global:LASTEXITCODE = 0 } -ParameterFilter { $args -contains 'DELETE' }
         Mock docker { $global:LASTEXITCODE = 0; 'linux' } -ParameterFilter { $args[0] -eq 'info' }
-        Mock docker { $global:LASTEXITCODE = 0 } -ParameterFilter { $args[0] -eq 'rm' }
+        $script:Cleanup = [Collections.Generic.List[string]]::new()
+        Mock docker { $script:Cleanup.Add($args[0]); $global:LASTEXITCODE = 0 } -ParameterFilter { $args[0] -in 'stop', 'rm' }
         Mock docker {
             $script:RunArguments = @($args)
             $script:RegistrationInContainer = $env:ACTIONS_RUNNER_INPUT_JITCONFIG
@@ -64,6 +65,7 @@ Describe 'Start-DockerRunner' -Tag 'Unit' {
         { Start-DockerRunner @Runner -JobCount 3 } | Should -Throw '*exited with code 125*'
 
         Should -Invoke docker -Times 1 -Exactly -ParameterFilter { $args[0] -eq 'run' }
+        $script:Cleanup | Should -Be @('stop', 'rm') -Because 'a killed runner cannot cancel its job'
         Should -Invoke gh -Times 1 -Exactly -ParameterFilter { $args -contains 'DELETE' }
         Test-Path Env:ACTIONS_RUNNER_INPUT_JITCONFIG | Should -BeFalse
     }

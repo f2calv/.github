@@ -24,7 +24,8 @@ as an Argo CD ApplicationSet with a list of repositories. The chart names its Ku
 2. Replace the repository, label, image digest and node architecture. Resolve the digest with
    `docker buildx imagetools inspect ghcr.io/actions/actions-runner:<version>`.
 3. Apply the [network policy](../templates/arc-network-policy.yaml). It allows DNS and public HTTPS
-   only. Add a rule for each private service the job needs, not for the whole private range.
+   only. Add a rule for each private service the job needs, not for the whole private range, and select
+   only that repository's pods with the `actions.github.com/scale-set-name` label.
 4. Render and review the diff, then deploy after approval.
 
 Set the memory request to what the job uses and the limit no higher than half a small node. An

@@ -97,6 +97,8 @@ function Invoke-DisposableRunner {
     }
     finally {
         Remove-Item Env:ACTIONS_RUNNER_INPUT_JITCONFIG -ErrorAction SilentlyContinue
+        #Let an interrupted runner cancel its job and deregister; killing it leaves both stuck on GitHub.
+        docker stop --time 30 $Name 2>&1 | Out-Null
         docker rm --force $Name 2>&1 | Out-Null
         Remove-RunnerRegistration -Repository $Repository -Id $Registration.runner.id
     }

@@ -35,8 +35,16 @@ Use a GitHub-hosted runner unless the job needs local hardware, a private servic
 | [Kubernetes with ARC](references/kubernetes-arc.md) | Always-available ARM64 or x64 capacity, scaling from zero | No container builds or service containers with the supplied template |
 | [Docker on Windows 11](references/docker-windows.md) | Capacity you start by hand on a workstation, usually x64 | The same limits, only while the PC is awake, and the container can reach the local network |
 
-Both run Linux jobs from the official runner image. Neither builds Windows, macOS or iOS targets.
-ARM64 Linux does not run x64-only tools, and the Android SDK for Linux is published for x64.
+Both run Linux jobs from the official runner image, without root access.
+
+| Job | Result |
+| --- | --- |
+| Shell scripts | Proven on both profiles |
+| Checkout, .NET build and code analysis | Proven on ARM64; not yet tried on Windows 11 |
+| Other languages through a `setup-*` action | Not yet tried; check that the tool supports the architecture |
+| Steps that need `sudo`, such as `apt install` | Does not work; use a derived image |
+| Container image builds, `container:` jobs and service containers | Does not work; use a GitHub-hosted runner |
+| Windows, macOS, iOS, Android builds and device tests | Not supported |
 
 ## Workflow
 
@@ -57,6 +65,9 @@ ARM64 Linux does not run x64-only tools, and the Android SDK for Linux is publis
 
 - The runner image is pinned, so it does not update itself. GitHub stops assigning jobs to a version
   63 days after a newer one becomes available. Update monthly.
+- Ask GitHub when the pinned version ends. After `runtime_deprecates_at` it receives no jobs, and they
+  wait in the queue without an error; `null` means no date is set yet:
+  `gh api repos/<owner>/<repo>/actions/runners/deprecations/<version>`.
 - Compare the pin with the [latest runner release](https://github.com/actions/runner/releases), change
   it, then repeat the harmless job.
 
