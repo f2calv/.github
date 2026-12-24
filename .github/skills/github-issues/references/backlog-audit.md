@@ -43,6 +43,17 @@ Read only relevant issues and discussion for semantic review. Group overlapping 
 identify missing decisions and propose a route per issue. Get agreement before splitting,
 closing or changing relationships. Keep roadmap tracking separate from delivery work.
 
+## Rewrite an old issue
+
+- Check its claims against current source first. Tick what is already delivered with evidence, drop
+  work that another repository now owns, and recheck findings made on an older framework version.
+- Aim for about 350 words that a person will read. Record the suggested route, or why it is not ready.
+- When shortening a long issue, first keep the original text in a collapsed comment, marked as
+  background, so designs and measurements are not lost.
+- Turn a mixed "investigate and implement" issue into a spike. Turn a roadmap into an epic and name
+  the child issue to create first.
+- Correct notes in other open issues that mention work completed since.
+
 ## Preview a small migration
 
 Save drafts outside the checkout in a private directory. Only this opt-in mode and the
