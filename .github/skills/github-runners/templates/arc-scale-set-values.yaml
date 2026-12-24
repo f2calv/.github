@@ -1,0 +1,43 @@
+#Values for the gha-runner-scale-set chart, one release per repository.
+githubConfigUrl: https://github.com/example-owner/example-app
+githubConfigSecret: arc-github-auth
+#Names the Kubernetes resources, so it must be unique per repository in the namespace.
+runnerScaleSetName: example-arm64-example-app
+#Workflows select this label with runs-on. Every repository can share it.
+scaleSetLabels:
+  - example-arm64
+minRunners: 0
+maxRunners: 1
+controllerServiceAccount:
+  namespace: arc-systems
+  name: arc-controller
+template:
+  spec:
+    automountServiceAccountToken: false
+    nodeSelector:
+      kubernetes.io/arch: arm64
+    restartPolicy: Never
+    securityContext:
+      runAsNonRoot: true
+      runAsUser: 1001
+      runAsGroup: 1001
+      seccompProfile:
+        type: RuntimeDefault
+    containers:
+      #ARC configures only the container named runner.
+      - name: runner
+        image: ghcr.io/actions/actions-runner@sha256:<digest>
+        command:
+          - /home/runner/run.sh
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+        resources:
+          requests:
+            cpu: 250m
+            memory: 2Gi
+          limits:
+            cpu: "2"
+            memory: 4Gi

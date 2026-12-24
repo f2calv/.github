@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../skill-library/skill-metadata.schema.json
+version: 1.0.0
+facets: [github]
+related:
+  - id: containers-tooling
+    reason: Install and select the container engine used by the Windows profile.
+  - id: github-actions-workflows
+    reason: Author the workflow that runs on the new label.
+  - id: github-repository-baseline
+    reason: Require approval for fork workflows before a public repository gets a runner.
+  - id: gitops-helm-upgrade
+    reason: Upgrade the Actions Runner Controller charts managed through GitOps.
+  - id: gitops-repository-structure
+    reason: Place the controller and scale set in an existing Argo CD repository.
+  - id: skill-library
+    reason: PowerShell runtime preflight for the bundled script.
+externalFiles:
+  - .github/skills/skill-library/references/powershell-runtime.md

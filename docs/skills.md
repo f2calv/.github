@@ -22,6 +22,7 @@ gate rejects a stale or missing row.
 | [Archive repository](../.github/skills/github-repository-archive/SKILL.md) | `1.0.2` | Explicitly requested retirement, archiving and optional local cleanup |
 | [Summarize for PR](../.github/skills/repository-pr-summary/SKILL.md) | `1.0.1` | An explicitly requested temporary branch-change summary for review |
 | [Dependabot management](../.github/skills/github-dependabot/SKILL.md) | `1.0.2` | Coverage, grouping and troubleshooting across dependency ecosystems |
+| [GitHub runners](../.github/skills/github-runners/SKILL.md) | `1.0.0` | Single-job self-hosted runners on Kubernetes or Docker on Windows 11: add, check, update and remove |
 | [GitHub Actions workflows](../.github/skills/github-actions-workflows/SKILL.md) | `1.2.0` | Composing CI from shared reusable workflows, starter templates and releasing shared-workflow changes safely |
 
 ## Tooling and Agent Setup
