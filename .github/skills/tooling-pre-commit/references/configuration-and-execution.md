@@ -34,7 +34,7 @@ Resolve latest versions live before changing these values. At the time this skil
 
 | Component | Version | Authority |
 | --- | --- | --- |
-| pre-commit runtime | `4.6.2` | PyPI `pre-commit` latest release |
+| pre-commit runtime | `4.7.0` | PyPI `pre-commit` latest release |
 | `pre-commit/pre-commit-hooks` | `v6.0.0` | GitHub latest release |
 | `bmares/check-json5` | `v1.0.1` | GitLab latest stable tag |
 | `rbubley/mirrors-prettier` | `v3.9.10` | GitHub latest tag, matching npm `prettier` latest |
@@ -146,8 +146,12 @@ files. A `no files to check` result does not validate the requested files; corre
 and rerun.
 
 The script prefers an existing `pre-commit` executable or installed Python module. When neither is
-available it builds and launches `pre-commit-runner:4.6.2`, containing Python 3.15, Node 22, Git,
-and pre-commit 4.6.2. A named cache volume preserves hook environments between runs.
+available it builds and launches `pre-commit-runner:4.7.0`, containing Python 3.15, Node 22, Git,
+and pre-commit 4.7.0. A named cache volume preserves hook environments between runs.
+
+Check `pre-commit --version` in the executing environment, including WSL. If its Python is
+older than 3.11, use an approved isolated tool install such as
+`uv tool install --python 3.15 pre-commit==4.7.0` rather than upgrading system Python.
 For native execution, verify both the pinned pre-commit version and the configured hooks' runtime
 requirements: `zizmor-pre-commit` v1.33.1 requires Python 3.11+, so Ubuntu 22.04's default Python 3.10
 cannot prepare that hook; `markdownlint-cli` v0.50.1 requires Node 22+. Preflight both before preparing

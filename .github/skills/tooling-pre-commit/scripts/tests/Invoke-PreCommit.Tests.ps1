@@ -47,11 +47,11 @@ Describe 'Resolve-RepositoryRoot' {
 
 Describe 'Test-PreCommitVersionOutput' {
     It 'accepts the required runtime version' {
-        Test-PreCommitVersionOutput -Output 'pre-commit 4.6.2' -RequiredVersion '4.6.2' | Should -BeTrue
+        Test-PreCommitVersionOutput -Output 'pre-commit 4.7.0' -RequiredVersion '4.7.0' | Should -BeTrue
     }
 
     It 'rejects a stale runtime version' {
-        Test-PreCommitVersionOutput -Output 'pre-commit 3.7.1' -RequiredVersion '4.6.2' | Should -BeFalse
+        Test-PreCommitVersionOutput -Output 'pre-commit 3.7.1' -RequiredVersion '4.7.0' | Should -BeFalse
     }
 }
 
@@ -75,11 +75,11 @@ Describe 'Container fallback' {
         @{ Engine = 'Podman'; Executable = 'podman' }
     ) {
         Invoke-ContainerPreCommit -Arguments @('run', '--all-files') -WorkingDirectory $TestDrive `
-            -Image 'localhost/example:local' -Volume 'example_cache' -Version '4.6.2' -Engine $Engine
+            -Image 'localhost/example:local' -Volume 'example_cache' -Version '4.7.0' -Engine $Engine
 
         Should -Invoke Get-Command -Times 1 -Exactly -ParameterFilter { $Name -eq $Executable }
         $script:containerCalls.Count | Should -Be 3
-        $script:containerCalls[1] | Should -Contain 'PRE_COMMIT_VERSION=4.6.2'
+        $script:containerCalls[1] | Should -Contain 'PRE_COMMIT_VERSION=4.7.0'
         $script:containerCalls[2] | Should -Contain "${TestDrive}:/src"
         $script:containerCalls[2] | Should -Contain 'example_cache:/root/.cache/pre-commit'
         $script:containerCalls[2][-2..-1] | Should -Be @('run', '--all-files')
@@ -88,7 +88,7 @@ Describe 'Container fallback' {
     It 'does not rebuild an existing fallback image' {
         $script:inspectExit = 0
         Invoke-ContainerPreCommit -Arguments @('run') -WorkingDirectory $TestDrive `
-            -Image 'localhost/example:local' -Volume 'example_cache' -Version '4.6.2' -Engine Podman
+            -Image 'localhost/example:local' -Volume 'example_cache' -Version '4.7.0' -Engine Podman
         $script:containerCalls.Count | Should -Be 2
         $script:containerCalls[1][0] | Should -Be 'run'
     }
@@ -96,7 +96,7 @@ Describe 'Container fallback' {
     It 'reports a failed fallback build without running hooks' {
         $script:commandExit = 7
         { Invoke-ContainerPreCommit -Arguments @('run') -WorkingDirectory $TestDrive `
-                -Image 'localhost/example:local' -Volume 'example_cache' -Version '4.6.2' -Engine Podman } |
+                -Image 'localhost/example:local' -Volume 'example_cache' -Version '4.7.0' -Engine Podman } |
             Should -Throw '*Failed to build Podman*'
         $script:containerCalls.Count | Should -Be 2
     }
@@ -105,7 +105,7 @@ Describe 'Container fallback' {
         $script:inspectExit = 0
         $script:commandExit = 8
         { Invoke-ContainerPreCommit -Arguments @('run') -WorkingDirectory $TestDrive `
-                -Image 'localhost/example:local' -Volume 'example_cache' -Version '4.6.2' -Engine Podman } |
+                -Image 'localhost/example:local' -Volume 'example_cache' -Version '4.7.0' -Engine Podman } |
             Should -Throw '*Podman pre-commit exited with code 8*'
     }
 

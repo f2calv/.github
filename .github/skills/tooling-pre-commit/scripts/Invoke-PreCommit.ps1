@@ -61,13 +61,13 @@ param(
     [string]$ContainerEngine = 'Docker',
 
     [Parameter()]
-    [string]$ContainerImage = 'pre-commit-runner:4.6.2',
+    [string]$ContainerImage = 'pre-commit-runner:4.7.0',
 
     [Parameter()]
     [string]$CacheVolume = 'pre-commit-cache-v4',
 
     [Parameter()]
-    [string]$PreCommitVersion = '4.6.2'
+    [string]$PreCommitVersion = '4.7.0'
 )
 
 $ErrorActionPreference = 'Stop'

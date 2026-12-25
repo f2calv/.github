@@ -17,7 +17,7 @@ FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS build
 FROM python:3.15-slim AS final
 WORKDIR /src
 COPY --from=build /usr/local/ /usr/local/
-ARG PRE_COMMIT_VERSION=4.6.2
+ARG PRE_COMMIT_VERSION=4.7.0
 RUN <<EOF
 set -eux
 apt-get update

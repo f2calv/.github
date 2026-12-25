@@ -2,7 +2,7 @@
 name: tooling-pre-commit
 description: 'Audit, add, align, update, run and troubleshoot pre-commit: .pre-commit-config.yaml, hook revisions, runtime updates, CI lint gates, Dependabot, opt-in pre-push hooks and Docker or Podman fallbacks when native tooling is unavailable. Use when pre-commit hooks fail, drift or need updating.'
 argument-hint: '[repositories=current-workspace|path,...] [mode={audit|align|update|run|install-pre-push|troubleshoot}] [files=...]'
-compatibility: 'Native execution requires pre-commit 4.6.2 and Git. The container fallback requires a selected Docker or Podman engine with build/run support. Fleet auditing requires PowerShell 7.6 and Git.'
+compatibility: 'Native execution requires pre-commit 4.7.0 and Git. The container fallback requires a selected Docker or Podman engine with build/run support. Fleet auditing requires PowerShell 7.6 and Git.'
 ---
 
 # Pre-commit Management
