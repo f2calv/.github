@@ -67,6 +67,8 @@ owns the layout diagram, fixture-failure procedures and test-project README chec
 
 - Assert meaningfully with the most specific assertion (`Assert.Equal`, `Assert.Single`,
   `Assert.Throws`), never placeholders such as `Assert.True(true)`.
+- Assert nullable chains one level at a time (`Assert.NotNull(x); Assert.NotNull(x.Y);`), never
+  `Assert.NotNull(x?.Y)`: SonarQube S2259 then reports `x` as possibly null and fails the gate.
 - Never swallow an exception from the system under test in a `try`/`catch`.
 - Delete timing-only tests that assert nothing; move wanted measurements to BenchmarkDotNet.
 - A reported-issue fix adds a previously failing test, names the issue in a comment and uses offline
