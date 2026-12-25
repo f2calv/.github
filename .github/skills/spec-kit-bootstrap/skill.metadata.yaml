@@ -2,6 +2,10 @@
 version: 2.0.0
 facets: [spec-kit]
 related:
+  - id: repository-privacy
+    reason: Scan reviewed checkpoint candidates before automatic staging.
+  - id: tooling-pre-commit
+    reason: Validate automatic checkpoint files against repository hooks.
   - id: github-issues
     reason: Select the delivery profile before opting into planning checkpoints.
   - id: containers-devcontainer

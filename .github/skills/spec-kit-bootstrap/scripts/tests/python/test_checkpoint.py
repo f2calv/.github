@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import runpy
 import subprocess
 import sys
 from pathlib import Path
@@ -50,6 +52,152 @@ def test_commits_each_review_once(repo: Path) -> None:
         head = git(repo, "rev-parse", "HEAD")
         assert checkpoint(repo, phase).returncode == 0
         assert git(repo, "rev-parse", "HEAD") == head
+
+
+@pytest.mark.parametrize(
+    "reply",
+    ["APPROVED: ", "APPROVED: not ready", "APPROVED: ok but missing coverage", "APPROVED: ok\nBLOCKED", "APPROVED: rejected"],
+)
+def test_ambiguous_verdict_does_not_authorize_commit(reply: str) -> None:
+    assert not runpy.run_path(str(SCRIPT))["_approved"](f"review:{reply}")
+
+
+def test_positive_verdict_distinguishes_absent_from_present_blockers() -> None:
+    approved = runpy.run_path(str(SCRIPT))["_approved"]
+    assert approved("review:APPROVED: The artifacts are consistent without unresolved implementation blockers.\n\n")
+    assert not approved("review:APPROVED: The artifacts are consistent with unresolved implementation blockers.")
+
+
+def test_unattended_requires_clean_start_and_exact_review(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    git(repo, "add", ".specify")
+    monkeypatch.setenv("REVIEW_MODE", "unattended")
+    monkeypatch.setenv("REVIEW_AUTHORIZED", f"example-work:{FEATURE}")
+    assert checkpoint(repo, "spec").returncode != 0
+    git(repo, "commit", "-m", "Agreed specification")
+    assert checkpoint(repo, "spec").returncode == 0
+    (repo / FEATURE / "plan.md").write_text("Design\n", encoding="utf-8")
+    monkeypatch.chdir(repo)
+    snapshot = runpy.run_path(str(SCRIPT))["_snapshot"]([f"{FEATURE}/plan.md"])
+    monkeypatch.setenv("REVIEW_SNAPSHOT", f"snapshot:{snapshot}")
+    monkeypatch.setenv("REVIEW_IDENTITY_SHA256", hashlib.sha256(b"Example <author@example.com>").hexdigest())
+    monkeypatch.setenv("REVIEW_RESULT", "review:NOT APPROVED")
+    assert checkpoint(repo, "plan").returncode != 0
+    monkeypatch.setenv("REVIEW_RESULT", "review:APPROVED: The design is complete, with no unresolved blockers.\n")
+    (repo / FEATURE / "plan.md").write_text("Changed\n", encoding="utf-8")
+    assert checkpoint(repo, "plan").returncode != 0
+    assert not git(repo, "diff", "--cached", "--name-only")
+    (repo / FEATURE / "plan.md").write_text("Design\n", encoding="utf-8")
+    assert checkpoint(repo, "plan").returncode == 0
+    assert git(repo, "show", "--format=", "--name-only", "HEAD") == f"{FEATURE}/plan.md"
+
+
+def test_code_checkpoint_limits_scope_and_commits_progress(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    tasks = f"{FEATURE}/tasks.md"
+    (repo / tasks).write_text("- [ ] T001 First\n- [ ] T002 Next\n", encoding="utf-8")
+    git(repo, "add", ".specify", FEATURE)
+    git(repo, "commit", "-m", "Agreed tasks")
+    monkeypatch.chdir(repo)
+    monkeypatch.setenv("REVIEW_CODE_ROOTS", "src")
+    monkeypatch.setenv("REVIEW_IDENTITY_SHA256", hashlib.sha256(b"Example <author@example.com>").hexdigest())
+    monkeypatch.setenv("REVIEW_RESULT", "review:APPROVED")
+    (repo / tasks).write_text("- [x] T001 First\n- [ ] T002 Next\n", encoding="utf-8")
+    (repo / "src").mkdir()
+    (repo / "src/example.txt").write_text("First\n", encoding="utf-8")
+    snapshot = runpy.run_path(str(SCRIPT))["_snapshot"]([tasks, "src/example.txt"])
+    monkeypatch.setenv("REVIEW_SNAPSHOT", f"snapshot:{snapshot}")
+    other = repo / "unrelated.txt"
+    other.touch()
+    assert checkpoint(repo, "code").returncode != 0
+    assert not git(repo, "diff", "--cached", "--name-only")
+    other.unlink()
+    result = checkpoint(repo, "code")
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == "more"
+    assert git(repo, "show", "--format=", "--name-only", "HEAD").splitlines() == [tasks, "src/example.txt"]
+    quickstart = f"{FEATURE}/quickstart.md"
+    (repo / quickstart).write_text("Walkthrough\n", encoding="utf-8")
+    (repo / tasks).write_text("- [x] T001 First\n- [x] T002 Next\n", encoding="utf-8")
+    snapshot = runpy.run_path(str(SCRIPT))["_snapshot"]([quickstart, tasks])
+    monkeypatch.setenv("REVIEW_SNAPSHOT", f"snapshot:{snapshot}")
+    result = checkpoint(repo, "code")
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == "done"
+
+
+def test_recovery_only_reviews_unstaged_plan_documents(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    git(repo, "add", ".specify")
+    git(repo, "commit", "-m", "Agreed specification")
+    monkeypatch.setenv("REVIEW_MODE", "unattended")
+    monkeypatch.setenv("REVIEW_AUTHORIZED", f"example-work:{FEATURE}")
+    assert checkpoint(repo, "draft").returncode != 0
+    (repo / FEATURE / "plan.md").write_text("Design\n", encoding="utf-8")
+    assert checkpoint(repo, "draft").returncode == 0
+    (repo / "other.md").write_text("Unrelated\n", encoding="utf-8")
+    assert checkpoint(repo, "draft").returncode != 0
+    git(repo, "add", "other.md")
+    assert checkpoint(repo, "draft").returncode != 0
+
+
+def test_task_recovery_requires_committed_plan_and_only_task_draft(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("REVIEW_MODE", "unattended")
+    monkeypatch.setenv("REVIEW_START", "tasks-review")
+    monkeypatch.setenv("REVIEW_AUTHORIZED", f"example-work:{FEATURE}")
+    git(repo, "add", ".specify")
+    git(repo, "commit", "-m", "Agreed specification")
+    (repo / FEATURE / "tasks.md").write_text("- [ ] T001 First\n", encoding="utf-8")
+    assert checkpoint(repo, "draft").returncode != 0
+    (repo / FEATURE / "plan.md").write_text("Design\n", encoding="utf-8")
+    git(repo, "add", f"{FEATURE}/plan.md")
+    git(repo, "commit", "-m", "Reviewed plan")
+    assert checkpoint(repo, "draft").returncode == 0
+    (repo / "other.md").touch()
+    assert checkpoint(repo, "draft").returncode != 0
+
+
+def test_prerequisite_rejects_different_feature(repo: Path) -> None:
+    (repo / ".specify/init-options.json").write_text('{"script":"py"}', encoding="utf-8")
+    helper = repo / ".specify/scripts/python/check_prerequisites.py"
+    helper.parent.mkdir(parents=True)
+    for feature in (FEATURE, "specs/002-other"):
+        helper.write_text(
+            "import json,sys\n"
+            "assert sys.argv[1:] == ['--json','--require-spec','--require-tasks','--include-tasks']\n"
+            f"print(json.dumps(dict(FEATURE_DIR='{feature}', AVAILABLE_DOCS=['tasks.md'])))\n",
+            encoding="utf-8",
+        )
+        assert (checkpoint(repo, "prerequisites").returncode == 0) == (feature == FEATURE)
+
+
+def test_correction_requires_specific_verdict_and_new_unchecked_draft(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    git(repo, "add", ".specify")
+    git(repo, "commit", "-m", "Agreed baseline")
+    monkeypatch.chdir(repo)
+    path = f"{FEATURE}/tasks.md"
+    Path(path).write_text("- [ ] T001 Test\n", encoding="utf-8")
+    monkeypatch.setenv("REVIEW_SNAPSHOT", runpy.run_path(str(SCRIPT))["_snapshot"]([path]))
+    monkeypatch.setenv("REVIEW_RESULT", "review:BLOCKED: needs authorization")
+    assert checkpoint(repo, "task-verdict").returncode != 0
+    monkeypatch.setenv("REVIEW_RESULT", "review:REVISE: cover omitted scenario")
+    assert checkpoint(repo, "task-verdict").stdout == "revise"
+    assert checkpoint(repo, "correction").returncode != 0
+    Path(path).write_text("- [x] T001 Test scenario\n", encoding="utf-8")
+    assert checkpoint(repo, "correction").returncode != 0
+    Path(path).write_text("- [ ] T001 Test scenario\n", encoding="utf-8")
+    assert checkpoint(repo, "correction").returncode == 0
+    assert checkpoint(repo, "task-verdict").returncode != 0
+
+
+def test_delivery_refuses_gaps_and_uncommitted_corrections(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    tasks = repo / FEATURE / "tasks.md"
+    tasks.write_text("- [X] T001 Done\n- [ ] T002 Gap\n", encoding="utf-8")
+    git(repo, "add", ".specify", FEATURE)
+    git(repo, "commit", "-m", "Partial work")
+    monkeypatch.setenv("REVIEW_RESULT", "review:APPROVED")
+    assert checkpoint(repo, "delivery").returncode != 0
+    tasks.write_text("- [X] T001 Done\n- [x] T002 Fixed\n", encoding="utf-8")
+    assert checkpoint(repo, "delivery").returncode != 0
+    git(repo, "commit", "-am", "Complete work")
+    assert checkpoint(repo, "delivery").returncode == 0
 
 
 @pytest.mark.parametrize("phase", ["plan", "tasks"])
