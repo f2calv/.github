@@ -37,6 +37,9 @@ and diagnose symptoms. The [entry point](../SKILL.md) defines modes, safety and 
   `SCAN`, so it does not block the server, but it still walks every key in the database, including
   other applications' keys on a shared database. To list entities, add each key to an index set on
   write and read the set, then fetch the members in one batch.
+  Check the age of existing entries before introducing the index: an entity that has stopped writing
+  never adds itself, so index existing keys once rather than relying on the next write. Keep the index
+  key outside the entity key pattern, or older instances still scanning will read it as an entity.
 - Fetch only what the caller needs (`HMGET`, `ZRANGE ... BYSCORE LIMIT`, `XREADGROUP COUNT`), not
   whole collections.
 
